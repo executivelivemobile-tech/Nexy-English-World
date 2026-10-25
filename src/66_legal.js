@@ -5,15 +5,18 @@
    #privacidade: é o endereço público que a loja de apps pede). Tudo fica fora do #stage, em pixels de verdade, para
    ser legível no celular. Ao mudar o texto dos termos ou da política, troque LEGAL.v: o aviso de aceite volta. */
 const LEGAL = {
-  v: '2026-10-19', date: '19 de outubro de 2026', version: 'v0.9 · beta',
-  studio: 'Nexy Tecnologias', dev: 'Mauricio Castro', mail: 'consultoria@nexytutors.com',
+  v: '2026-10-25', date: '25 de outubro de 2026', version: 'v0.9 · beta',
+  studio: 'Nexy Tecnologias', company: 'Nexytutors Technologies LTDA', cnpj: '14.183.418/0001-96', site: 'nexytutors.tech',
+  dev: 'Mauricio Castro', mail: 'consultoria@nexytutors.com',
 };
+// quem responde pelo jogo (empresa, CNPJ, site e e-mail): nos Termos e na Privacidade
+LEGAL.who = [['Empresa', LEGAL.company], ['CNPJ', LEGAL.cnpj], ['Site', LEGAL.site], ['E-mail', LEGAL.mail]];
 // as páginas: blocos [tag, texto]; 'h' título de seção, 'p' parágrafo, 'li' item de lista, 'note' destaque
 LEGAL.pages = {
   about: { title: 'Sobre o jogo', blocks: [
     ['lead', 'Nexy English World é um jogo de plataforma em que você aprende inglês mudando o mundo com frases. Uma porta só abre se você responder; um gigante só encolhe se você disser que ele é pequeno.'],
     ['h', 'Quem faz'],
-    ['dl', [['Estúdio', LEGAL.studio], ['Criação e desenvolvimento', LEGAL.dev], ['Contato', LEGAL.mail], ['Versão', LEGAL.version]]],
+    ['dl', [['Estúdio', LEGAL.studio], ['Empresa', LEGAL.company], ['CNPJ', LEGAL.cnpj], ['Criação e desenvolvimento', LEGAL.dev], ['Site', LEGAL.site], ['Contato', LEGAL.mail], ['Versão', LEGAL.version]]],
     ['h', 'Como o jogo ensina'],
     ['li', 'Cada palavra chega com som, texto e imagem ao mesmo tempo.'],
     ['li', 'Você monta as frases. Produzir a frase fixa muito mais do que só reconhecê-la.'],
@@ -22,17 +25,17 @@ LEGAL.pages = {
     ['li', 'A tradução só aparece quando você pede (tecla H), para o inglês ter espaço de ser entendido sozinho.'],
     ['h', 'Créditos'],
     ['dl', [['Vozes', 'geradas com ElevenLabs (Echo: Lulu · narrador e portas: Elder Rowan)'], ['Fontes', 'Orbitron, Inter e JetBrains Mono, sob a SIL Open Font License'], ['Tecnologia', 'HTML5 e JavaScript, sem bibliotecas externas']]],
-    ['p', 'Feito no Brasil. © 2026 ' + LEGAL.studio + '. Todos os direitos reservados.'],
+    ['p', 'Feito no Brasil. © 2026 ' + LEGAL.company + ' (' + LEGAL.studio + '). Todos os direitos reservados.'],
   ] },
   terms: { title: 'Termos de Uso', blocks: [
     ['meta', 'Versão de ' + LEGAL.date],
-    ['p', 'Estes termos valem para o jogo Nexy English World, desenvolvido pela ' + LEGAL.studio + '. Ao jogar, você concorda com eles e com a nossa Política de Privacidade. Se for menor de idade, jogue com o conhecimento de um responsável.'],
+    ['p', 'Estes termos valem para o jogo Nexy English World, desenvolvido e oferecido pela ' + LEGAL.company + ' (“' + LEGAL.studio + '”), inscrita no CNPJ sob o nº ' + LEGAL.cnpj + '. Ao jogar, você concorda com eles e com a nossa Política de Privacidade. Se for menor de idade, jogue com o conhecimento de um responsável.'],
     ['h', '1. O que você pode fazer'],
     ['p', 'Jogar à vontade, para uso pessoal e educacional. Professores e escolas podem usar o jogo em aula, projetado ou nos aparelhos dos alunos.'],
     ['h', '2. O que não é permitido'],
     ['p', 'Copiar, modificar, revender, redistribuir ou hospedar o jogo em outro endereço, e usar personagens, arte, música, vozes ou textos fora do jogo sem autorização por escrito.'],
     ['h', '3. Propriedade intelectual'],
-    ['p', 'O jogo, o nome Nexy, as personagens Nexy e Echo, a história, a arte, o código, a música e as vozes pertencem à ' + LEGAL.studio + '. As fontes são de terceiros, sob licença livre (SIL Open Font License), e as vozes foram geradas com a ElevenLabs, conforme a licença do plano contratado.'],
+    ['p', 'O jogo, o nome Nexy, as personagens Nexy e Echo, a história, a arte, o código, a música e as vozes pertencem à ' + LEGAL.company + '. As fontes são de terceiros, sob licença livre (SIL Open Font License), e as vozes foram geradas com a ElevenLabs, conforme a licença do plano contratado.'],
     ['h', '4. Um jogo em desenvolvimento'],
     ['p', 'O jogo está em fase beta e é oferecido como está. Fases e recursos podem mudar, entrar ou sair. O progresso fica guardado no seu navegador e pode se perder se os dados do site forem apagados.'],
     ['h', '5. Aprendizado'],
@@ -46,11 +49,14 @@ LEGAL.pages = {
     ['h', '9. Lei aplicável'],
     ['p', 'Valem as leis do Brasil. Eventuais disputas serão resolvidas no foro do domicílio do consumidor.'],
     ['h', 'Contato'],
-    ['p', LEGAL.studio + ' · ' + LEGAL.mail],
+    ['dl', LEGAL.who],
   ] },
   privacy: { title: 'Política de Privacidade', blocks: [
     ['meta', 'Versão de ' + LEGAL.date],
     ['note', 'Resumo: o jogo não pede cadastro, não mostra anúncios e não rastreia você. O seu progresso fica no seu aparelho, não com a gente.'],
+    ['h', 'Quem é o responsável'],
+    ['p', 'O controlador dos dados, nos termos da LGPD, é a ' + LEGAL.company + ' (“' + LEGAL.studio + '”), inscrita no CNPJ sob o nº ' + LEGAL.cnpj + '.'],
+    ['dl', LEGAL.who],
     ['h', 'O que fica no seu aparelho'],
     ['p', 'Progresso, palavras aprendidas, configurações e o registro de que você aceitou os termos (data e versão) ficam guardados no armazenamento do seu navegador. Essas informações não são enviadas para a ' + LEGAL.studio + '. Para apagar, use NOVO JOGO na tela inicial ou limpe os dados do site nas configurações do navegador.'],
     ['h', 'Microfone (opcional)'],
@@ -64,7 +70,7 @@ LEGAL.pages = {
     ['h', 'Crianças e adolescentes'],
     ['p', 'O jogo é para todas as idades e não coleta dados pessoais de crianças. Quando quem joga é criança, o modo voz deve ser ligado por um responsável, que autoriza o microfone no navegador.'],
     ['h', 'Seus direitos'],
-    ['p', 'A Lei Geral de Proteção de Dados (LGPD) garante a você acesso, correção e exclusão dos seus dados, entre outros direitos. Como não guardamos dados seus, você controla tudo no próprio aparelho. Para qualquer dúvida ou pedido, fale com o responsável pelo tratamento de dados, ' + LEGAL.dev + ', em ' + LEGAL.mail + '.'],
+    ['p', 'A Lei Geral de Proteção de Dados (LGPD) garante a você acesso, correção e exclusão dos seus dados, entre outros direitos. Como não guardamos dados seus, você controla tudo no próprio aparelho. Para qualquer dúvida ou pedido, fale com o encarregado pelo tratamento de dados, ' + LEGAL.dev + ', em ' + LEGAL.mail + '.'],
     ['h', 'Mudanças nesta política'],
     ['p', 'Se esta política mudar, a data acima muda e o jogo avisa antes da próxima partida.'],
   ] },
@@ -132,14 +138,15 @@ const Legal = {
     this.tab = tab; const pg = LEGAL.pages[tab], body = $('lgbody');
     $('legal').querySelectorAll('[data-lg]').forEach(b => { const on = b.dataset.lg === tab; b.classList.toggle('cur', on); b.setAttribute('aria-selected', String(on)); });
     const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-    const mail = s => esc(s).replace(LEGAL.mail, `<a href="mailto:${LEGAL.mail}">${LEGAL.mail}</a>`);
+    const link = s => esc(s).replace(LEGAL.mail, `<a href="mailto:${LEGAL.mail}">${LEGAL.mail}</a>`)
+      .replace(LEGAL.site, `<a href="https://${LEGAL.site}" target="_blank" rel="noopener">${LEGAL.site}</a>`);
     let html = `<h1>${pg.title}</h1>`, list = false;
     for (const [tag, v] of pg.blocks) {
       if (tag !== 'li' && list) { html += '</ul>'; list = false; }
-      if (tag === 'li') { if (!list) { html += '<ul>'; list = true; } html += `<li>${mail(v)}</li>`; }
+      if (tag === 'li') { if (!list) { html += '<ul>'; list = true; } html += `<li>${link(v)}</li>`; }
       else if (tag === 'h') html += `<h2>${esc(v)}</h2>`;
-      else if (tag === 'dl') html += '<dl>' + v.map(([k, d]) => `<dt>${esc(k)}</dt><dd>${mail(d)}</dd>`).join('') + '</dl>';
-      else html += `<p class="${tag}">${mail(v)}</p>`;
+      else if (tag === 'dl') html += '<dl>' + v.map(([k, d]) => `<dt>${esc(k)}</dt><dd>${link(d)}</dd>`).join('') + '</dl>';
+      else html += `<p class="${tag}">${link(v)}</p>`;
     }
     if (list) html += '</ul>';
     body.innerHTML = html; body.scrollTop = 0;

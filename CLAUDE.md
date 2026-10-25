@@ -357,13 +357,15 @@ confortáveis = 3 linhas (96 px). Gigante = 44×92 px e quebra `X` (vidro rachad
   a mais no visual rumo à cidade Castlevania cyberpunk.
 - Controle de verdade (gamepad) ainda não testado com aparelho físico.
 - **Abertura e páginas legais** (pedido do dono; estúdio **Nexy Tecnologias**, desenvolvedor Mauricio Castro,
-  consultoria@nexytutors.com; ele pediu visual de designer profissional, sem cara de IA): selo do estúdio 2,8 s (o
+  consultoria@nexytutors.com; empresa **Nexytutors Technologies LTDA**, CNPJ 14.183.418/0001-96, site nexytutors.tech,
+  em `LEGAL.company/cnpj/site` e no bloco `LEGAL.who` (Termos e Privacidade; a empresa é a controladora na LGPD e o
+  Mauricio o encarregado; o © do Sobre vai para a empresa, o rodapé do título segue com a marca); ele pediu visual de designer profissional, sem cara de IA): selo do estúdio 2,8 s (o
   toque que pula já libera o som; `NEXY_SKIP_SPLASH` nos testes), título sem a lista de teclas (foi para PAUSE →
   CONTROLS), CONTINUE/NEW GAME (apaga só o progresso, com confirmação), linha de aceite até aceitar a versão atual
   (`Save.data.legal = {v, at}`, gravado no PRESS START), rodapé © + Sobre/Termos/Privacidade + versão. As páginas e o
   aviso do microfone ficam fora do `#stage` (texto em tamanho real no celular). Mudou o texto dos termos/política:
   troque `LEGAL.v` e a data. Logo em `src/brand/logo.svg` (redesenhado em vetor da imagem que ele mandou).
-  Fontes embutidas (`src/fonts`, OFL): nada de Google Fonts. Faltou ele dizer cidade/estado (o foro ficou o do
+  Fontes embutidas (`src/fonts`, OFL): nada de Google Fonts. Faltou ele dizer o endereço da empresa (o foro ficou o do
   domicílio do consumidor) e um advogado deve revisar antes de cobrar ou ir para o Google Play.
   **Blocos SOBRE e TERMOS** (pedido do dono: acesso às informações dentro do jogo): `[` e `]` na 1-1, c1-c2 L16, logo
   à esquerda do início (kind `info`, `World.drawInfo`): batida por baixo abre `Legal` (Sobre / Termos), o jogo pausa,

@@ -427,7 +427,10 @@ test('abertura e páginas legais: o aceite fica salvo com a versão ao jogar; #p
     out.fonts = document.fonts.check('700 12px Orbitron') && [...document.styleSheets].some(ss => { try { return [...ss.cssRules].some(r => /font-face/.test(r.cssText) && /data:font\/woff2/.test(r.cssText)); } catch (e) { return false; } });
     // as páginas: abrem, trocam de aba, fecham voltando ao estado anterior
     const st0 = NEXY.Game.state; Legal.open('terms'); out.terms = NEXY.Game.state === 'legal' && /Termos de Uso/.test($('lgbody').textContent) && /consultoria@nexytutors\.com/.test($('lgbody').innerHTML);
-    Legal.show('about'); out.about = /Mauricio Castro/.test($('lgbody').textContent) && /Nexy Tecnologias/.test($('lgbody').textContent);
+    out.company = /Nexytutors Technologies LTDA/.test($('lgbody').textContent) && /14\.183\.418\/0001-96/.test($('lgbody').textContent);
+    Legal.show('privacy'); out.controller = /controlador/.test($('lgbody').textContent) && /14\.183\.418\/0001-96/.test($('lgbody').textContent);
+    Legal.show('about'); out.about = /Mauricio Castro/.test($('lgbody').textContent) && /Nexy Tecnologias/.test($('lgbody').textContent)
+      && !!$('lgbody').querySelector('a[href="https://nexytutors.tech"]');
     Legal.close(); out.back = NEXY.Game.state === st0 && !$('legal').classList.contains('on');
     // microfone: na 1ª vez o aviso aparece e o navegador só é chamado depois do Continuar
     let called = 0; Listen.SR = function () { called++; this.start = () => {}; this.stop = () => {}; };
@@ -444,7 +447,7 @@ test('abertura e páginas legais: o aceite fica salvo com a versão ao jogar; #p
   await c2.close();
   expect(!errors.length, errors.join('; '));
   expect(!before && r.accepted && r.noGoogle && r.fonts, `aceite salvo, sem Google Fonts, fontes embutidas (${JSON.stringify(r)})`);
-  expect(r.terms && r.about && r.back, `as páginas abrem e fecham (${JSON.stringify(r)})`);
+  expect(r.terms && r.company && r.controller && r.about && r.back, `as páginas abrem e fecham, com empresa, CNPJ e site (${JSON.stringify(r)})`);
   expect(r.mic && r.micAfter, `o aviso do microfone vem antes do navegador (${JSON.stringify(r)})`);
   expect(r2.open && r2.consent && r2.splash && r2.state === 'legal', `#privacidade abre a política direto (${JSON.stringify(r2)})`);
 });
