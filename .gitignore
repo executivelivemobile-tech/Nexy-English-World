@@ -5,3 +5,4 @@ dist/
 promo/raw/
 promo/work/
 promo/out/
+__pycache__/
