@@ -8,7 +8,7 @@ const Input = {
   queue: [],           // eventos de tecla de borda para a lógica (pressionadas desde o último passo)
   KEYMAP: {
     ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowDown: 'down', KeyS: 'down',
-    ArrowUp: 'up', KeyW: 'up', ShiftLeft: 'run', ShiftRight: 'run', KeyZ: 'jump', Space: 'jump', KeyX: 'spin', KeyF: 'shoot',
+    ArrowUp: 'up', KeyW: 'up', ShiftLeft: 'run', ShiftRight: 'run', KeyZ: 'jump', Space: 'jump', KeyX: 'spin', KeyF: 'shoot', KeyE: 'hook',
   },
   init() {
     window.addEventListener('keydown', e => {
@@ -59,8 +59,11 @@ const Input = {
     const ax = gp.axes[0] || 0, ay = gp.axes[1] || 0;
     const now = {
       left: b(14) || ax < -0.45, right: b(15) || ax > 0.45, up: b(12) || ay < -0.6, down: b(13) || ay > 0.6,
-      jump: b(0), spin: b(1), x: b(2), y: b(3), sh: b(5) || b(6) || b(7), lb: b(4), start: b(9), select: b(8),
+      jump: b(0), spin: b(1), x: b(2), y: b(3), sh: b(5) || b(6) || b(7), lb: b(4), rb: b(5), start: b(9), select: b(8),
     };
+    // no castelo, RB é o gancho (e deixa de correr; X, LT e RT continuam correndo)
+    const hookOn = typeof Hook !== 'undefined' && Hook.available();
+    if (hookOn) now.sh = b(6) || b(7);
     const pressed = k => now[k] && !prev[k];
     const ui = !['play', 'map'].includes(Game.state);
     const key = code => Game.onKey({ code, repeat: false, preventDefault() { } });
@@ -77,6 +80,7 @@ const Input = {
     if (pressed('select') && Game.state === 'play') key('KeyQ');
     if (pressed('lb') && Game.state === 'play') key('KeyC');
     if (pressed('y') && Game.state === 'play' && shotOn) key('KeyF');
+    if (pressed('rb') && Game.state === 'play' && hookOn) this.edge('hook');
     this.padSeen = true;
     if (ui) {
       if (pressed('jump')) key('Enter');
@@ -100,7 +104,7 @@ const Input = {
       const now = {};
       for (const v of active.values()) { if (v && v.pad) for (const k of v.pad) now[k] = true; else if (v) now[v] = true; }
       const before = this.touchHeld;
-      for (const k of ['left', 'right', 'down', 'up', 'run', 'jump', 'spin', 'ping', 'shot']) {
+      for (const k of ['left', 'right', 'down', 'up', 'run', 'jump', 'spin', 'ping', 'shot', 'hook']) {
         if (now[k] && !before[k]) this.edge(k);
       }
       this.touchHeld = now;

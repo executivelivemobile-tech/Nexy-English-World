@@ -171,6 +171,16 @@
  },
  {
   "who": "echo",
+  "text": "You are safe here.",
+  "prompt": "You are safe here."
+ },
+ {
+  "who": "echo",
+  "text": "I am with you!",
+  "prompt": "I am with you!"
+ },
+ {
+  "who": "echo",
   "text": "We did it!",
   "prompt": "We did it!"
  },
@@ -268,6 +278,61 @@
   "who": "echo",
   "text": "You can! We can!",
   "prompt": "You can! We can!"
+ },
+ {
+  "who": "echo",
+  "text": "Ask, and it must answer!",
+  "prompt": "Ask, and it must answer!"
+ },
+ {
+  "who": "echo",
+  "text": "I am a hook now!",
+  "prompt": "I am a hook now!"
+ },
+ {
+  "who": "echo",
+  "text": "Up and down!",
+  "prompt": "Up and down!"
+ },
+ {
+  "who": "echo",
+  "text": "The wind! Hold on!",
+  "prompt": "The wind! Hold on!"
+ },
+ {
+  "who": "echo",
+  "text": "A bridge of words!",
+  "prompt": "A bridge of words!"
+ },
+ {
+  "who": "echo",
+  "text": "The verb goes first!",
+  "prompt": "The verb goes first!"
+ },
+ {
+  "who": "echo",
+  "text": "Look! A question mark!",
+  "prompt": "Look! A question mark!"
+ },
+ {
+  "who": "echo",
+  "text": "Four doors... which one is true?",
+  "prompt": "Four doors... which one is true?"
+ },
+ {
+  "who": "echo",
+  "text": "A mimic! Look out!",
+  "prompt": "A mimic! Look out!"
+ },
+ {
+  "who": "echo",
+  "text": "It is a door! Go in!",
+  "prompt": "It is a door! Go in!"
+ },
+ {
+  "who": "echo",
+  "text": "It is closed... for now.",
+  "prompt": "It is closed... for now."
  },
  {
   "who": "echo",
@@ -611,6 +676,11 @@
  },
  {
   "who": "echo",
+  "text": "come in",
+  "prompt": "come in."
+ },
+ {
+  "who": "echo",
   "text": "Crawler",
   "prompt": "Crawler."
  },
@@ -663,6 +733,11 @@
   "who": "echo",
   "text": "Iron Warden",
   "prompt": "Iron Warden."
+ },
+ {
+  "who": "echo",
+  "text": "Mimic",
+  "prompt": "Mimic."
  },
  {
   "who": "echo",
@@ -738,6 +813,16 @@
   "who": "echo",
   "text": "N",
   "prompt": "N."
+ },
+ {
+  "who": "echo",
+  "text": "Voice",
+  "prompt": "Voice."
+ },
+ {
+  "who": "echo",
+  "text": "V",
+  "prompt": "V."
  },
  {
   "who": "echo",
@@ -1160,6 +1245,61 @@
   "prompt": "Yesterday the eyes could see. Today they can't."
  },
  {
+  "who": "story",
+  "text": "This is the castle of the Silent King.",
+  "prompt": "This is the castle of the Silent King."
+ },
+ {
+  "who": "story",
+  "text": "Here, nobody speaks. Nobody answers.",
+  "prompt": "Here, nobody speaks. Nobody answers."
+ },
+ {
+  "who": "story",
+  "text": "But a question needs an answer.",
+  "prompt": "But a question needs an answer."
+ },
+ {
+  "who": "story",
+  "text": "Ask! The verb jumps to the front.",
+  "prompt": "Ask! The verb jumps to the front."
+ },
+ {
+  "who": "echo",
+  "text": "Is it? Are you? Can I?",
+  "prompt": "[curious] Is it? Are you? Can I?"
+ },
+ {
+  "who": "door",
+  "text": "A question needs an answer.",
+  "prompt": "[slowly] A question needs an answer."
+ },
+ {
+  "who": "echo",
+  "text": "A question is a hook.",
+  "prompt": "A question is a hook."
+ },
+ {
+  "who": "door",
+  "text": "Yes, it is.",
+  "prompt": "Yes, it is."
+ },
+ {
+  "who": "door",
+  "text": "Is it a bridge?",
+  "prompt": "Is it a bridge?"
+ },
+ {
+  "who": "door",
+  "text": "Yes, I am.",
+  "prompt": "Yes, I am."
+ },
+ {
+  "who": "door",
+  "text": "No, I am not!",
+  "prompt": "No, I am not!"
+ },
+ {
   "who": "echo",
   "text": "Echo pulse",
   "prompt": "Echo pulse."
@@ -1203,6 +1343,11 @@
   "who": "echo",
   "text": "Seal of the law",
   "prompt": "Seal of the law."
+ },
+ {
+  "who": "echo",
+  "text": "Question hook",
+  "prompt": "Question hook."
  },
  {
   "who": "door",
@@ -1645,6 +1790,11 @@
   "prompt": "clock."
  },
  {
+  "who": "story",
+  "text": "come in",
+  "prompt": "come in."
+ },
+ {
   "who": "door",
   "text": "Memory chest",
   "prompt": "Memory chest"
@@ -1951,11 +2101,6 @@
  },
  {
   "who": "door",
-  "text": "No, I am not.",
-  "prompt": "No, I am not."
- },
- {
-  "who": "door",
   "text": "Yes, I am not.",
   "prompt": "Yes, I am not."
  },
@@ -1968,11 +2113,6 @@
   "who": "door",
   "text": "Is it a door?",
   "prompt": "Is it a door?"
- },
- {
-  "who": "door",
-  "text": "Yes, it is.",
-  "prompt": "Yes, it is."
  },
  {
   "who": "door",
@@ -2823,6 +2963,231 @@
   "who": "door",
   "text": "rise",
   "prompt": "rise."
+ },
+ {
+  "who": "door",
+  "text": "Nobody can come in.",
+  "prompt": "Nobody can come in."
+ },
+ {
+  "who": "echo",
+  "text": "That is not a question!",
+  "prompt": "That is not a question!"
+ },
+ {
+  "who": "echo",
+  "text": "Is I? No. Can I?",
+  "prompt": "Is I? No. Can I?"
+ },
+ {
+  "who": "echo",
+  "text": "Can I...?",
+  "prompt": "Can I...?"
+ },
+ {
+  "who": "door",
+  "text": "Yes, you can.",
+  "prompt": "Yes, you can."
+ },
+ {
+  "who": "door",
+  "text": "Can I come in?",
+  "prompt": "Can I come in?"
+ },
+ {
+  "who": "door",
+  "text": "Can can come in?",
+  "prompt": "Can can come in?"
+ },
+ {
+  "who": "door",
+  "text": "I I come in?",
+  "prompt": "I I come in?"
+ },
+ {
+  "who": "door",
+  "text": "I can come in?",
+  "prompt": "I can come in?"
+ },
+ {
+  "who": "door",
+  "text": "Is I come in?",
+  "prompt": "Is I come in?"
+ },
+ {
+  "who": "door",
+  "text": "Is can come in?",
+  "prompt": "Is can come in?"
+ },
+ {
+  "who": "door",
+  "text": "Am I come in?",
+  "prompt": "Am I come in?"
+ },
+ {
+  "who": "door",
+  "text": "Am can come in?",
+  "prompt": "Am can come in?"
+ },
+ {
+  "who": "door",
+  "text": "Are I come in?",
+  "prompt": "Are I come in?"
+ },
+ {
+  "who": "door",
+  "text": "Are can come in?",
+  "prompt": "Are can come in?"
+ },
+ {
+  "who": "door",
+  "text": "come in",
+  "prompt": "come in."
+ },
+ {
+  "who": "echo",
+  "text": "You? Then are!",
+  "prompt": "You? Then are!"
+ },
+ {
+  "who": "echo",
+  "text": "Are you a door?",
+  "prompt": "Are you a door?"
+ },
+ {
+  "who": "echo",
+  "text": "Ask the door: are you...?",
+  "prompt": "Ask the door: are you...?"
+ },
+ {
+  "who": "door",
+  "text": "No! You are Nexy!",
+  "prompt": "No! You are Nexy!"
+ },
+ {
+  "who": "door",
+  "text": "Are you a door?",
+  "prompt": "Are you a door?"
+ },
+ {
+  "who": "door",
+  "text": "Are are a door?",
+  "prompt": "Are are a door?"
+ },
+ {
+  "who": "door",
+  "text": "Are I a door?",
+  "prompt": "Are I a door?"
+ },
+ {
+  "who": "door",
+  "text": "Are am a door?",
+  "prompt": "Are am a door?"
+ },
+ {
+  "who": "door",
+  "text": "Are is a door?",
+  "prompt": "Are is a door?"
+ },
+ {
+  "who": "door",
+  "text": "You you a door?",
+  "prompt": "You you a door?"
+ },
+ {
+  "who": "door",
+  "text": "You are a door?",
+  "prompt": "You are a door?"
+ },
+ {
+  "who": "door",
+  "text": "You I a door?",
+  "prompt": "You I a door?"
+ },
+ {
+  "who": "door",
+  "text": "You am a door?",
+  "prompt": "You am a door?"
+ },
+ {
+  "who": "door",
+  "text": "You is a door?",
+  "prompt": "You is a door?"
+ },
+ {
+  "who": "door",
+  "text": "Is you a door?",
+  "prompt": "Is you a door?"
+ },
+ {
+  "who": "door",
+  "text": "Is are a door?",
+  "prompt": "Is are a door?"
+ },
+ {
+  "who": "door",
+  "text": "Is I a door?",
+  "prompt": "Is I a door?"
+ },
+ {
+  "who": "door",
+  "text": "Is am a door?",
+  "prompt": "Is am a door?"
+ },
+ {
+  "who": "door",
+  "text": "Is is a door?",
+  "prompt": "Is is a door?"
+ },
+ {
+  "who": "door",
+  "text": "Can you a door?",
+  "prompt": "Can you a door?"
+ },
+ {
+  "who": "door",
+  "text": "Can are a door?",
+  "prompt": "Can are a door?"
+ },
+ {
+  "who": "door",
+  "text": "Can I a door?",
+  "prompt": "Can I a door?"
+ },
+ {
+  "who": "door",
+  "text": "Can am a door?",
+  "prompt": "Can am a door?"
+ },
+ {
+  "who": "door",
+  "text": "Can is a door?",
+  "prompt": "Can is a door?"
+ },
+ {
+  "who": "door",
+  "text": "Am you a door?",
+  "prompt": "Am you a door?"
+ },
+ {
+  "who": "door",
+  "text": "Am are a door?",
+  "prompt": "Am are a door?"
+ },
+ {
+  "who": "door",
+  "text": "Am I a door?",
+  "prompt": "Am I a door?"
+ },
+ {
+  "who": "door",
+  "text": "Am am a door?",
+  "prompt": "Am am a door?"
+ },
+ {
+  "who": "door",
+  "text": "Am is a door?",
+  "prompt": "Am is a door?"
  },
  {
   "who": "door",

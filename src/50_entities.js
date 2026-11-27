@@ -538,6 +538,7 @@ Ents.reg('pedestal', {
     if (e.opts.look === 'terminal') return Sentinel.drawTerminal(ctx, x, y, t);
     if (e.opts.look === 'law') return Fort.drawStone(ctx, x, y, t, e);
     if (e.opts.look === 'tablet') return Warden.drawTablet(ctx, x, y, t);
+    if (e.opts.look === 'ask') return Castle.drawLectern(ctx, x, y, t);
     R.draw(R.glow('c', 40), x + 16, y - 8, 1, 0.4 + 0.15 * Math.sin(t * 2), true);
     rrect(ctx, x + 6, y + 6, 20, 26, [4, 4, 0, 0]); ctx.fillStyle = 'rgba(10,15,18,0.9)'; ctx.fill(); ctx.strokeStyle = wa(0.14); ctx.lineWidth = 1; ctx.stroke();
     rrect(ctx, x + 1, y + 2, 30, 6, 3); ctx.fillStyle = 'rgba(10,15,18,0.95)'; ctx.fill(); ctx.strokeStyle = ca(0.55); ctx.stroke();

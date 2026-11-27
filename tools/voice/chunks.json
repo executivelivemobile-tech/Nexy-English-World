@@ -1,1 +1,348 @@
-[]
+[
+ {
+  "id": "echo-1",
+  "who": "echo",
+  "voice": "Lt0VPfndF8W0Iwvl0bDe",
+  "lines": [
+   {
+    "text": "You are safe here.",
+    "prompt": "[warmly] You are safe here."
+   },
+   {
+    "text": "I am with you!",
+    "prompt": "[warmly] I am with you!"
+   },
+   {
+    "text": "Ask, and it must answer!",
+    "prompt": "[warmly] Ask, and it must answer!"
+   },
+   {
+    "text": "I am a hook now!",
+    "prompt": "[warmly] I am a hook now!"
+   },
+   {
+    "text": "Up and down!",
+    "prompt": "[warmly] Up and down!"
+   },
+   {
+    "text": "The wind! Hold on!",
+    "prompt": "[warmly] The wind! Hold on!"
+   },
+   {
+    "text": "A bridge of words!",
+    "prompt": "[warmly] A bridge of words!"
+   },
+   {
+    "text": "The verb goes first!",
+    "prompt": "[warmly] The verb goes first!"
+   },
+   {
+    "text": "Look! A question mark!",
+    "prompt": "[warmly] Look! A question mark!"
+   },
+   {
+    "text": "Four doors... which one is true?",
+    "prompt": "[warmly] Four doors... which one is true?"
+   },
+   {
+    "text": "A mimic! Look out!",
+    "prompt": "[warmly] A mimic! Look out!"
+   },
+   {
+    "text": "It is a door! Go in!",
+    "prompt": "[warmly] It is a door! Go in!"
+   },
+   {
+    "text": "It is closed... for now.",
+    "prompt": "[warmly] It is closed... for now."
+   },
+   {
+    "text": "come in",
+    "prompt": "[warmly] come in."
+   },
+   {
+    "text": "Is it? Are you? Can I?",
+    "prompt": "[curious] Is it? Are you? Can I?"
+   },
+   {
+    "text": "A question is a hook.",
+    "prompt": "[warmly] A question is a hook."
+   },
+   {
+    "text": "Question hook",
+    "prompt": "[warmly] Question hook."
+   }
+  ],
+  "chars": 713,
+  "prompt": "[warmly] You are safe here. [long pause] [warmly] I am with you! [long pause] [warmly] Ask, and it must answer! [long pause] [warmly] I am a hook now! [long pause] [warmly] Up and down! [long pause] [warmly] The wind! Hold on! [long pause] [warmly] A bridge of words! [long pause] [warmly] The verb goes first! [long pause] [warmly] Look! A question mark! [long pause] [warmly] Four doors... which one is true? [long pause] [warmly] A mimic! Look out! [long pause] [warmly] It is a door! Go in! [long pause] [warmly] It is closed... for now. [long pause] [warmly] come in. [long pause] [curious] Is it? Are you? Can I? [long pause] [warmly] A question is a hook. [long pause] [warmly] Question hook."
+ },
+ {
+  "id": "echo-2",
+  "who": "echo",
+  "voice": "Lt0VPfndF8W0Iwvl0bDe",
+  "lines": [
+   {
+    "text": "That is not a question!",
+    "prompt": "[warmly] That is not a question!"
+   },
+   {
+    "text": "Is I? No. Can I?",
+    "prompt": "[warmly] Is I? No. Can I?"
+   },
+   {
+    "text": "Can I...?",
+    "prompt": "[warmly] Can I...?"
+   },
+   {
+    "text": "You? Then are!",
+    "prompt": "[warmly] You? Then are!"
+   },
+   {
+    "text": "Are you a door?",
+    "prompt": "[warmly] Are you a door?"
+   },
+   {
+    "text": "Ask the door: are you...?",
+    "prompt": "[warmly] Ask the door: are you...?"
+   },
+   {
+    "text": "Mimic",
+    "prompt": "[warmly] Mimic."
+   },
+   {
+    "text": "Voice",
+    "prompt": "[warmly] Voice."
+   },
+   {
+    "text": "V",
+    "prompt": "[warmly] V."
+   }
+  ],
+  "chars": 323,
+  "prompt": "[warmly] That is not a question! [long pause] [warmly] Is I? No. Can I? [long pause] [warmly] Can I...? [long pause] [warmly] You? Then are! [long pause] [warmly] Are you a door? [long pause] [warmly] Ask the door: are you...? [long pause] [warmly] Mimic. [long pause] [warmly] Voice. [long pause] [warmly] V."
+ },
+ {
+  "id": "story-1",
+  "who": "story",
+  "voice": "N8jsIhEtPnj3PWFmH8hZ",
+  "lines": [
+   {
+    "text": "This is the castle of the Silent King.",
+    "prompt": "[warmly] This is the castle of the Silent King."
+   },
+   {
+    "text": "Here, nobody speaks. Nobody answers.",
+    "prompt": "[warmly] Here, nobody speaks. Nobody answers."
+   },
+   {
+    "text": "But a question needs an answer.",
+    "prompt": "[warmly] But a question needs an answer."
+   },
+   {
+    "text": "Ask! The verb jumps to the front.",
+    "prompt": "[warmly] Ask! The verb jumps to the front."
+   },
+   {
+    "text": "come in",
+    "prompt": "[warmly] come in."
+   }
+  ],
+  "chars": 261,
+  "prompt": "[warmly] This is the castle of the Silent King. [long pause] [warmly] Here, nobody speaks. Nobody answers. [long pause] [warmly] But a question needs an answer. [long pause] [warmly] Ask! The verb jumps to the front. [long pause] [warmly] come in."
+ },
+ {
+  "id": "door-1",
+  "who": "door",
+  "voice": "N8jsIhEtPnj3PWFmH8hZ",
+  "lines": [
+   {
+    "text": "A question needs an answer.",
+    "prompt": "[slowly] A question needs an answer."
+   },
+   {
+    "text": "Is it a bridge?",
+    "prompt": "[slowly] Is it a bridge?"
+   },
+   {
+    "text": "Yes, I am.",
+    "prompt": "[slowly] Yes, I am."
+   },
+   {
+    "text": "Nobody can come in.",
+    "prompt": "[slowly] Nobody can come in."
+   },
+   {
+    "text": "Yes, you can.",
+    "prompt": "[slowly] Yes, you can."
+   },
+   {
+    "text": "Can I come in?",
+    "prompt": "[slowly] Can I come in?"
+   },
+   {
+    "text": "Can can come in?",
+    "prompt": "[slowly] Can can come in?"
+   },
+   {
+    "text": "I I come in?",
+    "prompt": "[slowly] I I come in?"
+   },
+   {
+    "text": "I can come in?",
+    "prompt": "[slowly] I can come in?"
+   },
+   {
+    "text": "Is I come in?",
+    "prompt": "[slowly] Is I come in?"
+   },
+   {
+    "text": "Is can come in?",
+    "prompt": "[slowly] Is can come in?"
+   },
+   {
+    "text": "Am I come in?",
+    "prompt": "[slowly] Am I come in?"
+   },
+   {
+    "text": "Am can come in?",
+    "prompt": "[slowly] Am can come in?"
+   },
+   {
+    "text": "Are I come in?",
+    "prompt": "[slowly] Are I come in?"
+   },
+   {
+    "text": "Are can come in?",
+    "prompt": "[slowly] Are can come in?"
+   },
+   {
+    "text": "come in",
+    "prompt": "[slowly] come in."
+   },
+   {
+    "text": "No! You are Nexy!",
+    "prompt": "[slowly] No! You are Nexy!"
+   },
+   {
+    "text": "Are you a door?",
+    "prompt": "[slowly] Are you a door?"
+   }
+  ],
+  "chars": 680,
+  "prompt": "[slowly] A question needs an answer. [long pause] [slowly] Is it a bridge? [long pause] [slowly] Yes, I am. [long pause] [slowly] Nobody can come in. [long pause] [slowly] Yes, you can. [long pause] [slowly] Can I come in? [long pause] [slowly] Can can come in? [long pause] [slowly] I I come in? [long pause] [slowly] I can come in? [long pause] [slowly] Is I come in? [long pause] [slowly] Is can come in? [long pause] [slowly] Am I come in? [long pause] [slowly] Am can come in? [long pause] [slowly] Are I come in? [long pause] [slowly] Are can come in? [long pause] [slowly] come in. [long pause] [slowly] No! You are Nexy! [long pause] [slowly] Are you a door?"
+ },
+ {
+  "id": "door-2",
+  "who": "door",
+  "voice": "N8jsIhEtPnj3PWFmH8hZ",
+  "lines": [
+   {
+    "text": "Are are a door?",
+    "prompt": "[slowly] Are are a door?"
+   },
+   {
+    "text": "Are I a door?",
+    "prompt": "[slowly] Are I a door?"
+   },
+   {
+    "text": "Are am a door?",
+    "prompt": "[slowly] Are am a door?"
+   },
+   {
+    "text": "Are is a door?",
+    "prompt": "[slowly] Are is a door?"
+   },
+   {
+    "text": "You you a door?",
+    "prompt": "[slowly] You you a door?"
+   },
+   {
+    "text": "You are a door?",
+    "prompt": "[slowly] You are a door?"
+   },
+   {
+    "text": "You I a door?",
+    "prompt": "[slowly] You I a door?"
+   },
+   {
+    "text": "You am a door?",
+    "prompt": "[slowly] You am a door?"
+   },
+   {
+    "text": "You is a door?",
+    "prompt": "[slowly] You is a door?"
+   },
+   {
+    "text": "Is you a door?",
+    "prompt": "[slowly] Is you a door?"
+   },
+   {
+    "text": "Is are a door?",
+    "prompt": "[slowly] Is are a door?"
+   },
+   {
+    "text": "Is I a door?",
+    "prompt": "[slowly] Is I a door?"
+   },
+   {
+    "text": "Is am a door?",
+    "prompt": "[slowly] Is am a door?"
+   },
+   {
+    "text": "Is is a door?",
+    "prompt": "[slowly] Is is a door?"
+   },
+   {
+    "text": "Can you a door?",
+    "prompt": "[slowly] Can you a door?"
+   },
+   {
+    "text": "Can are a door?",
+    "prompt": "[slowly] Can are a door?"
+   },
+   {
+    "text": "Can I a door?",
+    "prompt": "[slowly] Can I a door?"
+   },
+   {
+    "text": "Can am a door?",
+    "prompt": "[slowly] Can am a door?"
+   },
+   {
+    "text": "Can is a door?",
+    "prompt": "[slowly] Can is a door?"
+   }
+  ],
+  "chars": 701,
+  "prompt": "[slowly] Are are a door? [long pause] [slowly] Are I a door? [long pause] [slowly] Are am a door? [long pause] [slowly] Are is a door? [long pause] [slowly] You you a door? [long pause] [slowly] You are a door? [long pause] [slowly] You I a door? [long pause] [slowly] You am a door? [long pause] [slowly] You is a door? [long pause] [slowly] Is you a door? [long pause] [slowly] Is are a door? [long pause] [slowly] Is I a door? [long pause] [slowly] Is am a door? [long pause] [slowly] Is is a door? [long pause] [slowly] Can you a door? [long pause] [slowly] Can are a door? [long pause] [slowly] Can I a door? [long pause] [slowly] Can am a door? [long pause] [slowly] Can is a door?"
+ },
+ {
+  "id": "door-3",
+  "who": "door",
+  "voice": "N8jsIhEtPnj3PWFmH8hZ",
+  "lines": [
+   {
+    "text": "Am you a door?",
+    "prompt": "[slowly] Am you a door?"
+   },
+   {
+    "text": "Am are a door?",
+    "prompt": "[slowly] Am are a door?"
+   },
+   {
+    "text": "Am I a door?",
+    "prompt": "[slowly] Am I a door?"
+   },
+   {
+    "text": "Am am a door?",
+    "prompt": "[slowly] Am am a door?"
+   },
+   {
+    "text": "Am is a door?",
+    "prompt": "[slowly] Am is a door?"
+   }
+  ],
+  "chars": 181,
+  "prompt": "[slowly] Am you a door? [long pause] [slowly] Am are a door? [long pause] [slowly] Am I a door? [long pause] [slowly] Am am a door? [long pause] [slowly] Am is a door?"
+ }
+]

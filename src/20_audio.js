@@ -265,6 +265,18 @@ const Music = {
         7: [[0, 74, 4], [4, 71, 4], [8, 67, 8]],
       },
     },
+    // O CASTELO DO REI DO SILÊNCIO: Fá menor, 100 BPM. Um cravo em arpejo (harp) por cima do órgão, coro, sino no começo
+    // do ciclo e a chuva da tempestade; a cadência termina na dominante (Dó maior): soa como uma pergunta sem resposta
+    castle: {
+      bpm: 100, choir: true, bell: true, rain: true, harp: true,
+      chords: [[41, 0], [37, 1], [44, 1], [39, 1], [41, 0], [37, 1], [46, 0], [48, 1]],
+      melody: {
+        4: [[0, 77, 4], [4, 75, 2], [6, 73, 2], [8, 72, 8]],
+        5: [[0, 73, 6], [6, 72, 2], [8, 68, 8]],
+        6: [[0, 70, 4], [4, 73, 4], [8, 77, 4], [12, 80, 4]],
+        7: [[0, 79, 6], [6, 77, 2], [8, 76, 8]],
+      },
+    },
     // o SENTINELA (chefe da 1-3): Mi menor, 144 BPM (+6 a cada rodada). Baixo galopando em semicolcheias, tambores de
     // guerra, metais em síncope, coro e o tema do chefe por cima; a chuva continua. Toca em bossPlay.
     sentinel: {
@@ -411,6 +423,8 @@ const Music = {
     }
     // a bigorna do forte: duas batidas metálicas por compasso
     if (V.anvil && (s === 6 || s === 14)) for (const [f, a] of [[1046, 0.02], [1568, 0.012], [2637, 0.007]]) tone('triangle', f, t, 0.5, a, { verb: true, dest: B.perc });
+    // o cravo do castelo: arpejo do acorde em semicolcheias, uma oitava acima (pulsado e curto)
+    if (V.harp && !AudioSys.lite && s % 2 === 1) { const n = root + 24 + [0, third, 7, 12, 7, third, 12, 7][(s >> 1) % 8]; tone('triangle', midi(n), t, sp * 1.4, 0.022, { a: 0.003, filter: { freq: 3200 }, dest: B.organ }); }
     // o relógio do palácio: tique-taque em semínimas
     if (V.tick && s % 4 === 0) tone('square', s % 8 === 0 ? 2400 : 1800, t, 0.025, 0.02, { filter: { freq: 3000 }, dest: B.perc });
     // percussão

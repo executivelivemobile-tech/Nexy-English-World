@@ -12,6 +12,7 @@ Plataforma 2D neon-noir para ensinar inglês (nível A1) a brasileiros. Tudo est
 | TO BE PALACE (saída secreta da 1-1) | aguardando aprovação | branch `claude/jolly-faraday-8mbshk` |
 | 1-3 · Where is it? | aguardando aprovação | branch `claude/jolly-faraday-8mbshk` |
 | FORTE · Can you? | aguardando aprovação | branch `claude/jolly-faraday-8mbshk` |
+| CASTELO · Ask! (o fim do Mundo 1) | em construção: entrega 1 de 4 (a ponte, o pátio e o salão das portas) | branch `ccr-61bb2b75-eez5yz` |
 
 ## Como o jogo flui
 
@@ -49,6 +50,7 @@ Tela inicial → **mapa do Mundo 1** → fase → tela de fim → volta ao mapa.
 | C | LB | pulso da Echo (revela o escondido; no palácio, o passado; na cidade, a caixa escondida) |
 | F | Y (depois de ganhar o tiro ou o LASER; antes disso Y corre) | com o LASER (1-3): a Nexy atira; segure ↑ para mirar para cima (↑ + lado = diagonal; no ar, ↓ para baixo); segure e solte para o tiro carregado. Com FIRE, HAMMER ou CLOCK (Forte): bola de fogo, martelada, o tempo para. Sem poder: tiro da Echo (o 1º paralisa, o 2º quebra) |
 | V | | falar a frase na porta (VOICE MODE ligado); longe das portas, com o tiro: segure V e diga STOP! |
+| E | RB | gancho da pergunta (no castelo): prende numa argola ou puxa uma palavra de pedra; de novo, pula para a próxima argola |
 | M | | som liga/desliga |
 | Esc ou P | START | pausa |
 
@@ -296,6 +298,53 @@ I CAN · YOU CAN · SHE CAN · THEY CAN, com CAN'T = CAN NOT.
   muralhas.
 - **Criaturas novas**: o **MORCEGO** (dorme no teto e mergulha em onda), o **OLHO DE FERRO** e o **GUARDIÃO DE FERRO**.
 
+## O CASTELO DO REI DO SILÊNCIO · ASK! (o fim do Mundo 1, depois do Forte) · em construção
+
+No alto da montanha, acima da cidade, na tempestade: vento, chuva, raios e um castelo enorme cujas **antenas espalham o
+silêncio** (anéis ciano que crescem no céu). Lá embaixo, a cidade quase apagada. Palavra-mestra: **V O I C E** (o que
+o Rei perdeu). Música própria (Fá menor, um cravo em arpejo por cima do órgão, coro e a chuva; a cadência termina na
+dominante, como uma pergunta sem resposta).
+
+**A ideia: a Nexy pergunta, e o castelo é obrigado a responder.** No Mundo 1 inteiro o mundo perguntou e a Nexy
+respondeu. Aqui vale a **4ª LEI DAS PALAVRAS: A QUESTION NEEDS AN ANSWER** (toda pergunta pede uma resposta), e o que
+responde não pode mentir. A pergunta certa faz a coisa falar (um balão em cima dela, na voz antiga das portas) e mostrar
+o que é. Uma frase que **não é pergunta** (I CAN COME IN?) deixa tudo calado, e a Echo explica por quê.
+
+**Por que perguntas**: elas juntam tudo o que o Mundo 1 ensinou (TO BE, pronomes, passado, lugar, CAN), e são a
+armadilha clássica de quem fala português: aqui a pergunta é a mesma frase com outro tom ("Você pode entrar?"), em inglês
+**o verbo pula para a frente**. O castelo mostra esse pulo de verdade. A ordem dos desafios segue a ordem natural em que
+se aprende a perguntar: CAN I...? → IS IT...? → ARE YOU...? → WHERE IS...? → a pergunta dentro da frase (B1).
+
+Na primeira visita, o narrador apresenta o castelo e a tabela das perguntas: as palavras de IT IS BIG, YOU ARE NEXY e
+I CAN FLY em cápsulas, e o verbo sobe em arco e pousa na frente (nasce o "?"). Depois, a 4ª Lei e o gancho.
+
+**O GANCHO DA PERGUNTA** (o item novo): a Echo vira um **"?"** (E no teclado, RB no controle, HOOK no toque, que só
+aparece quando há onde prender). Numa **argola**: pendurada, ← → balançam, ↑ ↓ sobem e descem na corda, **E de novo
+pula direto para a próxima argola**, o pulo solta (com impulso; o pulo duplo do Selo ainda vale). Embaixo de uma
+**palavra de pedra**: puxa a palavra, que troca de lugar com a da esquerda. Levou um golpe: solta.
+
+| Lugar | A pergunta | O que acontece | Outro caminho (sem o inglês) |
+| --- | --- | --- | --- |
+| A ponte levadiça | a placa diz **NOBODY CAN COME IN.** → **CAN I COME IN?** (I CAN COME IN? fica calado) | o rosto de pedra do portão abre os olhos e diz **YES, YOU CAN.**; a ponte cai e vira chão | quatro **argolas** sobre o abismo, no vento, até o alto da ponte levantada e o telhado da guarita (letra V) |
+| O pátio | a **escada de palavras**: as pedras IT · IS · A · BRIDGE são fantasmas (não seguram) | embaixo da pedra IS, o gancho a puxa para a frente: **IS IT A BRIDGE?** O castelo responde YES, IT IS, as pedras viram uma escada até o terraço e nasce um **"?" de argola** no alto (letra O) | duas argolas do chão do pátio até o terraço (6 linhas acima: nem o pulo duplo chega) |
+| O salão das portas | **ARE YOU A DOOR?** (3 lacunas; a placa diz IS IT A DOOR?, mas você fala com a porta: YOU) | a de verdade diz **YES, I AM.** e abre (↑ ENTER leva ao corredor); o **MÍMICO** diz **NO, I AM NOT!** e pula para fora. A de verdade é sorteada a cada visita: é preciso perguntar | as argolas do teto até a sacada e a janela alta (letra I e uma vida) |
+
+- **Erro com retorno, sem castigo**: YOU ARE A DOOR? deixa a porta calada e a Echo lembra que em inglês o verbo vai
+  para a frente; IS YOU A DOOR? ("com YOU, ARE"); ARE I A DOOR? faz a porta responder **NO! YOU ARE NEXY!**
+- **O vento** da ponte levadiça: a cada 7 s uma rajada empurra para trás (a chuva entorta antes, com um assobio).
+- **Criatura nova: o MÍMICO**, a porta que mentia. Pula atrás da Nexy de boca aberta; o pisão fecha a boca dele por um
+  instante, o segundo pisão (ou um giro) o quebra. Quem presta atenção percebe: os mímicos respiram de leve, e no clarão
+  do raio a sombra dos dentes aparece na porta.
+- **Visual novo**: a montanha na tempestade (nuvens, lua, montanhas, a cidade apagada lá embaixo), o castelo com torres e
+  antenas, a ponte levadiça com correntes, o rosto de pedra do portão (a boca selada por uma barra), estátuas mudas
+  (a mão sobre a boca), o salão com arcos em profundidade, **vitrais que são telas** com as palavras roubadas da cidade
+  passando (HELLO, FRIEND, LIGHT...) e retratos com a boca apagada cujos olhos seguem a Nexy.
+- **O que vem nas próximas entregas**: a Galeria dos Retratos (WHERE IS THE KEY? e o retrato responde: entender a
+  resposta decide para onde ir), a Biblioteca do Silêncio (mariposas de papel que acordam com barulho; WHERE IS...? em
+  dois puxões), a Torre e a Sala das Lembranças (um jogo de dedução só com YES/NO), o **Rei do Silêncio** (três rodadas:
+  ARE YOU BIG? · WHERE ARE YOU? · WHO ARE YOU?), a leitura da história do Rei, a **Chama da Fênix** no Coração e o fim do
+  Mundo 1 (a cidade acende).
+
 ## A Echo: a primeira ferramenta (nasce na 1-1)
 
 A 1-1 começa com a Nexy **sozinha**, descendo do céu num feixe de luz. Placas de dica aparecem nos lugares certos
@@ -334,6 +383,7 @@ O jogo que vai para o jogador é só o `index.html`, autocontido. Ele é **gerad
 | `src/14_level_palace.js` | dados do TO BE PALACE (legenda, alvos do passado, altares, relógios, interruptor) |
 | `src/16_level_1-3.js` | dados da 1-3 (legenda, as caixas e os lugares delas, altares, letreiros e etiquetas) |
 | `src/18_level_fort.js` | dados do Forte (legenda, as leis de cada pedra, a tábua do Guardião, enfeites) |
+| `src/19_level_castle.js` | dados do Castelo (legenda, o atril do portão, as portas do salão, a escada de palavras, enfeites) |
 | `src/20_audio.js` | efeitos sintetizados, música em camadas com variações por fase, vozes gravadas (com a do aparelho de reserva) e reconhecimento de fala |
 | `src/30_input_render.js` | teclado, toque, controle (gamepad), escala da tela e cache dos brilhos |
 | `src/40_world.js` | tiles, blocos, runas, colisão, zonas, fundos em parallax (cidade e nave), escuridão e partículas |
@@ -351,6 +401,7 @@ O jogo que vai para o jogador é só o `index.html`, autocontido. Ele é **gerad
 | `src/84_testmode.js` | o modo teste escondido (T na tela inicial ou na pausa): pular para qualquer trecho, lista do que testar; não grava nada |
 | `src/86_fort.js` | o Forte: as pedras da lei, esmagadores, o chão que se mexe, plataformas que caem, olhos de ferro, ferro derretido, morcegos, FIRE/HAMMER/CLOCK, a chegada e o fundo |
 | `src/88_fort2.js` | o Forte: o Guardião de Ferro, a cena da lei quebrada e o Selo da Lei (pulo duplo) |
+| `src/90_castle.js` | o Castelo: a 4ª Lei (o que responde e os balões), o Gancho da Pergunta, argolas, a ponte levadiça, a escada de palavras, as portas e o mímico, a chegada e o fundo da tempestade |
 | `src/62_nexy_look.js` | o visual da Nexy em 6 estágios (boneco articulado, quadros guardados em memória; folha: `tools/look_sheet.js`) |
 | `src/75_worldmap.js` | transições (íris e fechadura) e o mapa-múndi |
 | `src/99_boot.js` | API de teste no console (`NEXY`) e partida |
@@ -359,12 +410,13 @@ O jogo que vai para o jogador é só o `index.html`, autocontido. Ele é **gerad
 | `src/levels/palace.map` | mapa ASCII do palácio (23 linhas × 150 colunas), gerado por `tools/gen_map_palace.py` |
 | `src/levels/1-3.map` | mapa ASCII da 1-3 (26 linhas × 400 colunas), gerado por `tools/gen_map_1-3.py` |
 | `src/levels/fortress.map` | mapa ASCII do Forte (36 linhas × 330 colunas), gerado por `tools/gen_map_fort.py` |
+| `src/levels/castle.map` | mapa ASCII do Castelo (36 linhas × 170 colunas por enquanto), gerado por `tools/gen_map_castle.py` |
 | `build.js` | junta tudo em `index.html` |
 | `tools/gen_map_1-2.py` | gerador do mapa da 1-2 (edite e rode para regenerar `src/levels/1-2.map`) |
 | `src/voice/` | as falas gravadas (MP3) e o `manifest.json`; o build embute tudo no `index.html` |
 | `tools/voice/` | lista as falas do jogo, agrupa para a ElevenLabs e corta o áudio em uma fala por arquivo |
 | `CLAUDE.md` | contexto de trabalho (decisões, arquitetura, regras) para continuar o projeto |
-| `tests/` | testes de regressão da 1-1, da 1-2, do palácio, da 1-3, do Forte e do mapa (Playwright + Chromium) |
+| `tests/` | testes de regressão da 1-1, da 1-2, do palácio, da 1-3, do Forte, do Castelo e do mapa (Playwright + Chromium) |
 
 ```
 node build.js          # gera index.html a partir de src/
@@ -375,7 +427,7 @@ npm test               # confere o build e roda os testes (precisa de: npm i && 
 Edite sempre em `src/` e rode `node build.js`. Mudanças feitas direto no `index.html` são apagadas no próximo build.
 
 Para testar uma fase direto, sem passar pelo mapa: no console do navegador, `NEXY.Game.enterLevel('1-2')` (ou
-`'palace'`, `'1-3'`, `'fortress'`). Ou o **modo teste**: T na tela inicial (no celular, na pausa: 5 toques em PAUSE).
+`'palace'`, `'1-3'`, `'fortress'`, `'castle'`). Ou o **modo teste**: T na tela inicial (no celular, na pausa: 5 toques em PAUSE).
 
 ## Como editar as fases
 

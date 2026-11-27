@@ -13,18 +13,18 @@ const ROOT = path.join(__dirname, '..', '..');
 const norm = s => String(s).toLowerCase().replace(/[^a-z0-9']+/g, ' ').trim();
 
 function loadData() {
-  const src = ['src/10_data.js', 'src/12_level_1-2.js', 'src/14_level_palace.js', 'src/16_level_1-3.js', 'src/18_level_fort.js']
+  const src = ['src/10_data.js', 'src/12_level_1-2.js', 'src/14_level_palace.js', 'src/16_level_1-3.js', 'src/18_level_fort.js', 'src/19_level_castle.js']
     .map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n')
     .replace(/<\/?script>/g, '').replace(/\/\*MAP:[^*]*\*\//g, '""');
   const store = {};
   const ctx = { document: { getElementById: () => null }, localStorage: { getItem: () => null, setItem() {} }, window: {}, console };
   vm.createContext(ctx);
-  vm.runInContext(src + '\n;this.__ = { WORDS, CREATURES, ECHO, MASTER_WORDS, LEVELS, PROLOGUE, ENGINE, PALACE, CITY, POWERS, SENTINEL, FORT };', ctx);
+  vm.runInContext(src + '\n;this.__ = { WORDS, CREATURES, ECHO, MASTER_WORDS, LEVELS, PROLOGUE, ENGINE, PALACE, CITY, POWERS, SENTINEL, FORT, CASTLE };', ctx);
   return ctx.__;
 }
 
 function build() {
-  const { WORDS, CREATURES, ECHO, MASTER_WORDS, LEVELS, PROLOGUE, ENGINE, PALACE, CITY, POWERS, SENTINEL, FORT } = loadData();
+  const { WORDS, CREATURES, ECHO, MASTER_WORDS, LEVELS, PROLOGUE, ENGINE, PALACE, CITY, POWERS, SENTINEL, FORT, CASTLE } = loadData();
   const out = [], seen = new Set();
   const add = (who, text, prompt) => {
     if (!text || !/[A-Za-z]/.test(text)) return;
@@ -106,8 +106,16 @@ function build() {
   add('story', FORT.seal.intro.en);
   for (const l of FORT.seal.lines) add('story', l.en);
   for (const r of FORT.seal.climb) add('echo', r.q.includes('___') ? r.q.replace('___', r.options[r.answer]) : r.options[r.answer]);
+  /* ---------------- O CASTELO: a chegada (narrador), a 4ª Lei (a voz das portas), o que o castelo responde (a voz das portas) ---------------- */
+  for (const l of CASTLE.intro) add('story', l.en);
+  add('story', CASTLE.tableLine.en);
+  add('echo', CASTLE.contrast.en, '[curious] Is it? Are you? Can I?');
+  add('door', CASTLE.law.en.charAt(0) + CASTLE.law.en.slice(1).toLowerCase() + '.', '[slowly] A question needs an answer.');
+  add('echo', CASTLE.hookLine.en);
+  add('door', CASTLE.row1.reply.en); add('door', speakable(CASTLE.row1.answer.concat('?')));
+  for (const l of ['Yes, I am.', 'No, I am not!']) add('door', l);
   // Grimório → PODERES: o botão de ouvir
-  for (const p of ['Echo pulse', 'Echo shot', 'Voice mode', 'Heart of words', 'To be ring', 'Warp card', 'Gold card', 'Compass of words', 'Seal of the law']) add('echo', p, alone(p));
+  for (const p of ['Echo pulse', 'Echo shot', 'Voice mode', 'Heart of words', 'To be ring', 'Warp card', 'Gold card', 'Compass of words', 'Seal of the law', 'Question hook']) add('echo', p, alone(p));
 
   /* ---------------- portas, altares, baú ---------------- */
   for (const id in LEVELS) {
@@ -133,6 +141,7 @@ function build() {
       if (def.nudge) for (const n of def.nudge) for (const l of n.lines) add('echo', l.en);   // dicas da Echo no altar
       if (def.nudgeMissing) add('echo', def.nudgeMissing.en);
       for (const r of def.enact || []) if (r.result.tip) add('echo', r.result.tip.en);   // retorno da Echo no erro (palácio)
+      for (const r of (def.accept || []).concat(def.enact || [])) if (r.result.reply) add('door', r.result.reply.en);   // o que o castelo responde
       if (!def.mold) continue;
       // as frases que o jogador monta: as certas, as encenações e os erros de concordância mais prováveis
       const slots = def.mold.filter(t => t === '_').length;

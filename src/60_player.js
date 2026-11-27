@@ -18,6 +18,7 @@ const P = {
     this.giant = false; this.trail = []; this.interact = null; this.lastSafe = { x: footX, y: footY }; this.jumpedSinceGround = true; this.bounceWindow = 0; this.lockRise = false; this.comboGlow = 0;
     this.riding = null; this.form = null; this.power = null; this.starT = 0;   // morreu ou trocou de fase: os poderes (1-3) se perdem
     this.squash = 0; this.sqV = 0; this.liftK = 0; this.avK = 0; this.crouchK = 0; this.turnT = 0; this.pushK = 0; this.landK = 0;
+    Hook.reset();   // o gancho do castelo solta
   },
 
   update(dt) {
@@ -35,6 +36,8 @@ const P = {
     if (down && this.onGround && !this.crouch) this.setCrouch(true);
     else if (!down && this.crouch) this.setCrouch(false);
 
+    // pendurada no gancho do castelo: a corda manda (balanço, sobe e desce); senão, a corrida, o pulo e a gravidade de sempre
+    if (Hook.state === 'swing') { Hook.drive(dt, dir); if (dir) this.facing = dir; } else {
     // aceleração e inércia
     const maxV = this.form ? 80 : run ? CFG.RUN : CFG.WALK, av = Math.abs(this.vx);
     if (this.onGround) {
@@ -68,12 +71,14 @@ const P = {
     this.vy = Math.min(this.vy + g * dt, CFG.MAX_FALL);
     // com as WINGS: segurando o pulo, a queda fica lenta (planar)
     if (this.power === 'wings' && !this.onGround && this.vy > CFG.GLIDE_FALL && holdBtn) this.vy = CFG.GLIDE_FALL;
+    }
 
     // movimento e colisão
     this.giant = this.scale > 1.5; this.spinBreak = this.spinning && this.vy > 0;
     const wasGround = this.onGround, prevFeet = this.y + this.h;
     const res = World.move(this, this.vx * dt, this.vy * dt);
     if (res.wall) this.vx = 0;
+    Hook.after();   // na corda: a Nexy fica no círculo da corda
     this.riding = null;
     if (!res.floor && this.vy >= 0) this.landOnPlatforms(prevFeet, res);
     this.pushOutOfBodies();
@@ -202,7 +207,7 @@ const P = {
   },
   enemyContacts() {
     for (const e of Ents.enemies()) {
-      if (e.state === 'held' || e.frozen > 0 || this.dead || !overlap(this, e)) continue;
+      if (e.state === 'held' || e.frozen > 0 || e.harmless || this.dead || !overlap(this, e)) continue;
       // gárgula de pedra: não machuca (é chão por cima); só voando ela ataca e pode levar pisão
       if (e.type === 'gargoyle' && e.state !== 'fly' && e.state !== 'home') continue;
       // com a STAR: quem a Nexy tocar explode (menos os gigantes, que só empurram)
@@ -252,6 +257,7 @@ const P = {
     else if (e.type === 'gargoyle') Ents.types.gargoyle.stun(e);   // vira pedra por 2 s: com giro ela quebra
     else if (e.type === 'drone') Enemy.kill(e, 'pop', this.facing);   // o drone cai com qualquer pisão
     else if (e.type === 'bat') Enemy.kill(e, 'pop', this.facing);     // o morcego também
+    else if (e.type === 'mimic') Ents.types.mimic.stomp(e);           // o mímico fecha a boca (dois pisões o quebram)
     else if (e.state === 'walk') { Ents.types.casco.toShell(e); e.immune = 0.15; Game.registerCreature('SHELL'); }
     else if (e.state === 'slide') { e.state = 'shell'; e.vx = 0; e.immune = 0.15; }
     this.y = topY - this.h;
@@ -264,6 +270,7 @@ const P = {
   },
   hurt() {
     if (this.invuln > 0 || this.dead || this.starT > 0 || TestMode.god) return;
+    Hook.release(false);   // o golpe solta o gancho
     // com um poder (LASER, WINGS), o golpe leva o poder e não a vida
     if (this.power) { Power.lose(); this.invuln = CFG.INVULN; this.dropHeld(); return; }
     if (this.aura) {
@@ -564,7 +571,10 @@ const Cam = {
     if (!P.dead) {
       const target = Math.abs(P.vx) > 40 ? sign(P.vx) * 88 : this.look;
       this.look = lerp(this.look, target, 1 - Math.exp(-dt * 2.4));
-      const tx = clamp(P.cx - CFG.VIEW_W / 2 + this.look, 0, World.pxW - CFG.VIEW_W);
+      // focus: a câmera olha para quem está falando (o portão do castelo responde do outro lado do abismo), sem perder a Nexy
+      let base = P.cx - CFG.VIEW_W / 2 + this.look;
+      if (this.focusT > 0) { this.focusT -= dt; base = clamp(this.focusX - CFG.VIEW_W / 2, P.cx - CFG.VIEW_W + 110, P.cx - 110); }
+      const tx = clamp(base, 0, World.pxW - CFG.VIEW_W);
       this.x = lerp(this.x, tx, 1 - Math.exp(-dt * 9));
       // ajuste vertical só ao pousar numa nova altura ou perto da borda da tela
       const feet = P.y + P.h;
@@ -581,6 +591,8 @@ const Cam = {
 
 /* ============================== PORTAS: desenho das inscrições e moldes ============================== */
 const Doors = {
+  // o que o ↑ faz: falar (pedestal), perguntar (o castelo), entrar (a porta que abriu), usar, ler, abrir
+  verb(d) { return d.ent && d.ent.type === 'castledoor' ? (d.ent.state === 'open' ? 'ENTER' : 'ASK') : d.def && d.def.look === 'ask' ? 'ASK' : d.kind === 'pedestal' ? 'SPEAK' : d.kind === 'engine' ? 'USE' : d.kind === 'citymap' ? 'READ' : 'OPEN'; },
   moldSprite(d) {
     const solved = d.solved ? d.solved.join(',') : '';
     const key = 'moldS:' + d.id + ':' + solved, hit = R.cache.get(key);
@@ -684,7 +696,7 @@ const Doors = {
   },
   drawPrompt(ctx, camX, camY) {
     const d = P.interact; if (!d || Game.state !== 'play') return;
-    const label = d.kind === 'pedestal' ? '↑ SPEAK' : d.kind === 'engine' ? '↑ USE' : d.kind === 'citymap' ? '↑ READ' : '↑ OPEN';
+    const label = '↑ ' + Doors.verb(d);
     const s = R.text(label, '600 10px Orbitron, Inter, sans-serif', '#22d3ee', 'rgba(0,217,249,0.7)', 6);
     const x = P.cx - camX, y = P.y - camY - 30 - Math.sin(Game.time * 4) * 2;
     capsulePath(ctx, x, y, s.w - 14, 20); ctx.fillStyle = 'rgba(2,2,2,0.7)'; ctx.fill(); ctx.strokeStyle = ca(0.6); ctx.lineWidth = 1; ctx.stroke();

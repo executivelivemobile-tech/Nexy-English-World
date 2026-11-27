@@ -9,7 +9,7 @@ Leia isto antes de mexer. O README é para pessoas; este arquivo é o mapa de tr
 - O dono escreve em português, de forma rápida e informal; responda em PT-BR, direto, sem jargão. Ele aprova fase por
   fase. **Fase aprovada não muda de comportamento** sem pedido (1-1 aprovada = commit `3702f14`; os testes a travam).
   Ele pediu depois uma 1-1 "especial": o Echo nasce nela (abertura nova), sem mudar a física nem os quebra-cabeças.
-- Branch de trabalho: `claude/jolly-faraday-8mbshk`. Commit e push sim; **PR só se ele pedir**. Mensagens de commit com
+- Branch de trabalho: `claude/jolly-faraday-8mbshk` (o castelo está sendo feito na branch da sessão `ccr-61bb2b75-eez5yz`, que saiu dela). Commit e push sim; **PR só se ele pedir**. Mensagens de commit com
   as linhas `Co-Authored-By` e `Claude-Session` que o sistema indicar. Nunca escreva nome de modelo no repositório.
 - Publicação para ele jogar: artifact `https://claude.ai/artifact/Y7vb7ZPz386U3viy46FH38`. Gere a cópia tirando o
   esqueleto (`<!DOCTYPE html>`, `<html lang="pt-BR">`, `<head>`, `<meta charset>`, a meta viewport, `</head>`,
@@ -63,6 +63,7 @@ Leia isto antes de mexer. O README é para pessoas; este arquivo é o mapa de tr
 | `14_level_palace.js` | `LEVELS.palace` (TO BE PALACE): legenda, alvos do passado (`look`: memory/knight/gate, `ghost`, `past`), altares, relógios, interruptor |
 | `18_level_fort.js` | `LEVELS.fortress` (O FORTE · CAN YOU?, `tag` 'WORLD 1 · FORTRESS', `seal: true`): legenda, `laws` (zona em colunas, `can` do começo, `text` por estado), portas `law1..law4` (`look: 'law'`, `law`), a tábua `warden` (`live` → `Warden.live`), `caves` (fundo de pedra no esgoto), `decor` do forte |
 | `16_level_1-3.js` | `LEVELS['1-3']` (WHERE IS IT?): legenda, caixas (`kind: 'box'`, `spots` com nome), altares (`BOX3_DOOR` serve aos dois do café; `quiet` esconde a inscrição), `decor` (letreiros, outdoor, etiquetas SIGN/WALL/HOLE, enfeites) |
+| `19_level_castle.js` | `LEVELS.castle` (O CASTELO · ASK!, `tag` 'WORLD 1 · CASTLE', `seal: true`, `hook: true`): legenda, `inside` (colunas com fundo de dentro), `wind` (zona do vento), `extraCreatures` (MIMIC), portas `gate` (`look: 'ask'`) e `hall` (as 4 portas do salão usam o mesmo painel), `warp` (o corredor), `decor` |
 | `20_audio.js` | `SFX`, `Music` (variantes `world1`/`map`/`nave`/`palace` com `chords` e `tick` próprios, zonas muffle/boost; trilha de chefe `sentinel` tocada por `Music.bossPlay`, ligada com `Music.fight(nome, rodada)` e desligada com `Music.fight(null)`), `VoiceClips` (vozes gravadas, `/*VOICE_PACK*/`), `Voice.say(text, who, {onBoundary,onEnd})`, `Listen` |
 | `30_input_render.js` | `Input` (teclado, toque, **gamepad** em `pollPad`), `R` (escala, sprites, glow, texto) |
 | `40_world.js` | `World` (tiles, blocos, runas `setTarget`, zonas, veils, colisão `move`), `BG` (cidade e nave), `Dark`, `FX` |
@@ -82,10 +83,11 @@ Leia isto antes de mexer. O README é para pessoas; este arquivo é o mapa de tr
 | `82_city2.js` | 1-3, a segunda metade: `Power` (poderes `P.power` laser/wings e `P.starT`; `give`/`lose`/`refill`; tiro da Nexy `press`/`shoot`, carga segurando F (`Input.held.shoot`, `touchHeld.shot`, `padHeld.shoot`); `drawBack` asas, `drawFront` canhão/estrela, `drawBolts`), `EnemyFire` (tiros ciano dos inimigos), entidades `powerup`, `drone`, `beam` (emissor: `left` com vida e `shootable`; `down` liga/desliga), `vent`, `sentinel`; `Sentinel` (`live` troca as regras do terminal por rodada, `answer`, `damage`, `roundOver`, `drawTerminal`), `SentinelScene` (a queda), `City2` (avisos, `drawShutter` do portão) |
 | `86_fort.js` | O Forte: `Fort` (leis `laws`/`can`/`inZone`/`law` (frase certa)/`shake`/`learn`, `jumpK` (YOU CAN'T JUMP = pulo 0,42), `freezeT` do CLOCK, `caught` (o olho pega: volta a c124), `drawStone`, `drawSolid` tijolos, `drawCracked`, `drawDecor`, `drawPortcullis`, `drawOverlay`, `glowA`/`glowV` âmbar e violeta), `FortIntro` (`Save.data.met.fort`), entidades `crusher` (ciclo próprio; `law` trava em cima; machuca caindo), `slab` (o chão que se mexe), `crumble` (cai 0,42 s depois de pisar), `eye` (facho, `sees` com linha de visão), `bat`, `molten` (sobe ao entrar; queima; `calm` no respawn), `FortPower` (FIRE quica, HAMMER quebra `X`, CLOCK congela inimigos com `frozen`), `BG.drawFort` (céu, aurora, lua, montanhas e castelo, torres, parede de dentro, brasas) |
 | `88_fort2.js` | `Warden` (rodadas `FORT.warden.rounds`: fly/jump/see; `live`, `answer` (stun), `damage` (fora do stun só bola e fogo), `roundOver`, `ball` (cascos `iron`), ondas do martelo, `drawTablet`, `drawBall`), entidade `warden`, `WardenScene` (CAN'T → CAN), `SealPanel` (estado `seal`, painel do Baú: leitura com COULD + escalada; fechar 1ª vez abre `keepgate`), `Seal` (pulo duplo: `ok`/`jump`, força `FORT.seal.tiers[nível].k`) |
+| `90_castle.js` | O Castelo: `Castle` (`ask`/`silent`/`reply` = a 4ª Lei, `say` + `drawBubbles` = o balão do que responde, `doorAnswer`/`mimicOut`/`useDoor`, vento `windPhase`/`windAt`, raios `flash`/`bolt`, `drawSolid`, `drawLectern`, `drawDecor` (statue, arch, screen, portrait, sealed; o resto vai para `Fort.drawDecor`), `drawFront` = chuva e clarão), `Hook` (o Gancho da Pergunta: `fire`/`pick`/`latch`/`drive`/`after`/`release`; estados fly/swing/pull), entidades `ring` (`q` = o "?" de uma pergunta), `drawbridge` (`face`, `lower`, `wall`), `wordrow` + `wordstone` (a frase de pedra), `castledoor`, `mimic`; `CastleIntro` (`Save.data.met.castle`/`hook`); `BG.drawCastle` (`makeCastleFar`/`makeCastleKeep`/`makeCastleHall`) |
 | `84_testmode.js` | `TestMode` (escondido para o dono: T na tela inicial ou na pausa, 5 toques em PAUSE, `#teste`): pula para trechos de cada fase (`LEVELS[].spots`), lista do que testar (localStorage próprio), ajudas; a partida de teste não grava (`Save.sandbox`) e `Game.toMap` chama `TestMode.end()` (volta o progresso, vidas e orbes) |
 | `99_boot.js` | `window.NEXY` (API de teste) e `Game.boot()` |
 
-- Cenas: `Game.scene()` devolve a cena ativa (`Cine`, `Birth`, `Prologue`, `Glitch`, `Warp`, `PalaceSwitch`, `PalaceIntro`, `CompassScene`, `CityIntro`, `SentinelScene`, `FortIntro`, `WardenScene`, `Arrival`); todas têm `zoom`, `sat`, `letter`,
+- Cenas: `Game.scene()` devolve a cena ativa (`Cine`, `Birth`, `Prologue`, `Glitch`, `Warp`, `PalaceSwitch`, `PalaceIntro`, `CompassScene`, `CityIntro`, `SentinelScene`, `FortIntro`, `WardenScene`, `CastleIntro`, `Arrival`); todas têm `zoom`, `sat`, `letter`,
   `timeScale`, `update`, `key`, `drawWorld`, `drawScreen`. `Game.echoBorn` = o Echo já existe nesta partida (na 1-1
   começa falso; a porta com `birth: 'echo'` dispara `Birth`).
 - Estados do `Game.state`: `title`, `map`, `play`, `panel`, `chest`, `engine`, `citymap`, `cinematic`, `pause`, `grimoire`, `assist`,
@@ -95,9 +97,9 @@ Leia isto antes de mexer. O README é para pessoas; este arquivo é o mapa de tr
 - Mapas ASCII em `src/levels/*.map` (o build troca `/*MAP:id*/`). A 1-2 é gerada por `tools/gen_map_1-2.py`
   (edite o gerador e rode `python3 tools/gen_map_1-2.py src/levels/1-2.map`); o palácio por `tools/gen_map_palace.py`.
 - Frases: `accept` → `Sentence.apply` (tipos `open`, `transform`, `exit`, `target`, `targets` (vários, um de cada vez),
-  `echo`, `we`, `beswitch`, `box` (`target` + `spot`: a caixa voa para o lugar dito), `core` (o terminal do Sentinela), `law` (a pedra da lei do Forte), `warden` (a tábua do Guardião)); uma porta com `live(def)` troca
+  `echo`, `we`, `beswitch`, `box` (`target` + `spot`: a caixa voa para o lugar dito), `core` (o terminal do Sentinela), `law` (a pedra da lei do Forte), `warden` (a tábua do Guardião), `ask` (o castelo: a coisa responde, `Castle.ask`)); uma porta com `live(def)` troca
   as próprias regras ao abrir o painel; `enact` → `Sentence.enact` (`morph`, `mirror`, `crawler`, `confused` com alvo único ou
-  lista, `stone` (a pedra da lei treme: a lei não mudou)); qualquer `enact` pode ter `tip: {en, pt}` = a Echo explica o erro 0,5 s depois (sem dar a frase pronta).
+  lista, `stone` (a pedra da lei treme: a lei não mudou), `silent` (o castelo fica calado: não é pergunta), `reply` (o castelo dá outra resposta verdadeira)); qualquer `enact` pode ter `tip: {en, pt}` = a Echo explica o erro 0,5 s depois (sem dar a frase pronta).
 - Runas/alvos: `hFirst` encolhe a altura primeiro (o portão afunda); `small: {w:0,h:0}` = não existe (ponte que caiu).
 - `levelTag(L)`: 'WORLD 1-2' ou, para fases com nome (palácio), 'WORLD 1'.
 
@@ -259,6 +261,59 @@ confortáveis = 3 linhas (96 px). Gigante = 44×92 px e quebra `X` (vidro rachad
 - Mapa: marco do Forte com telhados violeta, bandeira e janelas âmbar; constelação IRON (`MASTER_WORDS.IRON`).
 - Responder na tábua antes de o Guardião acordar já o derruba (ele acorda caído).
 
+## 5e. O CASTELO DO REI DO SILÊNCIO "ASK!" (o fim do Mundo 1; 36 linhas; fora, chão na linha 30; dentro, na 24)
+
+- **Em construção, em 4 entregas** (o dono disse "você é o engenheiro responsável": as decisões abaixo foram minhas e
+  ele pode mudar). Entrega 1 (feita): a ponte levadiça, o pátio, o salão das portas e o corredor (170 colunas). A fase
+  ainda **não tem saída** (o corredor termina na porta fechada da galeria), então não conta como concluída.
+- **Decisões de história**: o vilão é o **Rei do Silêncio** (máscara de espelho sem boca, manto de estática, coroa de
+  cápsulas = as palavras roubadas; as antenas do castelo calam a cidade: "Nobody says hello" do Baú). Nada diabólico.
+  A virada: a **voz antiga das portas** (Elder Rowan, o HE da tabela do TO BE) é a voz do Rei, que fugiu quando ele teve
+  medo; ela guiou a Nexy desde a 1-1. No fim a Nexy pergunta WHO ARE YOU?, ele não consegue responder, ela dá a ele a
+  primeira palavra (HELLO) e ele diz "Hello... world." (o nome do Mundo 1). O castelo responde na voz das portas.
+- **Acréscimo ao Coração (decidido)**: a **CHAMA DA FÊNIX** (renascer no lugar uma vez por fase; a escalada fortalece),
+  do Mundo 2 em diante. A Nexy vira PHOENIX (estágio 5, já existe) ao concluir o castelo.
+- **Mecânica**: a 4ª LEI (A QUESTION NEEDS AN ANSWER): `Sentence` tipo `ask` → `Castle.ask` (o alvo responde num balão,
+  voz `door`, e mostra a verdade); `enact` `silent` (não é pergunta: "…" + dica da Echo) e `reply` (outra resposta).
+  Ordem de aquisição das perguntas (Pienemann): CAN I...? → IS IT...? → ARE YOU...? → WHERE IS...? → pergunta dentro
+  da frase (B1+, na escalada). A dica central: em português pergunta-se com o tom; em inglês o verbo vai para a frente.
+- **Gancho** (`Hook`, só em fases com `hook: true`): E / RB (no castelo RB deixa de correr) / botão HOOK no toque (só
+  aparece com alvo). `pick`: o alvo mais perto no alcance (256; pedras 320), de preferência à frente; argolas só acima
+  da mão; no ar a argola ganha da pedra (+600). Pendurada (`P.update` chama `Hook.drive` no lugar da corrida e da
+  gravidade; `Hook.after` segura a corda): ← → balançam (560 px/s²), ↑ ↓ mudam a corda (40-256, 170 px/s), E com outra
+  argola ao alcance **pula direto para ela**, pular solta (vy −500, o pulo duplo do Selo volta), golpe solta, os pés no
+  chão soltam. Pedra: `wordstone.pull` troca com a da esquerda; `wordrow.check` na ordem `answer` resolve.
+- A Ponte (0-37): CAN `a` c4, I `b` c7, IS `c` c10 (L26); atril `!` c13 (NOBODY CAN COME IN. → CAN I COME IN?; I CAN
+  COME IN? = dica do tom). Abismo c15-31 (morte). Ponte levadiça `D` (hinge c32, 17 de comprimento; levantada é uma
+  parede invisível T.RUNE na coluna 31, linhas 14-29; `Cam.focusX/focusT` vira a câmera para o rosto do portão quando
+  ele responde). Outro caminho: argolas c18 L24, c22 L21, c26 L17, c29 L11 (letra V c24 L18) → alto da ponte (L14) →
+  telhado da guarita (c32-37, L12). Vento: `wind` c0-37, ciclo de 7 s (`Castle.windPhase`: aviso 4,6-5,4 s, rajada
+  5,4-7 s), empurra para a esquerda (no chão 55 px/s, no ar e na corda bem mais).
+- O Pátio (38-60): checkpoint c40; a escada de palavras `w` c49 L27 (4 pedras de 3 colunas, `rise: 1`: linhas 27, 26,
+  25, 24 = o terraço). Fantasmas até virar pergunta; a Nexy anda embaixo e puxa. Resolvida: plataformas (`plat`) e o
+  "?" de argola em c60 L20. Outro caminho: argolas c54 L21 e c58 L18 (letra O c57 L17). Terraço c61-75 L24 (6 linhas
+  acima do pátio: o pulo duplo do Selo de Ferro não chega; o da Coroa chega, prêmio de quem acertou mais no Forte).
+- O Salão das Portas (76-127): fachada c76-77 (entrada L20-23), teto até L9, checkpoint c79, ARE `d` c82, YOU `e` c85,
+  DOOR `f` c88 (L20); as 4 portas `6 7 8 9` c93/100/107/114 (`castledoor`, painel `hall`: ARE YOU A DOOR?; a de verdade
+  é `Castle.realDoor`, sorteada no `setup`, `forceDoor` fixa). Mímico: `NO, I AM NOT!` → `mimicOut` (some do painel,
+  `mimic` pula; `harmless` com a boca fechada; morrer na sala o apaga, como todo inimigo). Real: `YES, I AM.` → `open`,
+  ↑ ENTER (`Castle.useDoor` → íris → `warp` c131 L23). Outro caminho: argolas c98 L15, c106 L14, c114 L13 (letra I
+  c110 L12), sacada `=` c119-123 L16 (vida c121), janela c124-127 L13-15. Morcego c104.
+- O Corredor (128-169): checkpoint c132, retratos, a porta da galeria fechada (c158). A Echo avisa que continua depois.
+- Vozes: as falas novas (74) já estão em `tools/voice/lines.json`/`chunks.json`; o conector ElevenLabs não estava nesta
+  sessão, então elas saem na voz do aparelho (o que só usa palavras gravadas sai na voz das portas, palavra por palavra:
+  YES, YOU CAN · YES, I AM · NO, I AM NOT · IS IT A BRIDGE).
+- **Próximas entregas**: 2) Galeria dos Retratos (WHERE IS THE KEY? → o retrato responde em voz e o texto só aparece
+  1,5 s depois; entender decide para onde ir) e Biblioteca do Silêncio (mariposas de papel que acordam com o barulho de
+  correr e pousar de alto; a frase de pedra com WHERE em dois puxões). 3) Torre e Sala das Lembranças (o retrato do Rei
+  jovem só diz YES/NO: IS IT UNDER THE TABLE?, lugar sorteado, menos perguntas = mais pontos) e o Rei (rodadas ARE YOU
+  BIG? · WHERE ARE YOU? (escutar sob pressão) · WHO ARE YOU? (ele leva a Echo: sem dicas); sem inglês: derrubar os
+  lustres com o gancho e quebrar a coroa; a música começa só com o coração e cada pergunta certa devolve um instrumento).
+  4) Leitura da história do Rei (WAS/COULD), escalada (Is it a door? × Is a door?; He is 1000 years old × He has...;
+  Do you know where the key is?), a frase final "_ !" (HELLO), a cena, a Chama da Fênix, o mapa acendendo, WORLD 1 CLEAR
+  com as palavras do jogador, e o caderno do aluno (o que ele acerta e erra no Mundo 1, para o castelo escolher o que
+  revisar).
+
 ## 6. Testes (`node tests/run.js [filtro]`, Playwright, ~3 min)
 
 - `tests/harness.js`: `openGame(browser, {level, echo})` entra direto na fase (sem a chegada: `Game.noIntro`) e troca
@@ -276,6 +331,9 @@ confortáveis = 3 linhas (96 px). Gigante = 44×92 px e quebra `X` (vidro rachad
 - `HELP13.walk(dir, frames, stop)` anda e pula sozinho ao travar ou na beirada (como o jogador); `HELP13.off(g)` espera um
   portão de laser apagar. Para subir num degrau de 1 bloco (o poste) use `hop` (andando ele passa por cima).
   No painel, a mesma palavra não entra duas vezes (frases com SIGN SIGN não existem para o jogador).
+- Castelo: `HELPC` em `tests/run.js` (`hit` pega palavra com pulo, `ask` monta no painel, `settle` espera o painel fechar,
+  `swingTo` balança e pula de argola em argola só com os controles, `rings`). A íris da porta não anda sozinha nos
+  testes: chame `Transition.update(1/60)` até `Transition.active` ficar falso. `Castle.realDoor` fixa a porta de verdade.
 - Toda mudança: `node build.js` e a suíte inteira verde antes do push.
 
 ## 7. Próximos passos e ideias anotadas

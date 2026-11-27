@@ -157,6 +157,8 @@ const WORDS = {
   FIRE:    { cls: 'noun', pt: 'fogo', say: 'fire', lore: 'Bolas de fogo que quicam pelo chão. Os morcegos têm medo delas.' },
   HAMMER:  { cls: 'noun', pt: 'martelo', say: 'hammer', lore: 'Golpe de perto. Quebra o ferro rachado e derruba quem estiver na frente.' },
   CLOCK:   { cls: 'noun', pt: 'relógio', say: 'clock', lore: 'Para o tempo por alguns segundos: tudo fica parado, menos a Nexy.' },
+  // O CASTELO DO REI DO SILÊNCIO (o castelo do Mundo 1): a Nexy pergunta, e o castelo é obrigado a responder
+  'COME IN': { cls: 'verb', pt: 'entrar', say: 'come in', lore: 'CAN I COME IN? = posso entrar? Quem pede licença com a pergunta certa nunca fica do lado de fora.' },
 };
 const CREATURES = {
   CRAWLER: { pt: 'rastejante', say: 'Crawler', lore: 'Rasteja porque nunca aprendeu a falar.' },
@@ -170,6 +172,7 @@ const CREATURES = {
   BAT:      { pt: 'morcego', say: 'Bat', lore: 'Dorme de cabeça para baixo no teto. Quando a Nexy passa embaixo, mergulha em onda. Pisão, fogo ou martelo derrubam.' },
   EYE:      { pt: 'olho de ferro', say: 'Iron eye', lore: 'Vigia a galeria com um facho de luz. Se te vê, os guardas te põem para fora da sala. O facho não atravessa os pilares.' },
   WARDEN:   { pt: 'guardião de ferro', say: 'Iron Warden', lore: 'Escreve as leis do forte numa tábua de ferro. Reescreva a lei e ele cai; ou jogue nele as bolas de ferro que ele mesmo solta.' },
+  MIMIC:    { pt: 'mímico', say: 'Mimic', lore: 'Finge ser uma porta do castelo. Uma pergunta (ARE YOU A DOOR?) o obriga a dizer a verdade. Pisão fecha a boca dele por um instante; com giro, ele se quebra.' },
 };
 // O ECHO, o companheiro da Nexy: se apresenta na primeira partida e fala nas horas certas (frases A1 com legenda)
 const ECHO = {
@@ -231,6 +234,18 @@ const ECHO = {
     wardenDark: [{ en: 'I can not see! The tablet!', pt: 'Está tudo escuro! A minha luz ainda alcança a tábua: leia a lei.' }],
     seal: [{ en: 'Jump, and jump again!', pt: 'O SELO DA LEI: no ar, aperte o pulo de novo. Pulo duplo, do Forte em diante.' }],
     fortWin: [{ en: 'You can! We can!', pt: 'Você pode! Nós podemos! A porta do forte abriu.' }],
+    // O CASTELO: a 4ª Lei (toda pergunta pede uma resposta) e o Gancho da Pergunta
+    castle: [{ en: 'Ask, and it must answer!', pt: 'Aqui nada fala sozinho. Aperte ↑ no atril e faça a pergunta: o castelo é obrigado a responder.' }],
+    hook: [{ en: 'I am a hook now!', pt: 'Aqui eu viro uma pergunta: um gancho. Perto de uma argola, aperte E (RB no controle, HOOK no toque). Pule para soltar.' }],
+    hookClimb: [{ en: 'Up and down!', pt: 'Pendurada: ↑ sobe pela corda, ↓ desce, ← → balançam. Com outra argola por perto, E de novo pula direto para ela. Pule para soltar.' }],
+    wind: [{ en: 'The wind! Hold on!', pt: 'Cuidado: o vento empurra para trás. Espere a rajada passar (a chuva entorta antes).' }],
+    row: [{ en: 'A bridge of words!', pt: 'É uma frase de pedra: IT IS A BRIDGE. Ela não te segura. Puxe o verbo para a frente com o gancho (E) e faça a pergunta.' }],
+    rowWrong: [{ en: 'The verb goes first!', pt: 'Numa pergunta, o verbo vai para a frente: IS IT...? Puxe a palavra certa (cada puxão a troca com a da esquerda).' }],
+    rowOk: [{ en: 'Look! A question mark!', pt: 'Toda pergunta termina num ponto de interrogação. Aqui ele é um gancho: pendure-se nele (E)!' }],
+    doors: [{ en: 'Four doors... which one is true?', pt: 'Quatro portas, mas algumas mentem. Pergunte a cada uma: ela é obrigada a dizer a verdade.' }],
+    mimic: [{ en: 'A mimic! Look out!', pt: 'Um mímico! Ele fingia ser uma porta. O pisão fecha a boca dele; com giro (X), ele quebra.' }],
+    realDoor: [{ en: 'It is a door! Go in!', pt: 'Essa é uma porta de verdade. Aperte ↑ para entrar.' }],
+    soon: [{ en: 'It is closed... for now.', pt: 'Daqui para a frente o castelo ainda está sendo construído: a Galeria dos Retratos vem na próxima entrega.' }],
   },
 };
 // A LEI DAS PALAVRAS: o prólogo da primeira partida (73_echo.js → Prologue). Quem fala é o narrador (a voz antiga);
@@ -392,6 +407,31 @@ const FORT = {
     ],
   },
 };
+/* ============================== O CASTELO DO REI DO SILÊNCIO (o fim do Mundo 1) ==============================
+   No Mundo 1 inteiro o mundo perguntou e a Nexy respondeu. No castelo, ela pergunta: a 4ª LEI DAS PALAVRAS diz que
+   toda pergunta pede uma resposta, e o que responde é obrigado a dizer a verdade (o chão falso cai, o mímico se mostra).
+   A ordem dos desafios segue a ordem natural em que se aprende a perguntar: CAN I...? → IS IT...? → ARE YOU...? →
+   WHERE IS...? → a pergunta dentro da frase (DO YOU KNOW WHERE IT IS?, B1+). Em português a pergunta é a mesma frase
+   com outro tom ("Você pode entrar?"); em inglês o verbo pula para a frente. O castelo mostra esse pulo de verdade. */
+const CASTLE = {
+  intro: [
+    { en: 'This is the castle of the Silent King.', pt: 'Este é o castelo do Rei do Silêncio, no alto da montanha.' },
+    { en: 'Here, nobody speaks. Nobody answers.', pt: 'Aqui, ninguém fala. Ninguém responde.' },
+    { en: 'But a question needs an answer.', pt: 'Mas toda pergunta pede uma resposta. E aqui, a resposta é sempre a verdade.' },
+  ],
+  tableLine: { en: 'Ask! The verb jumps to the front.', pt: 'Para perguntar em inglês, o verbo pula para a frente.' },
+  // a tabela: a frase e a pergunta, com o verbo pulando para a frente (v = a posição do verbo na frase)
+  table: [
+    { s: ['IT', 'IS', 'BIG'], v: 1, pt: 'é grande → é grande?' },
+    { s: ['YOU', 'ARE', 'NEXY'], v: 1, pt: 'você é a Nexy → você é a Nexy?' },
+    { s: ['I', 'CAN', 'FLY'], v: 1, pt: 'eu posso voar → eu posso voar?' },
+  ],
+  contrast: { en: 'Is it? Are you? Can I?', pt: 'Em português, a pergunta é a mesma frase com outro tom. Em inglês, não: o verbo vai para a frente.' },
+  law: { en: 'A QUESTION NEEDS AN ANSWER', pt: 'toda pergunta pede uma resposta' },
+  hookLine: { en: 'A question is a hook.', pt: 'Uma pergunta é um gancho: ela puxa a resposta. Aqui, a Echo vira um.' },
+  // a frase de pedra do pátio: cada puxão do gancho troca a palavra com a da esquerda; na ordem da pergunta ela vira chão
+  row1: { words: ['IT', 'IS', 'A', 'BRIDGE'], answer: ['IS', 'IT', 'A', 'BRIDGE'], reply: { en: 'Yes, it is.', pt: 'Sim, é. (A ponte acreditou e virou chão.)' } },
+};
 // o SENTINELA (o chefe da 1-3): a cada rodada o núcleo fica num lugar diferente perto do escudo.
 // Quem diz no terminal onde ele está (IT IS UNDER THE SHIELD) abre o escudo por 'open' s; sem inglês, ele esquenta
 // a cada 'heat.every' s de luta e fica aberto 'heat.open' s (outro caminho, mais difícil).
@@ -432,6 +472,7 @@ const MASTER_WORDS = {
   TOBE:  { pt: 'ser / estar (to be)', say: 'To be', lore: 'Quatro letras, um verbo inteiro: AM, IS, ARE, WAS, WERE. O palácio dele acendeu quando você disse quem era e quem é.' },
   CITY:  { pt: 'cidade', say: 'City', lore: 'Quatro letras espalhadas pelos telhados, na chuva. Quem sabe dizer onde as coisas estão encontra todas.' },
   IRON:  { pt: 'ferro', say: 'Iron', lore: 'Quatro letras no forte: no pilar da ponte velha, sobre o poço, atrás do ferro rachado e na torre que o ferro derretido sobe.' },
+  VOICE: { pt: 'voz', say: 'Voice', lore: 'O que o Rei do Silêncio perdeu. Cinco letras escondidas no castelo, cada uma num lugar que só uma pergunta encontra.' },
 };
 const PHRASES_PT = {
   'HELLO!': 'Olá!', 'HOW ARE YOU?': 'Como você está?', 'WHAT IS THIS?': 'O que é isso?',
@@ -442,6 +483,7 @@ const PHRASES_PT = {
   'HOW WAS NEXY YESTERDAY?': 'Como a Nexy estava ontem?', 'HOW IS NEXY TODAY?': 'Como a Nexy está hoje?',
   'HOW WERE THEY YESTERDAY?': 'Como eles eram ontem?', 'WHO WERE YOU? WHO ARE YOU?': 'Quem você era? Quem você é?',
   'WHERE IS THE BOX?': 'Onde está a caixa?', 'WHERE IS IT?': 'Onde está?', 'WHERE IS THE CORE?': 'Onde está o núcleo?',
+  'NOBODY CAN COME IN.': 'Ninguém pode entrar. (Pergunte ao portão: posso entrar?)',
 };
 
 /* ============================== LEGENDA GLOBAL ============================== */
@@ -564,7 +606,7 @@ const WORLDS = {
       { id: '1-3', label: '1-3', name: 'WHERE IS IT?', x: 560, y: 340, icon: 'tower' },
       { id: 'ghost', label: 'PUSH?', name: 'PUSH OR PULL?', x: 470, y: 180, icon: 'ghost' },
       { id: 'fortress', label: 'FORT', name: 'CAN YOU?', x: 700, y: 250, icon: 'fortress' },
-      { id: 'castle', label: 'CASTLE', name: 'THE CASTLE', x: 840, y: 150, icon: 'castle' },
+      { id: 'castle', label: 'CASTLE', name: 'ASK!', x: 840, y: 150, icon: 'castle' },
     ],
     // pts = pontos intermediários do caminho (curvas); unlock = [fase, saída]
     edges: [

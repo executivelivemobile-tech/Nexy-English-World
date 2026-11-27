@@ -2528,6 +2528,242 @@ test('Forte: FIRE quica e derruba o morcego; CLOCK para o tempo (pedras, inimigo
   expect(r.grim, 'FIRE e CLOCK no Grimório');
 }, LF);
 
+/* ---------------- O CASTELO DO REI DO SILÊNCIO · ASK! ---------------- */
+const LC = { level: 'castle' };
+// HC: pegar palavra (pulo de verdade), perguntar no painel, andar com pulos, e o balanço de argola em argola (só controles)
+const HELPC = () => {
+  window.HC = {
+    hit(c, r) { H.tp(c, r + 3, 999); H.set([]); H.press('jump'); H.set(['jump']); H.step(30); H.set([]); H.step(40); },
+    ask(id, words) { const G = NEXY.Game, d = NEXY.World.doors[id]; G.openPanel(d); Panel.slots = words.map(w => G.bar.indexOf(w)); Panel.resolve(Sentence.judge(d.def, words), words); },
+    // o painel fecha depois da animação (setTimeout): espera e anda a simulação
+    async settle(ms = 1700) { await H.wait(ms); H.step(60); },
+    at() { return { c: +(P.cx / TS).toFixed(1), feet: +((P.y + P.h) / TS).toFixed(2), st: Hook.state, ground: P.onGround, dead: P.dead }; },
+    // pendurada numa argola: balança (a seta acompanha o movimento) e, quando a próxima argola fica ao alcance, E de novo
+    // prende direto nela (de argola em argola, como a jogadora faz)
+    swingTo(next) {
+      for (let i = 0; i < 700; i++) {
+        // longe demais: sobe na corda (↑) enquanto balança
+        const far = Math.hypot(next.x + 11 - P.cx, next.y + 11 - (P.y + 14)) > 236;
+        H.set(far ? [P.vx >= 0 ? 'right' : 'left', 'up'] : [P.vx >= 0 ? 'right' : 'left']); H.step(1);
+        if (P.dead || !Hook.state) return false;
+        if (Hook.best === next) { H.press('hook'); H.step(2); return Hook.state === 'swing' && Hook.target === next; }
+      }
+      return false;
+    },
+    rings(c0, c1) { return Ents.list.filter(e => e.type === 'ring' && !e.q && e.x >= c0 * TS && e.x < c1 * TS).sort((a, b) => a.x - b.x); },
+  };
+};
+
+test('Castelo: carrega com VOICE, 7 palavras, 3 letras (por enquanto), morcego e mímico, barra de 12, gancho, música e fundo próprios; no mapa vem depois do Forte', async ({ page }) => {
+  const r = await page.evaluate(() => ({ mw: NEXY.World.level.masterWord, T: NEXY.World.totals, bar: NEXY.Game.barMax(), music: Music.variant, bg: NEXY.World.level.bg,
+    tag: levelTag(NEXY.World.level), node: WORLDS[1].nodes.find(n => n.id === 'castle').name, edge: WORLDS[1].edges.find(e => e.b === 'castle').unlock.join(' '), hook: Hook.available(),
+    rings: Ents.list.filter(e => e.type === 'ring').length, doors: Object.keys(NEXY.World.doors).sort().join(' ') }));
+  expect(r.mw === 'VOICE' && r.T.words === 7 && r.T.letters === 3 && r.T.exits === 0, `VOICE, 7 palavras, 3 letras (${JSON.stringify(r.T)})`);
+  expect(r.T.creatureList.includes('BAT') && r.T.creatureList.includes('MIMIC'), `criaturas (${r.T.creatureList})`);
+  expect(r.bar === 12 && r.music === 'castle' && r.bg === 'castle' && r.tag === 'WORLD 1 · CASTLE' && r.node === 'ASK!' && r.edge === 'fortress normal', `dados (${JSON.stringify(r)})`);
+  expect(r.hook && r.rings === 9 && r.doors === 'gate hall1 hall2 hall3 hall4', `gancho, argolas e portas (${JSON.stringify(r)})`);
+}, LC);
+
+test('Castelo A: o portão — NOBODY CAN COME IN. I CAN COME IN? fica calado (a Echo explica o tom); CAN I COME IN? → YES, YOU CAN, a ponte desce e se atravessa andando', async ({ page }) => {
+  await page.evaluate(HELPC);
+  const r0 = await page.evaluate(() => {
+    const G = NEXY.Game; HC.hit(4, 26); HC.hit(7, 26); HC.hit(10, 26);
+    H.tp(13, 29, 999); H.step(5);
+    const out = { bar: G.bar.join(' '), verb: P.interact && Doors.verb(P.interact) };
+    // sem a ponte, andar para a direita cai no abismo
+    const br = Ents.list.find(e => e.type === 'drawbridge'); out.up = br.state; out.wall = NEXY.World.type(31, 20);
+    HC.ask('gate', ['I', 'CAN']);
+    return out;
+  });
+  expect(r0.bar === 'CAN I IS' && r0.verb === 'ASK' && r0.up === 'up' && r0.wall !== 0, `palavras, ↑ ASK e a ponte levantada fecha a frente do portão (${JSON.stringify(r0)})`);
+  await page.evaluate(() => HC.settle());
+  const r1 = await page.evaluate(() => {
+    const br = Ents.list.find(e => e.type === 'drawbridge'), out = { st: br.state, tip: Echo.line && Echo.line.en, silent: Castle.bubbles.some(b => b.line.en === '…') };
+    HC.ask('gate', ['CAN', 'I']); return out;
+  });
+  expect(r1.st === 'up' && r1.silent && r1.tip === 'That is not a question!', `I CAN COME IN? não é pergunta: o portão fica calado (${JSON.stringify(r1)})`);
+  await page.evaluate(() => HC.settle());
+  const r2 = await page.evaluate(() => {
+    H.step(220);
+    const br = Ents.list.find(e => e.type === 'drawbridge'), out = { st: br.state, plat: br.plat, said: Castle.bubbles.some(b => b.line.en === 'Yes, you can.') || Castle.flags.saidGate, wall: NEXY.World.type(31, 20) };
+    NEXY.Game.simTime = 0.2; H.set(['right']); for (let i = 0; i < 700 && P.cx < 41 * TS && !P.dead; i++) H.step(1); H.set([]);
+    out.end = HC.at(); return out;
+  });
+  expect(r2.st === 'down' && r2.plat && r2.wall === 0, `a ponte desceu e virou chão (${JSON.stringify(r2)})`);
+  expect(!r2.end.dead && r2.end.c >= 40 && r2.end.feet === 30, `atravessa a ponte e o portão andando até o pátio (${JSON.stringify(r2.end)})`);
+}, LC);
+
+test('Castelo A, outro caminho: sem a pergunta, o gancho de verdade leva de argola em argola pelo abismo (com o vento) até o alto da ponte levantada e o telhado da guarita; a letra V fica no balanço', async ({ page }) => {
+  await page.evaluate(HELPC);
+  const r = await page.evaluate(() => {
+    const out = {}; NEXY.Game.simTime = 0.5;
+    H.tp(13, 29, 999); H.set([]); H.step(5);
+    H.set(['right']); H.step(10); H.press('jump'); Input.held.jump = true; H.step(10); H.press('hook'); H.step(10); Input.held.jump = false;
+    out.first = Hook.state;
+    const rings = HC.rings(15, 32); out.n = rings.length; out.ok = [];
+    for (let k = 1; k < rings.length; k++) { const ok = HC.swingTo(rings[k]); out.ok.push(ok); if (!ok) break; }
+    // da última argola: sobe na corda, balança para a frente e, passando da argola, pula (e o pulo duplo do Selo) para o telhado
+    NEXY.Save.data.heart.seal = 1; H.set(['up']); H.step(30);
+    for (let i = 0; i < 300 && !(P.vx > 90 && P.cx > Hook.ax); i++) { H.set([P.vx >= 0 ? 'right' : 'left']); H.step(1); }
+    H.set(['right']); H.press('jump'); Input.held.jump = true; H.step(16); H.press('jump'); H.step(30); Input.held.jump = false; H.step(60);
+    out.top = HC.at();
+    // do telhado para o pátio
+    H.set(['right']); for (let i = 0; i < 400 && P.cx < 40 * TS && !P.dead; i++) { H.step(1); if (P.onGround && NEXY.World.type(Math.floor((P.cx + 20) / TS), Math.floor((P.y + P.h - 4) / TS)) !== 0) { H.press('jump'); Input.held.jump = true; } if (P.vy > 0) Input.held.jump = false; }
+    H.set([]); H.step(40); out.end = HC.at(); out.V = NEXY.Game.letters[0];
+    return out;
+  });
+  expect(r.first === 'swing' && r.n === 4 && r.ok.length === 3 && r.ok.every(Boolean), `de argola em argola (${JSON.stringify(r)})`);
+  expect(!r.end.dead && r.end.c >= 38 && r.end.feet === 30, `chega no pátio por cima da guarita (${JSON.stringify(r)})`);
+  expect(r.V, 'a letra V fica no balanço');
+}, LC);
+
+test('Castelo pátio: a escada de palavras — fantasma não segura; o gancho embaixo da pedra IS a puxa para a frente (troca com a da esquerda): IS IT A BRIDGE?, o castelo responde, vira chão e nasce o "?"; com pulos de verdade se sobe até o terraço; puxar a errada não resolve', async ({ page }) => {
+  await page.evaluate(HELPC);
+  const r = await page.evaluate(() => {
+    const out = {}, row = Ents.list.find(e => e.type === 'wordrow');
+    const under = w => { const s = row.stones.find(q => q.word === w); H.tp(Math.floor((s.x + s.w / 2) / TS), 29, 999); H.set([]); H.step(8); return s; };
+    // fantasma: pular nela não segura
+    under('IT'); H.press('jump'); Input.held.jump = true; H.step(40); Input.held.jump = false; H.step(40); out.ghost = HC.at();
+    // puxar a última (BRIDGE) troca com o A: ainda não é pergunta
+    under('BRIDGE'); out.best = Hook.best && Hook.best.word; H.press('hook'); H.step(40); out.o1 = row.order.join(' '); out.s1 = row.solved;
+    under('A'); H.press('hook'); H.step(40); out.o2 = row.order.join(' ');
+    // o verbo: IS para a frente
+    under('IS'); H.press('hook'); H.step(40); out.o3 = row.order.join(' '); out.s3 = row.solved;
+    H.step(120); out.plat = row.stones.every(s => s.plat); out.q = Ents.list.some(e => e.type === 'ring' && e.q);
+    out.said = Castle.bubbles.map(b => b.line.en);
+    return out;
+  });
+  expect(r.ghost.feet === 30 && !r.ghost.dead, `pedra fantasma não segura (${JSON.stringify(r.ghost)})`);
+  expect(r.best === 'BRIDGE' && r.o1 === 'IT IS BRIDGE A' && !r.s1 && r.o2 === 'IT IS A BRIDGE', `cada puxão troca com a da esquerda (${JSON.stringify(r)})`);
+  expect(r.o3 === 'IS IT A BRIDGE' && r.s3 && r.plat && r.q, `IS IT A BRIDGE? vira chão e nasce o "?" (${JSON.stringify(r)})`);
+  const r2 = await page.evaluate(() => {
+    H.tp(46, 29, 999); H.step(5); const row = Ents.list.find(e => e.type === 'wordrow'); H.set(['right']);
+    for (let i = 0; i < 600 && P.cx < 63 * TS && !P.dead; i++) {
+      H.step(1);
+      // pula quando o próximo degrau está logo à frente e mais alto que os pés
+      const ahead = row.stones.find(s => s.x > P.cx && s.x - (P.x + P.w) < 26 && s.y < P.y + P.h - 4);
+      const wall = NEXY.World.type(Math.floor((P.x + P.w + 4) / TS), Math.floor((P.y + P.h - 6) / TS)) !== 0;
+      if (P.onGround && (ahead || wall)) { H.press('jump'); Input.held.jump = true; } else if (P.vy > 0) Input.held.jump = false;
+    }
+    H.set([]); H.step(30); return HC.at();
+  });
+  expect(!r2.dead && r2.c >= 62 && r2.feet === 24, `sobe a escada até o terraço com pulos de verdade (${JSON.stringify(r2)})`);
+}, LC);
+
+test('Castelo pátio, outro caminho: sem a frase, duas argolas levam do chão do pátio ao terraço (6 linhas acima, alto demais para o pulo duplo do Selo de Ferro); a letra O fica no caminho', async ({ page }) => {
+  await page.evaluate(HELPC);
+  const r = await page.evaluate(() => {
+    const out = {}; NEXY.Save.data.heart.seal = 1;
+    // o pulo duplo sozinho não chega no terraço
+    H.tp(59, 29, 999); H.set([]); H.press('jump'); Input.held.jump = true; H.step(24); H.press('jump'); H.set(['right', 'jump']); H.step(60); H.set([]); H.step(30); out.dbl = HC.at();
+    H.tp(52, 29, 999); H.set([]); H.step(5); H.press('jump'); Input.held.jump = true; H.step(18); Input.held.jump = false;
+    const rings = HC.rings(50, 60); out.best = Hook.best === rings[0]; H.press('hook'); H.step(10); out.first = Hook.state;
+    out.ok = HC.swingTo(rings[1]);
+    H.set(['up']); H.step(30); H.set(['right']); H.step(30); H.press('jump'); Input.held.jump = true; H.step(20); Input.held.jump = false; H.step(80);
+    out.end = HC.at(); out.O = NEXY.Game.letters[1];
+    return out;
+  });
+  expect(r.dbl.feet === 30, `o pulo duplo não chega (${JSON.stringify(r.dbl)})`);
+  expect(r.best && r.first === 'swing' && r.ok && r.end.feet === 24 && !r.end.dead, `pelas argolas até o terraço (${JSON.stringify(r)})`);
+}, LC);
+
+test('Castelo B: o salão — YOU ARE A DOOR? deixa a porta calada (dica do tom); ARE I A DOOR? responde NO! YOU ARE NEXY!; o mímico diz NO, I AM NOT, pula para fora e machuca; o pisão fecha a boca dele e o segundo o quebra; a de verdade diz YES, I AM, abre e ↑ ENTER leva ao corredor', async ({ page }) => {
+  await page.evaluate(HELPC);
+  const r0 = await page.evaluate(() => {
+    Castle.realDoor = 2; HC.hit(82, 20); HC.hit(85, 20); HC.hit(88, 20); HC.hit(7, 26); HC.hit(4, 26);
+    H.tp(93, 23, 999); H.step(5); const out = { bar: NEXY.Game.bar.join(' '), verb: P.interact && Doors.verb(P.interact) };
+    HC.ask('hall1', ['YOU', 'ARE', 'DOOR']); return out;
+  });
+  expect(r0.bar === 'ARE YOU DOOR I CAN' && r0.verb === 'ASK', `palavras e ↑ ASK (${JSON.stringify(r0)})`);
+  await page.evaluate(() => HC.settle());
+  const r1 = await page.evaluate(() => { const d = Ents.list.find(e => e.type === 'castledoor' && e.opts.i === 0), out = { st: d.state, tip: Echo.line && Echo.line.en }; HC.ask('hall1', ['ARE', 'I', 'DOOR']); return out; });
+  expect(r1.st === 'shut' && r1.tip === 'That is not a question!', `YOU ARE A DOOR? calada (${JSON.stringify(r1)})`);
+  await page.evaluate(() => HC.settle());
+  const r2 = await page.evaluate(() => { const out = { reply: Castle.bubbles.map(b => b.line.en) }; HC.ask('hall1', ['ARE', 'YOU', 'DOOR']); return out; });
+  expect(r2.reply.includes('No! You are Nexy!'), `ARE I A DOOR? (${JSON.stringify(r2)})`);
+  await page.evaluate(() => HC.settle());
+  const r3 = await page.evaluate(() => {
+    H.step(90);
+    const d = Ents.list.find(e => e.type === 'castledoor' && e.opts.i === 0), m = Ents.list.find(e => e.type === 'mimic');
+    const out = { st: d.state, mimic: !!m, panel: !!NEXY.World.doors.hall1, said: Castle.bubbles.some(b => b.line.en === 'No, I am not!'), grim: !!NEXY.Save.data.grimoire.creatures.MIMIC };
+    // machuca de lado
+    P.invuln = 0; P.aura = true; m.vx = 0; P.x = m.x - P.w + 4; P.y = m.y + m.h - P.h; P.vx = 0; H.step(3); out.hurt = !P.aura && !P.dead;
+    P.invuln = 999; H.tp(84, 23, 999); H.step(60); m.hp = 2;
+    // dois pisões
+    H.tp(90, 23, 999); H.step(4); const m2 = Ents.list.find(e => e.type === 'mimic' && !e.dead);
+    const stomp = () => { m2.vx = 0; m2.vy = 0; P.x = m2.x + m2.w / 2 - P.w / 2; P.y = m2.y - P.h - 30; P.py = P.y; P.vy = 300; P.invuln = 999; for (let i = 0; i < 20; i++) { H.step(1); if (m2.shut > 0 || m2.state === 'dying') break; } };
+    stomp(); out.shut = m2.shut > 0 && m2.harmless; H.step(100); stomp(); out.broke = m2.state === 'dying';
+    return out;
+  });
+  expect(r3.st === 'gone' && r3.mimic && !r3.panel && r3.said && r3.grim, `o mímico saiu (${JSON.stringify(r3)})`);
+  expect(r3.hurt && r3.shut && r3.broke, `machuca; pisão fecha a boca; o segundo quebra (${JSON.stringify(r3)})`);
+  await page.evaluate(() => { H.noEnemies(); Ents.list = Ents.list.filter(e => e.type !== 'mimic'); H.tp(107, 23, 999); H.step(5); HC.ask('hall3', ['ARE', 'YOU', 'DOOR']); });
+  await page.evaluate(() => HC.settle());
+  const r4 = await page.evaluate(() => {
+    H.step(120); const d = Ents.list.find(e => e.type === 'castledoor' && e.opts.i === 2), out = { st: d.state, verb: P.interact && Doors.verb(P.interact), said: Castle.bubbles.some(b => b.line.en === 'Yes, I am.') };
+    H.press('up'); H.step(2); for (let i = 0; i < 200 && Transition.active; i++) Transition.update(1 / 60);
+    out.state = NEXY.Game.state; out.end = HC.at(); return out;
+  });
+  expect(r4.st === 'open' && r4.verb === 'ENTER' && r4.said, `a de verdade abriu (${JSON.stringify(r4)})`);
+  expect(r4.state === 'play' && r4.end.c > 130 && r4.end.c < 133 && r4.end.feet === 24, `↑ entra e leva ao corredor (${JSON.stringify(r4)})`);
+}, LC);
+
+test('Castelo B, outro caminho: sem perguntar, as argolas do teto levam à sacada e pela janela alta ao corredor (letra I e uma vida no caminho)', async ({ page }) => {
+  await page.evaluate(HELPC);
+  const r = await page.evaluate(() => {
+    const out = {}; NEXY.Save.data.heart.seal = 1; H.noEnemies();
+    H.tp(96, 23, 999); H.set([]); H.step(5); H.press('jump'); Input.held.jump = true; H.step(18); Input.held.jump = false;
+    const rings = HC.rings(96, 120); out.n = rings.length; out.best = Hook.best === rings[0]; H.press('hook'); H.step(10); out.first = Hook.state; out.ok = [];
+    for (let k = 1; k < rings.length; k++) { const ok = HC.swingTo(rings[k]); out.ok.push(ok); if (!ok) break; }
+    H.set(['up']); H.step(30); H.set(['right']); H.step(30); H.press('jump'); Input.held.jump = true; H.step(20); H.press('jump'); H.step(20); Input.held.jump = false; H.step(60);
+    out.ledge = HC.at();
+    H.set(['right']); for (let i = 0; i < 300 && P.cx < 130 * TS && !P.dead; i++) H.step(1); H.set([]); H.step(60);
+    out.end = HC.at(); out.I = NEXY.Game.letters[2];
+    return out;
+  });
+  expect(r.n === 3 && r.best && r.first === 'swing' && r.ok.every(Boolean), `de argola em argola no teto (${JSON.stringify(r)})`);
+  expect(r.ledge.feet === 16 && r.end.c >= 129 && r.end.feet === 24 && !r.end.dead, `sacada, janela e corredor (${JSON.stringify(r)})`);
+}, LC);
+
+test('Castelo: o gancho só existe no castelo; pendurada, ↑ sobe e ↓ desce na corda; pular solta com impulso; o golpe solta; o vento da ponte empurra para trás', async ({ browser }) => {
+  const { ctx, page, errors } = await openGame(browser, { level: 'fortress' });
+  const f = await page.evaluate(() => Hook.available());
+  await page.evaluate(() => { NEXY.Game.enterLevel('castle'); NEXY.Game.echoBorn = true; Echo.hidden = false; });
+  await page.evaluate(HELPC);
+  const r = await page.evaluate(() => {
+    const out = {}; H.noEnemies();
+    H.tp(96, 23, 999); H.set([]); H.step(5); H.press('jump'); Input.held.jump = true; H.step(18); Input.held.jump = false; H.press('hook'); H.step(10);
+    out.st = Hook.state; const L0 = Hook.L; H.set(['up']); H.step(30); out.up = Hook.L < L0; const L1 = Hook.L; H.set(['down']); H.step(30); out.down = Hook.L > L1;
+    H.set([]); H.press('jump'); H.step(1); out.rel = Hook.state === null && P.vy < -300;
+    H.step(16); H.press('hook'); H.step(12); out.again = Hook.state; P.invuln = 0; P.aura = true; P.hurt(); out.hurtRel = Hook.state === null;
+    // o vento: parada no chão da ponte, a rajada empurra para trás
+    H.tp(8, 29, 999); H.set([]); NEXY.Game.simTime = 4.0; H.step(10); const x0 = P.x; H.step(170); out.wind = P.x < x0 - 30;
+    return out;
+  });
+  expect(!f, 'no Forte não há gancho');
+  expect(r.st === 'swing' && r.up && r.down && r.rel, `corda: sobe, desce, solta com impulso (${JSON.stringify(r)})`);
+  expect(r.again === 'swing' && r.hurtRel, `o golpe solta o gancho (${JSON.stringify(r)})`);
+  expect(r.wind, `o vento empurra (${JSON.stringify(r)})`);
+  if (errors.length) throw new Error(errors.join('; '));
+  await ctx.close();
+}, { ownPages: true });
+
+test('Castelo: na 1ª visita a chegada mostra a tabela (o verbo pula para a frente), a 4ª Lei e o gancho; Esc pula; não volta mais', async ({ page }) => {
+  const r = await page.evaluate(() => {
+    const G = NEXY.Game; G.noIntro = false; NEXY.Save.data.met.castle = false; G.enterLevel('castle', true);
+    return new Promise(res => setTimeout(() => {
+      const out = { on: CastleIntro.active, state: G.state };
+      const phases = []; for (let i = 0; i < 12 && CastleIntro.active; i++) { CastleIntro.tap(); CastleIntro.pt = 1; phases.push(CastleIntro.phase); }
+      out.phases = [...new Set(phases)].join(' '); out.after = { on: CastleIntro.active, state: G.state, met: NEXY.Save.data.met.castle && NEXY.Save.data.met.hook };
+      G.enterLevel('castle', true);
+      setTimeout(() => { out.again = CastleIntro.active; res(out); }, 200);
+    }, 200));
+  });
+  expect(r.on && r.state === 'cinematic', `a chegada começa (${JSON.stringify(r)})`);
+  expect(r.phases.includes('table') && r.phases.includes('law') && r.phases.includes('hook'), `tabela, lei e gancho (${r.phases})`);
+  expect(!r.after.on && r.after.state === 'play' && r.after.met && !r.again, `termina, guarda e não volta (${JSON.stringify(r)})`);
+}, LC);
+
 test('index.html está em dia com src/', async () => {
   execFileSync(process.execPath, [path.join(__dirname, '..', 'build.js'), '--check'], { stdio: 'pipe' });
 }, { ownPages: true });

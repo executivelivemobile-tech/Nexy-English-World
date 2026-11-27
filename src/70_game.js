@@ -42,6 +42,8 @@ const Sentence = {
     else if (r.type === 'crawler') P.crawlerForm(r.duration || 3.5);
     else if (r.type === 'confused') { if (r.target === 'echo') Echo.act('confused'); else World.confuse(r.target); }
     else if (r.type === 'stone') Fort.shake(r.law);   // a pedra da lei treme: a lei não mudou
+    else if (r.type === 'silent') Castle.silent(d, r);   // o castelo: não é uma pergunta, então nada responde
+    else if (r.type === 'reply') Castle.reply(d, r);     // o castelo: outra resposta (verdadeira) para outra pergunta
     // retorno imediato: a Echo aponta o porquê do erro (tempo verbal, concordância), sem dar a frase pronta
     if (r.tip && Game.echoBorn) Game.later(0.5, () => Echo.talk([r.tip]));
   },
@@ -62,6 +64,7 @@ const Sentence = {
     else if (r.type === 'core') Sentinel.answer(r.where);   // o terminal do Sentinela: a Echo acha o núcleo
     else if (r.type === 'law') Fort.law(r);                 // a pedra da lei (o Forte): o mundo obedece
     else if (r.type === 'warden') Warden.answer(r.round);   // a tábua do Guardião: a lei se quebra e ele cai
+    else if (r.type === 'ask') Castle.ask(d, r);             // o castelo (a 4ª Lei): a pergunta obriga a coisa a responder
     else if (r.type === 'echo') Echo.act(r.act, r.act === 'big' ? def.ride : null);
     else if (r.type === 'we') { Echo.act(r.act); if (r.act === 'big') { P.squash = -0.5; FX.burst(P.cx, P.cy, 30, 'm', 220, { life: 0.7, g: 0 }); } }
     // Grimório: palavras usadas + palavras fixas do molde
@@ -262,6 +265,7 @@ const UI = {
       if (SentinelScene.active) return SentinelScene.tap();
       if (FortIntro.active) return FortIntro.tap();
       if (WardenScene.active) return WardenScene.tap();
+      if (CastleIntro.active) return CastleIntro.tap();
       if (Game.state !== 'map') return;
       const st = $('stage').getBoundingClientRect(), k = st.width / CFG.VIEW_W;
       WorldMap.tap((e.clientX - st.left) / k, (e.clientY - st.top) / k);
@@ -322,12 +326,15 @@ const UI = {
     if (L.item !== g.reserve) { L.item = g.reserve; $('itemslot').classList.toggle('full', !!g.reserve); }
     const ts = fmtTime(g.timeRun); if (L.time !== ts) { L.time = ts; $('time').textContent = ts; }
     const showOpen = g.state === 'play' && !!P.interact;
-    if (L.open !== showOpen) { L.open = showOpen; $('tbopen').classList.toggle('show', showOpen); $('tbopen').textContent = P.interact && P.interact.kind === 'pedestal' ? 'SPEAK' : P.interact && P.interact.kind === 'engine' ? 'USE' : P.interact && P.interact.kind === 'citymap' ? 'READ' : 'OPEN'; }
+    const openLbl = P.interact ? Doors.verb(P.interact) : '';
+    if (L.open !== showOpen || L.openLbl !== openLbl) { L.open = showOpen; L.openLbl = openLbl; $('tbopen').classList.toggle('show', showOpen); $('tbopen').textContent = openLbl || 'OPEN'; }
     const hudOn = g.state !== 'title' && g.where === 'level' && (!g.scene() || g.scene() === Glitch);
     if (L.hud !== hudOn) { L.hud = hudOn; $('hud').style.opacity = hudOn ? 1 : 0; $('wordbar').style.opacity = hudOn ? 1 : 0; }
     const pingOn = g.where === 'level' && g.echoBorn && !Echo.hidden;
     if (L.ping !== pingOn) { L.ping = pingOn; $('tbping').style.display = pingOn ? '' : 'none'; }
     const shotOn = pingOn && EchoShot.tier() >= 0 || g.where === 'level' && !!P.power && P.power !== 'wings';   // LASER, FIRE, HAMMER, CLOCK
+    const hookOn = g.where === 'level' && g.state === 'play' && Hook.available() && (!!Hook.best || !!Hook.state);   // o gancho do castelo, quando há onde prender
+    if (L.hook !== hookOn) { L.hook = hookOn; $('tbhook').style.display = hookOn ? '' : 'none'; }
     if (L.shot !== shotOn) { L.shot = shotOn; $('tbshot').style.display = shotOn ? '' : 'none'; }
     // o poder do momento (1-3): LASER, WINGS e a STAR com os segundos que faltam
     const pw = g.where === 'level' ? [P.power ? POWERS[P.power].word : '', P.starT > 0 ? 'STAR ' + Math.ceil(P.starT) : ''].filter(Boolean).join(' + ') : '';
@@ -450,6 +457,10 @@ const UI = {
       const sl = S.heart.seal | 0, SL = FORT.seal.tiers[Math.max(0, sl - 1)];
       card(SL.name, sl ? SL.pt : '', sl ? 'POWER · LEVEL ' + sl + ' OF ' + FORT.seal.tiers.length : 'LOCKED · THE FORTRESS',
         sl ? "Nasceu quando a lei do Guardião se quebrou (o CAN'T virou CAN). " + FORT.seal.tiers.slice(0, sl).map(x => x.info).join(' ') : '', 'Seal of the law', !sl, false, P0);
+      // o castelo: o Gancho da Pergunta (a Echo vira um "?")
+      const hk = !!S.met.hook;
+      card('QUESTION HOOK', hk ? 'gancho da pergunta · ' + (pad ? 'RB' : 'E') + ' (ou HOOK no toque)' : '', hk ? 'POWER · THE CASTLE' : 'LOCKED · THE CASTLE',
+        hk ? 'No castelo, a Echo vira um "?". Perto de uma argola, prende o gancho: ← → balançam, ↑ ↓ sobem e descem na corda, E de novo pula para a próxima argola, o pulo solta. Embaixo de uma palavra de pedra, puxa a palavra para a frente (o verbo de uma pergunta vai na frente).' : '', 'Question hook', !hk, false, P0);
       const gold = S.goldCard, anyCard = gold || G.words.CARD;
       card(gold ? 'GOLD CARD' : 'WARP CARD', anyCard ? (gold ? 'cartão dourado' : 'cartão de teletransporte') : '', gold ? 'ITEM · FOREVER' : anyCard ? 'ITEM · ONE RUN' : 'LOCKED · ???',
         anyCard ? 'Liga a TO BE ENGINE: quem sabe o verbo TO BE inteiro viaja até o fim da fase com as vidas cheias. ' + (gold ? 'Dourado: ganho com a pontuação máxima na 1-1, agora a fase sempre começa com ele.' : 'Vale só na partida em que você o encontrou. Terminar a 1-1 com pontuação máxima dá o cartão dourado, que fica para sempre.') : '',
@@ -555,18 +566,20 @@ const Game = {
     if (typeof City !== 'undefined') { CityIntro.active = false; CompassScene.active = false; City.reset(); }
     if (typeof City2 !== 'undefined') City2.reset();
     if (typeof Fort !== 'undefined') { FortIntro.active = false; WardenScene.active = false; Fort.reset(); }
+    if (typeof Castle !== 'undefined') { CastleIntro.active = false; Castle.reset(); }
     this.card = false; this.goldNew = false;
   },
   // tamanho da barra de palavras: cresce nas fases com mais vocabulário (LEVELS[id].barMax)
   barMax() { return (World.level && World.level.barMax) || CFG.WORD_BAR_MAX; },
   // cena ativa (Coração, nascimento do Echo, chegada): todas têm a mesma interface
-  scene() { return Cine.active ? Cine : Birth.active ? Birth : Prologue.active ? Prologue : Glitch.active ? Glitch : Warp.active ? Warp : PalaceSwitch.active ? PalaceSwitch : PalaceIntro.active ? PalaceIntro : CompassScene.active ? CompassScene : CityIntro.active ? CityIntro : SentinelScene.active ? SentinelScene : FortIntro.active ? FortIntro : WardenScene.active ? WardenScene : Arrival.active ? Arrival : null; },
+  scene() { return Cine.active ? Cine : Birth.active ? Birth : Prologue.active ? Prologue : Glitch.active ? Glitch : Warp.active ? Warp : PalaceSwitch.active ? PalaceSwitch : PalaceIntro.active ? PalaceIntro : CompassScene.active ? CompassScene : CityIntro.active ? CityIntro : SentinelScene.active ? SentinelScene : FortIntro.active ? FortIntro : WardenScene.active ? WardenScene : CastleIntro.active ? CastleIntro : Arrival.active ? Arrival : null; },
   // relógio da simulação (para quebra-cabeças determinísticos, como os sinos)
   later(sec, fn) { this.timers.push({ t: this.simTime + sec, fn }); },
   loadLevel(id) {
     this.newRun(LEVELS[id].masterWord); NexyLook.stage = NexyLook.stageFor(Save.data.cleared);
     World.load(LEVELS[id]); Ents.clear(); FX.list = [];
     if (LEVELS[id].laws) Fort.setup(LEVELS[id]);   // o Forte: as leis de cada pedra
+    if (LEVELS[id].bg === 'castle') Castle.setup(LEVELS[id]);   // o castelo: a porta de verdade do salão é sorteada
     this.card = id === '1-1' && Save.data.goldCard;   // o CARTÃO DOURADO (pontuação máxima na 1-1): já começa com ele
     for (const s of World.statics) {
       const o = { c: s.c, r: s.r, opts: s.opts };
@@ -611,6 +624,7 @@ const Game = {
     if (id === 'palace') Palace.enter(viaTransition);
     if (id === '1-3') City.enter(viaTransition);
     if (id === 'fortress') Fort.enter(viaTransition);
+    if (id === 'castle') Castle.enter(viaTransition);
     if (LEVELS[id].intro) setTimeout(() => { if (this.where === 'level' && World.level.id === id) UI.msg(LEVELS[id].intro, 3200); }, viaTransition ? 900 : 2800);
     return true;
   },
@@ -708,7 +722,7 @@ const Game = {
     P.px = P.x; P.py = P.y; Ents.save(); Cam.px = Cam.x; Cam.py = Cam.y; Echo.px = Echo.x; Echo.py = Echo.y;
     // cena: o jogo controla a Nexy (investida)
     if (this.forceInput) { Input.touchHeld = Object.assign({}, this.forceInput); for (const k in Input.held) Input.held[k] = false; Input.padHeld = {}; Input.pressedAt.jump = -1; Input.pressedAt.spin = -1; Input.queue.length = 0; }
-    for (const k of Input.queue) { if (k === 'up' && this.state === 'play' && !Input.touchHeld.left && !Input.touchHeld.right) P.tryInteract(); if (k === 'ping' && EchoPulse.fire()) Hints.mark('ping'); if (k === 'shot') Power.press(); }
+    for (const k of Input.queue) { if (k === 'up' && this.state === 'play' && !Input.touchHeld.left && !Input.touchHeld.right) P.tryInteract(); if (k === 'ping' && EchoPulse.fire()) Hints.mark('ping'); if (k === 'shot') Power.press(); if (k === 'hook') Hook.fire(); }
     Input.queue.length = 0;
     if (this.state !== 'play' && this.state !== 'clearing') return;
     if (P.dead) { P.update(dt); FX.update(dt); Echo.update(dt); Cam.update(dt); return; }
@@ -719,7 +733,7 @@ const Game = {
     Ents.update(dt);
     // quem está em cima de uma plataforma móvel anda com ela
     if (P.riding) { const e = P.riding; if (e.dead) P.riding = null; else { World.move(P, e.dx, 0); World.move(P, 0, e.dy); } }
-    World.updateBlocks(dt); EchoPulse.update(dt); EchoShot.update(dt); Power.update(dt); Fort.update(dt);
+    World.updateBlocks(dt); EchoPulse.update(dt); EchoShot.update(dt); Power.update(dt); Fort.update(dt); Castle.update(dt); Hook.update(dt);
     if (this.timers.length) { const due = this.timers.filter(x => x.t <= this.simTime); this.timers = this.timers.filter(x => x.t > this.simTime); for (const x of due) x.fn(); }
     // zonas: cripta escura e abafada, campanário em crescendo
     const z = World.zoneAt(P.cx, P.cy);
@@ -756,6 +770,7 @@ const Game = {
     Power.drawBack(ctx, camX, camY, a);   // as asas (atrás da Nexy)
     P.draw(ctx, camX, camY, a);
     Power.drawFront(ctx, camX, camY, a);  // o canhão do LASER e o brilho da STAR
+    Hook.draw(ctx, camX, camY, a);       // o gancho do castelo (a corda de luz e o "?")
     Echo.draw(ctx, camX, camY, a);
     EchoShot.draw(ctx, camX, camY);
     Power.drawBolts(ctx, camX, camY);     // os tiros da Nexy e os dos inimigos
@@ -764,6 +779,8 @@ const Game = {
     Dark.draw(ctx, camX, camY);
     Ents.draw(ctx, camX, camY, a, 'front');
     if (city) City.drawRain(ctx, camX, camY, 'front');
+    Castle.drawFront(ctx, camX, camY);   // a chuva e o clarão da tempestade do castelo
+    Castle.drawBubbles(ctx, camX, camY); // o que o castelo responde (a 4ª Lei)
     ctx.restore();
     if (sc) {
       // a cor some do mundo; a Nexy, o Echo e a cena continuam em cor por cima
@@ -783,7 +800,7 @@ const Game = {
     Fort.drawOverlay(ctx);   // o CLOCK parado (o Forte)
     Cine.drawScreen(ctx); Birth.drawScreen(ctx); Arrival.drawScreen(ctx); Prologue.drawScreen(ctx); Glitch.drawScreen(ctx); Warp.drawScreen(ctx);
     PalaceIntro.drawScreen(ctx); PalaceSwitch.drawScreen(ctx); CityIntro.drawScreen(ctx); CompassScene.drawScreen(ctx); SentinelScene.drawScreen(ctx);
-    FortIntro.drawScreen(ctx); WardenScene.drawScreen(ctx);
+    FortIntro.drawScreen(ctx); WardenScene.drawScreen(ctx); CastleIntro.drawScreen(ctx);
     Transition.draw(ctx, this.time);
   },
 
@@ -879,6 +896,7 @@ const Game = {
     if (!d || this.state !== 'play') return;
     if (d.kind === 'engine') { Engine.use(d); return; }
     if (d.kind === 'citymap') { CityMap.open(d); return; }
+    if (Castle.useDoor(d)) return;   // a porta do castelo que abriu: entra
     if (d.kind === 'chest') { this.state = 'chest'; P.vx *= 0.3; Chest.open(d); return; }
     this.state = 'panel'; P.vx *= 0.3; Panel.open(d);
   },
@@ -894,7 +912,7 @@ const Game = {
       return;
     }
     const cp = this.checkpoint || World.start;
-    P.reset(cp.x, cp.y); Spawns.reset(); Echo.reset(); Echo.hidden = !this.echoBorn; Cam.snap(); Music.normal(); EchoShot.refill(); EchoShot.bolts = []; Power.respawn(); Fort.respawn();
+    P.reset(cp.x, cp.y); Spawns.reset(); Echo.reset(); Echo.hidden = !this.echoBorn; Cam.snap(); Music.normal(); EchoShot.refill(); EchoShot.bolts = []; Power.respawn(); Fort.respawn(); Castle.respawn();
   },
   finish(exit, bonus) {
     if (this.state !== 'play') return;
