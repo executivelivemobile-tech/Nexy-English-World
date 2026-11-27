@@ -85,6 +85,7 @@ Leia isto antes de mexer. O README é para pessoas; este arquivo é o mapa de tr
 | `86_fort.js` | O Forte: `Fort` (leis `laws`/`can`/`inZone`/`law` (frase certa)/`shake`/`learn`, `jumpK` (YOU CAN'T JUMP = pulo 0,42), `freezeT` do CLOCK, `caught` (o olho pega: volta a c124), `drawStone`, `drawSolid` tijolos, `drawCracked`, `drawDecor`, `drawPortcullis`, `drawOverlay`, `glowA`/`glowV` âmbar e violeta), `FortIntro` (`Save.data.met.fort`), entidades `crusher` (ciclo próprio; `law` trava em cima; machuca caindo), `slab` (o chão que se mexe), `crumble` (cai 0,42 s depois de pisar), `eye` (facho, `sees` com linha de visão), `bat`, `molten` (sobe ao entrar; queima; `calm` no respawn), `FortPower` (FIRE quica, HAMMER quebra `X`, CLOCK congela inimigos com `frozen`), `BG.drawFort` (céu, aurora, lua, montanhas e castelo, torres, parede de dentro, brasas) |
 | `88_fort2.js` | `Warden` (rodadas `FORT.warden.rounds`: fly/jump/see; `live`, `answer` (stun), `damage` (fora do stun só bola e fogo), `roundOver`, `ball` (cascos `iron`), ondas do martelo, `drawTablet`, `drawBall`), entidade `warden`, `WardenScene` (CAN'T → CAN), `SealPanel` (estado `seal`, painel do Baú: leitura com COULD + escalada; fechar 1ª vez abre `keepgate`), `Seal` (pulo duplo: `ok`/`jump`, força `FORT.seal.tiers[nível].k`) |
 | `90_castle.js` | O Castelo: `Castle` (`ask`/`silent`/`reply` = a 4ª Lei, `say` + `drawBubbles` = o balão do que responde, `doorAnswer`/`mimicOut`/`useDoor`, vento `windPhase`/`windAt`, raios `flash`/`bolt`, `drawSolid`, `drawLectern`, `drawDecor` (statue, arch, screen, portrait, sealed; o resto vai para `Fort.drawDecor`), `drawFront` = chuva e clarão), `Hook` (o Gancho da Pergunta: `fire`/`pick`/`latch`/`drive`/`after`/`release`; estados fly/swing/pull), entidades `ring` (`q` = o "?" de uma pergunta), `drawbridge` (`face`, `lower`, `wall`), `wordrow` + `wordstone` (a frase de pedra), `castledoor`, `mimic`; `CastleIntro` (`Save.data.met.castle`/`hook`); `BG.drawCastle` (`makeCastleFar`/`makeCastleKeep`/`makeCastleHall`) |
+| `92_castle2.js` | O Castelo, parte 2: `Castle.portraitAnswer`/`kingAnswer` (os retratos), `useSpot`/`search`/`batOut`/`giveKey` (a chave: `Castle.keySpot` sorteado em `setup` (`forceKey` fixa), `hasKey`), `ping` (o pulso acha o esconderijo), `noise`/`inLibrary`/`update2`/`drawNoise` (o barulho da biblioteca), `drawPortrait`, `drawDecor2` (clock, table); entidades `spot`, `lamp` (`onHook`), `key`, `moth`; `BG.makeCastleLibrary`/`drawLibrary` |
 | `84_testmode.js` | `TestMode` (escondido para o dono: T na tela inicial ou na pausa, 5 toques em PAUSE, `#teste`): pula para trechos de cada fase (`LEVELS[].spots`), lista do que testar (localStorage próprio), ajudas; a partida de teste não grava (`Save.sandbox`) e `Game.toMap` chama `TestMode.end()` (volta o progresso, vidas e orbes) |
 | `99_boot.js` | `window.NEXY` (API de teste) e `Game.boot()` |
 
@@ -265,8 +266,9 @@ confortáveis = 3 linhas (96 px). Gigante = 44×92 px e quebra `X` (vidro rachad
 ## 5e. O CASTELO DO REI DO SILÊNCIO "ASK!" (o fim do Mundo 1; 36 linhas; fora, chão na linha 30; dentro, na 24)
 
 - **Em construção, em 4 entregas** (o dono disse "você é o engenheiro responsável": as decisões abaixo foram minhas e
-  ele pode mudar). Entrega 1 (feita): a ponte levadiça, o pátio, o salão das portas e o corredor (170 colunas). A fase
-  ainda **não tem saída** (o corredor termina na porta fechada da galeria), então não conta como concluída.
+  ele pode mudar). Entrega 1 (feita): a ponte levadiça, o pátio, o salão das portas e o corredor. Entrega 2 (feita): a
+  galeria e a biblioteca (300 colunas). A fase ainda **não tem saída** (a biblioteca termina na porta fechada da torre),
+  então não conta como concluída.
 - **Decisões de história**: o vilão é o **Rei do Silêncio** (máscara de espelho sem boca, manto de estática, coroa de
   cápsulas = as palavras roubadas; as antenas do castelo calam a cidade: "Nobody says hello" do Baú). Nada diabólico.
   A virada: a **voz antiga das portas** (Elder Rowan, o HE da tabela do TO BE) é a voz do Rei, que fugiu quando ele teve
@@ -300,13 +302,26 @@ confortáveis = 3 linhas (96 px). Gigante = 44×92 px e quebra `X` (vidro rachad
   `mimic` pula; `harmless` com a boca fechada; morrer na sala o apaga, como todo inimigo). Real: `YES, I AM.` → `open`,
   ↑ ENTER (`Castle.useDoor` → íris → `warp` c131 L23). Outro caminho: argolas c98 L15, c106 L14, c114 L13 (letra I
   c110 L12), sacada `=` c119-123 L16 (vida c121), janela c124-127 L13-15. Morcego c104.
-- O Corredor (128-169): checkpoint c132, retratos, a porta da galeria fechada (c158). A Echo avisa que continua depois.
+- O Corredor (128-149): checkpoint c132, retratos de boca apagada.
+- A Galeria (150-209, teto até L7): WHERE `g` c152, WHAT `h` c155, WHO `j` c158 (L20); retrato do guarda `Y` c162 (painel
+  `guard`, `quiet`: o próprio desenho mostra a frase e a pergunta numa placa embaixo do quadro). WHERE → `portraitAnswer`:
+  `level.keySpots[Castle.keySpot]` num balão com `listen` (o texto aparece 1,6 s depois da voz, a não ser com legendas);
+  WHAT → IT IS A KEY; WHO → calado. Lugares: relógio `K` c171, mesa `T` c179, estátuas `S` c195 (entidade `spot`, ↑ LOOK
+  → `Castle.useSpot`, intercepta em `Game.openPanel`; errado = `batOut`), luminária `L` c187 L14 (`lamp`: o gancho prende,
+  `onHook` sacode; do chão não alcança, só pulando). Checkpoint c166. Retrato do Rei `Z` c201 (WHO IS HE? → `kingAnswer`,
+  a moldura abre e a letra C voa até a Nexy). Grade `gallerygate` c205-206 L18-23 (sobe sozinha quando a Nexy chega com
+  a chave). Outro caminho: o pulso (`EchoPulse.fire` → `Castle.ping`) faz o esconderijo certo brilhar se ele estiver perto.
+- A Biblioteca (210-299, teto até L3, zona `muffle` + `dark: 0.35`, `level.library`): checkpoint c212; mariposas `n`
+  (c227 no chão, c234, c242, c258, c269) acordam com `Castle.noise` (pousar com vy > 430: 6 blocos; correr com |vx| > 175:
+  4,5 blocos, a cada 0,35 s); estantes `=` c232-236 L21, c240-244 L18, c248-252 L21; borda esquerda c254-262 (topo L16);
+  vão c263-274 com a frase de pedra `r` (row2: THE BOOK · IS · WHERE, 4 colunas cada, `rise: 0`, L16; `tips` avisa em
+  WHERE THE BOOK IS; resolvida dá a letra E (`letter: 4`) e o "?" de argola em c276 L12); borda direita c275-299 (topo
+  L16), checkpoint c278, a porta da torre fechada (c291). Outro caminho: argolas c266 L11 e c272 L10.
+- Letras: V O I estão no mapa; C e E saem durante a fase (`extraLetters: 2`; a letra com `seek` voa até a Nexy).
 - Vozes: as falas novas (74) já estão em `tools/voice/lines.json`/`chunks.json`; o conector ElevenLabs não estava nesta
   sessão, então elas saem na voz do aparelho (o que só usa palavras gravadas sai na voz das portas, palavra por palavra:
   YES, YOU CAN · YES, I AM · NO, I AM NOT · IS IT A BRIDGE).
-- **Próximas entregas**: 2) Galeria dos Retratos (WHERE IS THE KEY? → o retrato responde em voz e o texto só aparece
-  1,5 s depois; entender decide para onde ir) e Biblioteca do Silêncio (mariposas de papel que acordam com o barulho de
-  correr e pousar de alto; a frase de pedra com WHERE em dois puxões). 3) Torre e Sala das Lembranças (o retrato do Rei
+- **Próximas entregas**: 3) Torre e Sala das Lembranças (o retrato do Rei
   jovem só diz YES/NO: IS IT UNDER THE TABLE?, lugar sorteado, menos perguntas = mais pontos) e o Rei (rodadas ARE YOU
   BIG? · WHERE ARE YOU? (escutar sob pressão) · WHO ARE YOU? (ele leva a Echo: sem dicas); sem inglês: derrubar os
   lustres com o gancho e quebrar a coroa; a música começa só com o coração e cada pergunta certa devolve um instrumento).

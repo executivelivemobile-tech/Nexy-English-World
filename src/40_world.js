@@ -3,7 +3,7 @@
 const T = { AIR: 0, SOLID: 1, PLATFORM: 2, FAKE: 3, CRACKED: 4, BLOCK: 5, DOOR: 6, RUNE: 7 };
 const TS = CFG.TILE;
 // inimigos que nascem dos spawns (e o nome no Grimório)
-const CREATURE_OF = { crawler: 'CRAWLER', casco: 'SHELL', flyer: 'FLYER', thief: 'THIEF', giant: 'CRAWLER', knight: 'KNIGHT', gargoyle: 'GARGOYLE', drone: 'DRONE', sentinel: 'SENTINEL', conga: 'CRAWLER', bat: 'BAT', eye: 'EYE', warden: 'WARDEN', mimic: 'MIMIC' };
+const CREATURE_OF = { crawler: 'CRAWLER', casco: 'SHELL', flyer: 'FLYER', thief: 'THIEF', giant: 'CRAWLER', knight: 'KNIGHT', gargoyle: 'GARGOYLE', drone: 'DRONE', sentinel: 'SENTINEL', conga: 'CRAWLER', bat: 'BAT', eye: 'EYE', warden: 'WARDEN', mimic: 'MIMIC', moth: 'MOTH' };
 
 const World = {
   level: null, w: 0, h: 0, pxW: 0, pxH: 0, tiles: null, blocks: new Map(), doorTiles: new Map(), doors: {},
@@ -87,7 +87,8 @@ const World = {
       secrets++;
     }
     for (const w of level.extraWords || []) words.add(w);
-    for (const c of level.extraCreatures || []) creatures.add(c);   // as que só aparecem durante a fase (o mímico sai da porta)
+    for (const c of level.extraCreatures || []) creatures.add(c);
+    letters += level.extraLetters || 0;   // letras que saem durante a fase (o retrato do Rei, o livro da biblioteca)   // as que só aparecem durante a fase (o mímico sai da porta)
     this.totals = { words: words.size, wordList: [...words], letters, exits, secrets, creatures: creatures.size, creatureList: [...creatures] };
   },
 

@@ -258,6 +258,7 @@ const P = {
     else if (e.type === 'drone') Enemy.kill(e, 'pop', this.facing);   // o drone cai com qualquer pisão
     else if (e.type === 'bat') Enemy.kill(e, 'pop', this.facing);     // o morcego também
     else if (e.type === 'mimic') Ents.types.mimic.stomp(e);           // o mímico fecha a boca (dois pisões o quebram)
+    else if (e.type === 'moth') Enemy.kill(e, 'pop', this.facing);    // a mariposa de papel rasga
     else if (e.state === 'walk') { Ents.types.casco.toShell(e); e.immune = 0.15; Game.registerCreature('SHELL'); }
     else if (e.state === 'slide') { e.state = 'shell'; e.vx = 0; e.immune = 0.15; }
     this.y = topY - this.h;
@@ -592,7 +593,7 @@ const Cam = {
 /* ============================== PORTAS: desenho das inscrições e moldes ============================== */
 const Doors = {
   // o que o ↑ faz: falar (pedestal), perguntar (o castelo), entrar (a porta que abriu), usar, ler, abrir
-  verb(d) { return d.ent && d.ent.type === 'castledoor' ? (d.ent.state === 'open' ? 'ENTER' : 'ASK') : d.def && d.def.look === 'ask' ? 'ASK' : d.kind === 'pedestal' ? 'SPEAK' : d.kind === 'engine' ? 'USE' : d.kind === 'citymap' ? 'READ' : 'OPEN'; },
+  verb(d) { return d.ent && d.ent.type === 'spot' ? 'LOOK' : d.ent && d.ent.type === 'castledoor' ? (d.ent.state === 'open' ? 'ENTER' : 'ASK') : d.def && (d.def.look === 'ask' || d.def.look === 'portrait') ? 'ASK' : d.kind === 'pedestal' ? 'SPEAK' : d.kind === 'engine' ? 'USE' : d.kind === 'citymap' ? 'READ' : 'OPEN'; },
   moldSprite(d) {
     const solved = d.solved ? d.solved.join(',') : '';
     const key = 'moldS:' + d.id + ':' + solved, hit = R.cache.get(key);

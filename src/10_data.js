@@ -159,6 +159,14 @@ const WORDS = {
   CLOCK:   { cls: 'noun', pt: 'relógio', say: 'clock', lore: 'Para o tempo por alguns segundos: tudo fica parado, menos a Nexy.' },
   // O CASTELO DO REI DO SILÊNCIO (o castelo do Mundo 1): a Nexy pergunta, e o castelo é obrigado a responder
   'COME IN': { cls: 'verb', pt: 'entrar', say: 'come in', lore: 'CAN I COME IN? = posso entrar? Quem pede licença com a pergunta certa nunca fica do lado de fora.' },
+  WHERE:   { cls: 'question', pt: 'onde', say: 'where', lore: 'A pergunta do lugar. WHERE IS THE KEY? O retrato sabe; basta escutar.' },
+  WHAT:    { cls: 'question', pt: 'o quê / qual', say: 'what', lore: 'A pergunta da coisa. WHAT IS IT? = o que é isso? Para o lugar, é outra: WHERE.' },
+  WHO:     { cls: 'question', pt: 'quem', say: 'who', lore: 'A pergunta da pessoa. A primeira porta da catedral perguntou WHO ARE YOU?; no castelo, quem pergunta é você.' },
+  KING:    { cls: 'noun', pt: 'rei', say: 'king', lore: 'O Rei do Silêncio. Ontem ele era feliz, diz o retrato. Hoje, ninguém sabe a voz dele.' },
+  BOOK:    { cls: 'noun', pt: 'livro', say: 'book', lore: 'Na Biblioteca do Silêncio, os livros perderam as palavras. Um deles ainda responde: WHERE IS THE BOOK?' },
+  TABLE:   { cls: 'noun', pt: 'mesa', say: 'table', lore: 'Na galeria, a mesa esconde o que está embaixo dela: UNDER THE TABLE.' },
+  LAMP:    { cls: 'noun', pt: 'luminária / lâmpada', say: 'lamp', lore: 'Pendurada no teto da galeria. O que está ON THE LAMP só cai com um puxão do gancho.' },
+  STATUES: { cls: 'noun', pt: 'estátuas', say: 'statues', lore: 'Duas estátuas mudas, com a mão sobre a boca. BETWEEN THE STATUES = no meio delas.' },
 };
 const CREATURES = {
   CRAWLER: { pt: 'rastejante', say: 'Crawler', lore: 'Rasteja porque nunca aprendeu a falar.' },
@@ -172,6 +180,7 @@ const CREATURES = {
   BAT:      { pt: 'morcego', say: 'Bat', lore: 'Dorme de cabeça para baixo no teto. Quando a Nexy passa embaixo, mergulha em onda. Pisão, fogo ou martelo derrubam.' },
   EYE:      { pt: 'olho de ferro', say: 'Iron eye', lore: 'Vigia a galeria com um facho de luz. Se te vê, os guardas te põem para fora da sala. O facho não atravessa os pilares.' },
   WARDEN:   { pt: 'guardião de ferro', say: 'Iron Warden', lore: 'Escreve as leis do forte numa tábua de ferro. Reescreva a lei e ele cai; ou jogue nele as bolas de ferro que ele mesmo solta.' },
+  MOTH:     { pt: 'mariposa de papel', say: 'Paper moth', lore: 'Mora nas estantes da Biblioteca do Silêncio. Dorme até ouvir barulho (correr, cair de alto); acordada, voa atrás da Nexy. Um pisão rasga o papel.' },
   MIMIC:    { pt: 'mímico', say: 'Mimic', lore: 'Finge ser uma porta do castelo. Uma pergunta (ARE YOU A DOOR?) o obriga a dizer a verdade. Pisão fecha a boca dele por um instante; com giro, ele se quebra.' },
 };
 // O ECHO, o companheiro da Nexy: se apresenta na primeira partida e fala nas horas certas (frases A1 com legenda)
@@ -245,7 +254,16 @@ const ECHO = {
     doors: [{ en: 'Four doors... which one is true?', pt: 'Quatro portas, mas algumas mentem. Pergunte a cada uma: ela é obrigada a dizer a verdade.' }],
     mimic: [{ en: 'A mimic! Look out!', pt: 'Um mímico! Ele fingia ser uma porta. O pisão fecha a boca dele; com giro (X), ele quebra.' }],
     realDoor: [{ en: 'It is a door! Go in!', pt: 'Essa é uma porta de verdade. Aperte ↑ para entrar.' }],
-    soon: [{ en: 'It is closed... for now.', pt: 'Daqui para a frente o castelo ainda está sendo construído: a Galeria dos Retratos vem na próxima entrega.' }],
+    soon: [{ en: 'It is closed... for now.', pt: 'Daqui para a frente o castelo ainda está sendo construído: a Torre vem na próxima entrega.' }],
+    gallery: [{ en: 'The door is locked. Ask the portrait!', pt: 'A porta da galeria está trancada. O retrato do guarda sabe onde está a chave: pergunte a ele (↑).' }],
+    listen: [{ en: 'Listen! Where is it?', pt: 'Escute a resposta: ela diz onde a chave está. Depois vá até lá e aperte ↑ (LOOK).' }],
+    keyFound: [{ en: 'A key! The door!', pt: 'A chave! Agora a porta da galeria abre quando você chegar perto dela.' }],
+    notHere: [{ en: 'Not here! Ask again.', pt: 'Não está aqui. Pergunte de novo ao retrato e escute bem onde ela está.' }],
+    kingPortrait: [{ en: 'Happy? And today?', pt: 'Ontem ele era feliz... E hoje? Por que o Rei ficou calado?' }],
+    library: [{ en: 'Shh... walk slowly.', pt: 'A Biblioteca do Silêncio. Correr e cair de alto fazem barulho, e o barulho acorda as mariposas de papel.' }],
+    moth: [{ en: 'A paper moth! It can hear you!', pt: 'Uma mariposa de papel acordou com o barulho! Um pisão rasga o papel. Ande devagar para ela não acordar.' }],
+    row2: [{ en: 'Where is the book?', pt: 'As pedras dizem THE BOOK IS WHERE. Faça a pergunta: a palavra de pergunta vai na frente, depois o verbo.' }],
+
   },
 };
 // A LEI DAS PALAVRAS: o prólogo da primeira partida (73_echo.js → Prologue). Quem fala é o narrador (a voz antiga);
@@ -431,6 +449,10 @@ const CASTLE = {
   hookLine: { en: 'A question is a hook.', pt: 'Uma pergunta é um gancho: ela puxa a resposta. Aqui, a Echo vira um.' },
   // a frase de pedra do pátio: cada puxão do gancho troca a palavra com a da esquerda; na ordem da pergunta ela vira chão
   row1: { words: ['IT', 'IS', 'A', 'BRIDGE'], answer: ['IS', 'IT', 'A', 'BRIDGE'], reply: { en: 'Yes, it is.', pt: 'Sim, é. (A ponte acreditou e virou chão.)' } },
+  // a frase da biblioteca: três puxões. WHERE THE BOOK IS é a ordem de dentro de outra frase (do you know where the book is?),
+  // ainda não é pergunta: a Echo avisa nessa hora
+  row2: { words: ['THE BOOK', 'IS', 'WHERE'], answer: ['WHERE', 'IS', 'THE BOOK'], reply: { en: 'It is here! Take it.', pt: 'Está aqui! Pegue. (O livro voa até você.)' },
+    tips: { 'WHERE THE BOOK IS': { en: 'Where... the book is? The verb!', pt: 'Quase! Numa pergunta, depois do WHERE vem o verbo: WHERE IS...?' } } },
 };
 // o SENTINELA (o chefe da 1-3): a cada rodada o núcleo fica num lugar diferente perto do escudo.
 // Quem diz no terminal onde ele está (IT IS UNDER THE SHIELD) abre o escudo por 'open' s; sem inglês, ele esquenta

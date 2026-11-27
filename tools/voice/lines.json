@@ -336,6 +336,46 @@
  },
  {
   "who": "echo",
+  "text": "The door is locked. Ask the portrait!",
+  "prompt": "The door is locked. Ask the portrait!"
+ },
+ {
+  "who": "echo",
+  "text": "Listen! Where is it?",
+  "prompt": "Listen! Where is it?"
+ },
+ {
+  "who": "echo",
+  "text": "A key! The door!",
+  "prompt": "A key! The door!"
+ },
+ {
+  "who": "echo",
+  "text": "Not here! Ask again.",
+  "prompt": "Not here! Ask again."
+ },
+ {
+  "who": "echo",
+  "text": "Happy? And today?",
+  "prompt": "Happy? And today?"
+ },
+ {
+  "who": "echo",
+  "text": "Shh... walk slowly.",
+  "prompt": "Shh... walk slowly."
+ },
+ {
+  "who": "echo",
+  "text": "A paper moth! It can hear you!",
+  "prompt": "A paper moth! It can hear you!"
+ },
+ {
+  "who": "echo",
+  "text": "Where is the book?",
+  "prompt": "Where is the book?"
+ },
+ {
+  "who": "echo",
   "text": "Hello! I am Echo. I am your friend.",
   "prompt": "Hello! I am Echo. I am your friend."
  },
@@ -681,6 +721,46 @@
  },
  {
   "who": "echo",
+  "text": "where",
+  "prompt": "where."
+ },
+ {
+  "who": "echo",
+  "text": "what",
+  "prompt": "what."
+ },
+ {
+  "who": "echo",
+  "text": "who",
+  "prompt": "who."
+ },
+ {
+  "who": "echo",
+  "text": "king",
+  "prompt": "king."
+ },
+ {
+  "who": "echo",
+  "text": "book",
+  "prompt": "book."
+ },
+ {
+  "who": "echo",
+  "text": "table",
+  "prompt": "table."
+ },
+ {
+  "who": "echo",
+  "text": "lamp",
+  "prompt": "lamp."
+ },
+ {
+  "who": "echo",
+  "text": "statues",
+  "prompt": "statues."
+ },
+ {
+  "who": "echo",
   "text": "Crawler",
   "prompt": "Crawler."
  },
@@ -733,6 +813,11 @@
   "who": "echo",
   "text": "Iron Warden",
   "prompt": "Iron Warden."
+ },
+ {
+  "who": "echo",
+  "text": "Paper moth",
+  "prompt": "Paper moth."
  },
  {
   "who": "echo",
@@ -1300,6 +1385,41 @@
   "prompt": "No, I am not!"
  },
  {
+  "who": "door",
+  "text": "It is here! Take it.",
+  "prompt": "It is here! Take it."
+ },
+ {
+  "who": "door",
+  "text": "Where is the book?",
+  "prompt": "Where is the book?"
+ },
+ {
+  "who": "echo",
+  "text": "Where... the book is? The verb!",
+  "prompt": "Where... the book is? The verb!"
+ },
+ {
+  "who": "door",
+  "text": "It is behind the clock.",
+  "prompt": "It is behind the clock."
+ },
+ {
+  "who": "door",
+  "text": "It is under the table.",
+  "prompt": "It is under the table."
+ },
+ {
+  "who": "door",
+  "text": "It is on the lamp.",
+  "prompt": "It is on the lamp."
+ },
+ {
+  "who": "door",
+  "text": "It is between the statues.",
+  "prompt": "It is between the statues."
+ },
+ {
   "who": "echo",
   "text": "Echo pulse",
   "prompt": "Echo pulse."
@@ -1793,6 +1913,46 @@
   "who": "story",
   "text": "come in",
   "prompt": "come in."
+ },
+ {
+  "who": "story",
+  "text": "where",
+  "prompt": "where."
+ },
+ {
+  "who": "story",
+  "text": "what",
+  "prompt": "what."
+ },
+ {
+  "who": "story",
+  "text": "who",
+  "prompt": "who."
+ },
+ {
+  "who": "story",
+  "text": "king",
+  "prompt": "king."
+ },
+ {
+  "who": "story",
+  "text": "book",
+  "prompt": "book."
+ },
+ {
+  "who": "story",
+  "text": "table",
+  "prompt": "table."
+ },
+ {
+  "who": "story",
+  "text": "lamp",
+  "prompt": "lamp."
+ },
+ {
+  "who": "story",
+  "text": "statues",
+  "prompt": "statues."
  },
  {
   "who": "door",
@@ -3191,6 +3351,91 @@
  },
  {
   "who": "door",
+  "text": "The door is locked.",
+  "prompt": "The door is locked."
+ },
+ {
+  "who": "echo",
+  "text": "Who? A key is not a person!",
+  "prompt": "Who? A key is not a person!"
+ },
+ {
+  "who": "echo",
+  "text": "Where is it?",
+  "prompt": "Where is it?"
+ },
+ {
+  "who": "door",
+  "text": "It is a key. A gold key!",
+  "prompt": "It is a key. A gold key!"
+ },
+ {
+  "who": "door",
+  "text": "Where is the key?",
+  "prompt": "Where is the key?"
+ },
+ {
+  "who": "door",
+  "text": "What is the key?",
+  "prompt": "What is the key?"
+ },
+ {
+  "who": "door",
+  "text": "Who is the key?",
+  "prompt": "Who is the key?"
+ },
+ {
+  "who": "door",
+  "text": "key",
+  "prompt": "key."
+ },
+ {
+  "who": "door",
+  "text": "A king?",
+  "prompt": "A king?"
+ },
+ {
+  "who": "echo",
+  "text": "Who is he?",
+  "prompt": "Who is he?"
+ },
+ {
+  "who": "door",
+  "text": "He is the King. Yesterday, he was happy.",
+  "prompt": "He is the King. Yesterday, he was happy."
+ },
+ {
+  "who": "door",
+  "text": "He is not a thing!",
+  "prompt": "He is not a thing!"
+ },
+ {
+  "who": "door",
+  "text": "He is here, in the picture!",
+  "prompt": "He is here, in the picture!"
+ },
+ {
+  "who": "door",
+  "text": "Who is he?",
+  "prompt": "Who is he?"
+ },
+ {
+  "who": "door",
+  "text": "What is he?",
+  "prompt": "What is he?"
+ },
+ {
+  "who": "door",
+  "text": "Where is he?",
+  "prompt": "Where is he?"
+ },
+ {
+  "who": "door",
+  "text": "he",
+  "prompt": "he."
+ },
+ {
+  "who": "door",
   "text": "are",
   "prompt": "are."
  },
@@ -3198,11 +3443,6 @@
   "who": "door",
   "text": "fine",
   "prompt": "fine."
- },
- {
-  "who": "door",
-  "text": "key",
-  "prompt": "key."
  },
  {
   "who": "door",
@@ -3248,11 +3488,6 @@
   "who": "door",
   "text": "light",
   "prompt": "light."
- },
- {
-  "who": "door",
-  "text": "he",
-  "prompt": "he."
  },
  {
   "who": "door",
@@ -3378,5 +3613,45 @@
   "who": "door",
   "text": "clock",
   "prompt": "clock."
+ },
+ {
+  "who": "door",
+  "text": "where",
+  "prompt": "where."
+ },
+ {
+  "who": "door",
+  "text": "what",
+  "prompt": "what."
+ },
+ {
+  "who": "door",
+  "text": "who",
+  "prompt": "who."
+ },
+ {
+  "who": "door",
+  "text": "king",
+  "prompt": "king."
+ },
+ {
+  "who": "door",
+  "text": "book",
+  "prompt": "book."
+ },
+ {
+  "who": "door",
+  "text": "table",
+  "prompt": "table."
+ },
+ {
+  "who": "door",
+  "text": "lamp",
+  "prompt": "lamp."
+ },
+ {
+  "who": "door",
+  "text": "statues",
+  "prompt": "statues."
  }
 ]

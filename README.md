@@ -12,7 +12,7 @@ Plataforma 2D neon-noir para ensinar inglês (nível A1) a brasileiros. Tudo est
 | TO BE PALACE (saída secreta da 1-1) | aguardando aprovação | branch `claude/jolly-faraday-8mbshk` |
 | 1-3 · Where is it? | aguardando aprovação | branch `claude/jolly-faraday-8mbshk` |
 | FORTE · Can you? | aguardando aprovação | branch `claude/jolly-faraday-8mbshk` |
-| CASTELO · Ask! (o fim do Mundo 1) | em construção: entrega 1 de 4 (a ponte, o pátio e o salão das portas) | branch `ccr-61bb2b75-eez5yz` |
+| CASTELO · Ask! (o fim do Mundo 1) | em construção: entregas 1 e 2 de 4 (a ponte, o pátio, o salão das portas, a galeria e a biblioteca) | branch `ccr-61bb2b75-eez5yz` |
 
 ## Como o jogo flui
 
@@ -328,7 +328,14 @@ pula direto para a próxima argola**, o pulo solta (com impulso; o pulo duplo do
 | A ponte levadiça | a placa diz **NOBODY CAN COME IN.** → **CAN I COME IN?** (I CAN COME IN? fica calado) | o rosto de pedra do portão abre os olhos e diz **YES, YOU CAN.**; a ponte cai e vira chão | quatro **argolas** sobre o abismo, no vento, até o alto da ponte levantada e o telhado da guarita (letra V) |
 | O pátio | a **escada de palavras**: as pedras IT · IS · A · BRIDGE são fantasmas (não seguram) | embaixo da pedra IS, o gancho a puxa para a frente: **IS IT A BRIDGE?** O castelo responde YES, IT IS, as pedras viram uma escada até o terraço e nasce um **"?" de argola** no alto (letra O) | duas argolas do chão do pátio até o terraço (6 linhas acima: nem o pulo duplo chega) |
 | O salão das portas | **ARE YOU A DOOR?** (3 lacunas; a placa diz IS IT A DOOR?, mas você fala com a porta: YOU) | a de verdade diz **YES, I AM.** e abre (↑ ENTER leva ao corredor); o **MÍMICO** diz **NO, I AM NOT!** e pula para fora. A de verdade é sorteada a cada visita: é preciso perguntar | as argolas do teto até a sacada e a janela alta (letra I e uma vida) |
+| A galeria dos retratos | a porta está trancada: **WHERE IS THE KEY?** (WHERE, WHAT ou WHO: o quê se quer saber) | o retrato do guarda responde **em voz** onde está a chave, e o texto só aparece um instante depois (primeiro escutar). O lugar é sorteado a cada visita: atrás do relógio, embaixo da mesa, em cima da luminária (o gancho a sacode) ou entre as estátuas. ↑ LOOK no lugar certo dá a chave e a grade sobe | procurar sem perguntar: o **pulso da Echo** faz o esconderijo brilhar quando ela passa perto; cada lugar errado solta um morcego |
+| A biblioteca do silêncio | a frase de pedra **THE BOOK IS WHERE** → **WHERE IS THE BOOK?** em três puxões | a ponte de pedras sobre o vão; o livro responde IT IS HERE! e traz a letra E. No meio do caminho, **WHERE THE BOOK IS** ainda não é pergunta, e a Echo avisa (é a ordem de dentro de outra frase, que volta no B1) | as argolas sobre o vão |
 
+- **O retrato do Rei jovem** (opcional): WHO IS HE? → **HE IS THE KING. YESTERDAY, HE WAS HAPPY.** A moldura se abre e
+  guarda a letra C. WHERE IS HE? ("He is here, in the picture!") e WHAT IS HE? também respondem, com a verdade.
+- **A biblioteca é silenciosa**: correr e cair de alto fazem barulho (anéis de som no chão) e acordam as **MARIPOSAS DE
+  PAPEL**, que voam atrás da Nexy por alguns segundos e depois voltam para as estantes. Andar não acorda. Um pisão rasga.
+- **As coisas têm etiqueta com o nome** (CLOCK, TABLE, LAMP, STATUES): imagem e palavra juntas antes de a resposta vir.
 - **Erro com retorno, sem castigo**: YOU ARE A DOOR? deixa a porta calada e a Echo lembra que em inglês o verbo vai
   para a frente; IS YOU A DOOR? ("com YOU, ARE"); ARE I A DOOR? faz a porta responder **NO! YOU ARE NEXY!**
 - **O vento** da ponte levadiça: a cada 7 s uma rajada empurra para trás (a chuva entorta antes, com um assobio).
@@ -339,9 +346,7 @@ pula direto para a próxima argola**, o pulo solta (com impulso; o pulo duplo do
   antenas, a ponte levadiça com correntes, o rosto de pedra do portão (a boca selada por uma barra), estátuas mudas
   (a mão sobre a boca), o salão com arcos em profundidade, **vitrais que são telas** com as palavras roubadas da cidade
   passando (HELLO, FRIEND, LIGHT...) e retratos com a boca apagada cujos olhos seguem a Nexy.
-- **O que vem nas próximas entregas**: a Galeria dos Retratos (WHERE IS THE KEY? e o retrato responde: entender a
-  resposta decide para onde ir), a Biblioteca do Silêncio (mariposas de papel que acordam com barulho; WHERE IS...? em
-  dois puxões), a Torre e a Sala das Lembranças (um jogo de dedução só com YES/NO), o **Rei do Silêncio** (três rodadas:
+- **O que vem nas próximas entregas**: a Torre e a Sala das Lembranças (um jogo de dedução só com YES/NO), o **Rei do Silêncio** (três rodadas:
   ARE YOU BIG? · WHERE ARE YOU? · WHO ARE YOU?), a leitura da história do Rei, a **Chama da Fênix** no Coração e o fim do
   Mundo 1 (a cidade acende).
 
@@ -402,6 +407,7 @@ O jogo que vai para o jogador é só o `index.html`, autocontido. Ele é **gerad
 | `src/86_fort.js` | o Forte: as pedras da lei, esmagadores, o chão que se mexe, plataformas que caem, olhos de ferro, ferro derretido, morcegos, FIRE/HAMMER/CLOCK, a chegada e o fundo |
 | `src/88_fort2.js` | o Forte: o Guardião de Ferro, a cena da lei quebrada e o Selo da Lei (pulo duplo) |
 | `src/90_castle.js` | o Castelo: a 4ª Lei (o que responde e os balões), o Gancho da Pergunta, argolas, a ponte levadiça, a escada de palavras, as portas e o mímico, a chegada e o fundo da tempestade |
+| `src/92_castle2.js` | o Castelo: a galeria (os retratos que respondem, os esconderijos da chave, a luminária, a chave) e a biblioteca (mariposas de papel, o barulho, o fundo de estantes) |
 | `src/62_nexy_look.js` | o visual da Nexy em 6 estágios (boneco articulado, quadros guardados em memória; folha: `tools/look_sheet.js`) |
 | `src/75_worldmap.js` | transições (íris e fechadura) e o mapa-múndi |
 | `src/99_boot.js` | API de teste no console (`NEXY`) e partida |
@@ -410,7 +416,7 @@ O jogo que vai para o jogador é só o `index.html`, autocontido. Ele é **gerad
 | `src/levels/palace.map` | mapa ASCII do palácio (23 linhas × 150 colunas), gerado por `tools/gen_map_palace.py` |
 | `src/levels/1-3.map` | mapa ASCII da 1-3 (26 linhas × 400 colunas), gerado por `tools/gen_map_1-3.py` |
 | `src/levels/fortress.map` | mapa ASCII do Forte (36 linhas × 330 colunas), gerado por `tools/gen_map_fort.py` |
-| `src/levels/castle.map` | mapa ASCII do Castelo (36 linhas × 170 colunas por enquanto), gerado por `tools/gen_map_castle.py` |
+| `src/levels/castle.map` | mapa ASCII do Castelo (36 linhas × 300 colunas por enquanto), gerado por `tools/gen_map_castle.py` |
 | `build.js` | junta tudo em `index.html` |
 | `tools/gen_map_1-2.py` | gerador do mapa da 1-2 (edite e rode para regenerar `src/levels/1-2.map`) |
 | `src/voice/` | as falas gravadas (MP3) e o `manifest.json`; o build embute tudo no `index.html` |

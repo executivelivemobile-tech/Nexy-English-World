@@ -2554,14 +2554,14 @@ const HELPC = () => {
   };
 };
 
-test('Castelo: carrega com VOICE, 7 palavras, 3 letras (por enquanto), morcego e mímico, barra de 12, gancho, música e fundo próprios; no mapa vem depois do Forte', async ({ page }) => {
+test('Castelo: carrega com VOICE, 10 palavras, 5 letras, morcego, mímico e mariposa, barra de 12, gancho, música e fundo próprios; no mapa vem depois do Forte', async ({ page }) => {
   const r = await page.evaluate(() => ({ mw: NEXY.World.level.masterWord, T: NEXY.World.totals, bar: NEXY.Game.barMax(), music: Music.variant, bg: NEXY.World.level.bg,
     tag: levelTag(NEXY.World.level), node: WORLDS[1].nodes.find(n => n.id === 'castle').name, edge: WORLDS[1].edges.find(e => e.b === 'castle').unlock.join(' '), hook: Hook.available(),
     rings: Ents.list.filter(e => e.type === 'ring').length, doors: Object.keys(NEXY.World.doors).sort().join(' ') }));
-  expect(r.mw === 'VOICE' && r.T.words === 7 && r.T.letters === 3 && r.T.exits === 0, `VOICE, 7 palavras, 3 letras (${JSON.stringify(r.T)})`);
-  expect(r.T.creatureList.includes('BAT') && r.T.creatureList.includes('MIMIC'), `criaturas (${r.T.creatureList})`);
+  expect(r.mw === 'VOICE' && r.T.words === 10 && r.T.letters === 5 && r.T.exits === 0, `VOICE, 10 palavras, 5 letras (${JSON.stringify(r.T)})`);
+  expect(['BAT', 'MIMIC', 'MOTH'].every(c => r.T.creatureList.includes(c)), `criaturas (${r.T.creatureList})`);
   expect(r.bar === 12 && r.music === 'castle' && r.bg === 'castle' && r.tag === 'WORLD 1 · CASTLE' && r.node === 'ASK!' && r.edge === 'fortress normal', `dados (${JSON.stringify(r)})`);
-  expect(r.hook && r.rings === 9 && r.doors === 'gate hall1 hall2 hall3 hall4', `gancho, argolas e portas (${JSON.stringify(r)})`);
+  expect(r.hook && r.rings === 11 && r.doors === 'gate guard hall1 hall2 hall3 hall4 king spot1 spot2 spot3', `gancho, argolas e portas (${JSON.stringify(r)})`);
 }, LC);
 
 test('Castelo A: o portão — NOBODY CAN COME IN. I CAN COME IN? fica calado (a Echo explica o tom); CAN I COME IN? → YES, YOU CAN, a ponte desce e se atravessa andando', async ({ page }) => {
@@ -2620,7 +2620,7 @@ test('Castelo A, outro caminho: sem a pergunta, o gancho de verdade leva de argo
 test('Castelo pátio: a escada de palavras — fantasma não segura; o gancho embaixo da pedra IS a puxa para a frente (troca com a da esquerda): IS IT A BRIDGE?, o castelo responde, vira chão e nasce o "?"; com pulos de verdade se sobe até o terraço; puxar a errada não resolve', async ({ page }) => {
   await page.evaluate(HELPC);
   const r = await page.evaluate(() => {
-    const out = {}, row = Ents.list.find(e => e.type === 'wordrow');
+    const out = {}, row = Ents.list.find(e => e.type === 'wordrow' && e.id === 'row1');
     const under = w => { const s = row.stones.find(q => q.word === w); H.tp(Math.floor((s.x + s.w / 2) / TS), 29, 999); H.set([]); H.step(8); return s; };
     // fantasma: pular nela não segura
     under('IT'); H.press('jump'); Input.held.jump = true; H.step(40); Input.held.jump = false; H.step(40); out.ghost = HC.at();
@@ -2637,7 +2637,7 @@ test('Castelo pátio: a escada de palavras — fantasma não segura; o gancho em
   expect(r.best === 'BRIDGE' && r.o1 === 'IT IS BRIDGE A' && !r.s1 && r.o2 === 'IT IS A BRIDGE', `cada puxão troca com a da esquerda (${JSON.stringify(r)})`);
   expect(r.o3 === 'IS IT A BRIDGE' && r.s3 && r.plat && r.q, `IS IT A BRIDGE? vira chão e nasce o "?" (${JSON.stringify(r)})`);
   const r2 = await page.evaluate(() => {
-    H.tp(46, 29, 999); H.step(5); const row = Ents.list.find(e => e.type === 'wordrow'); H.set(['right']);
+    H.tp(46, 29, 999); H.step(5); const row = Ents.list.find(e => e.type === 'wordrow' && e.id === 'row1'); H.set(['right']);
     for (let i = 0; i < 600 && P.cx < 63 * TS && !P.dead; i++) {
       H.step(1);
       // pula quando o próximo degrau está logo à frente e mais alto que os pés
@@ -2723,6 +2723,112 @@ test('Castelo B, outro caminho: sem perguntar, as argolas do teto levam à sacad
   });
   expect(r.n === 3 && r.best && r.first === 'swing' && r.ok.every(Boolean), `de argola em argola no teto (${JSON.stringify(r)})`);
   expect(r.ledge.feet === 16 && r.end.c >= 129 && r.end.feet === 24 && !r.end.dead, `sacada, janela e corredor (${JSON.stringify(r)})`);
+}, LC);
+
+test('Castelo C: a galeria — WHAT IS THE KEY? responde IT IS A KEY (não diz onde); WHO IS THE KEY? fica calado (dica); WHERE IS THE KEY? o retrato diz o lugar sorteado e o texto só aparece depois da voz; ↑ LOOK no lugar errado solta um morcego; no certo sai a chave; a grade abre', async ({ page }) => {
+  await page.evaluate(HELPC);
+  const r0 = await page.evaluate(() => {
+    NEXY.Save.data.met.echo = true; Castle.keySpot = 'statues';
+    HC.hit(152, 20); HC.hit(155, 20); HC.hit(158, 20); HC.hit(10, 26);
+    H.tp(162, 23, 999); H.step(5);
+    const out = { bar: NEXY.Game.bar.join(' '), verb: P.interact && Doors.verb(P.interact), gate: NEXY.World.targets.gallerygate.state };
+    HC.ask('guard', ['WHAT']); return out;
+  });
+  expect(r0.bar === 'WHERE WHAT WHO IS' && r0.verb === 'ASK' && r0.gate === 'big', `palavras, ↑ ASK e a porta trancada (${JSON.stringify(r0)})`);
+  await page.evaluate(() => HC.settle());
+  const r1 = await page.evaluate(() => { const out = { said: Castle.bubbles.map(b => b.line.en) }; HC.ask('guard', ['WHO']); return out; });
+  expect(r1.said.includes('It is a key. A gold key!'), `WHAT: é uma chave (${JSON.stringify(r1)})`);
+  await page.evaluate(() => HC.settle());
+  const r2 = await page.evaluate(() => { const out = { tip: Echo.line && Echo.line.en }; HC.ask('guard', ['WHERE']); return out; });
+  expect(r2.tip === 'Who? A key is not a person!', `WHO: calado, com dica (${JSON.stringify(r2)})`);
+  await page.evaluate(() => HC.settle());
+  const r3 = await page.evaluate(() => {
+    const b = Castle.bubbles.find(q => q.line.en === 'It is between the statues.'), out = { said: !!b, listen: b && b.listen > 0 };
+    H.tp(171, 23, 999); H.step(4); out.verb = P.interact && Doors.verb(P.interact); H.press('up'); H.step(10);
+    out.bat = Ents.list.some(e => e.type === 'bat' && e.state === 'swoop'); out.key0 = Castle.hasKey;
+    H.noEnemies(); Ents.list = Ents.list.filter(e => e.type !== 'bat');
+    H.tp(195, 23, 999); H.step(4); H.press('up'); H.step(150); out.key = Castle.hasKey; out.grim = !!NEXY.Save.data.grimoire.words.KEY;
+    H.set(['right']); for (let i = 0; i < 500 && P.cx < 211 * TS && !P.dead; i++) H.step(1); H.set([]);
+    out.gate = NEXY.World.targets.gallerygate.state; out.end = HC.at(); return out;
+  });
+  expect(r3.said && r3.listen, `WHERE: o lugar sorteado, para escutar (${JSON.stringify(r3)})`);
+  expect(r3.verb === 'LOOK' && r3.bat && !r3.key0, `lugar errado: um morcego (${JSON.stringify(r3)})`);
+  expect(r3.key && r3.grim && r3.gate === 'small' && r3.end.c >= 210, `lugar certo: a chave, a grade abre e passa (${JSON.stringify(r3)})`);
+}, LC);
+
+test('Castelo C: em cima da luminária, a chave só cai com o gancho (pulo de verdade); outro caminho: sem perguntar, o pulso da Echo faz o esconderijo brilhar quando ela passa perto', async ({ page }) => {
+  await page.evaluate(HELPC);
+  const r = await page.evaluate(() => {
+    const out = {}; Castle.keySpot = 'lamp';
+    H.tp(187, 23, 999); H.set([]); H.step(5); H.press('jump'); Input.held.jump = true; H.step(18); Input.held.jump = false;
+    const lamp = Ents.list.find(e => e.type === 'lamp'); out.best = Hook.best === lamp; H.press('hook'); H.step(10); out.st = Hook.state;
+    H.press('jump'); H.step(150); out.key = Castle.hasKey;
+    // o pulso: perto da mesa (com a chave lá), o lugar brilha
+    NEXY.Game.enterLevel('castle'); NEXY.Game.echoBorn = true; Echo.hidden = false; Castle.keySpot = 'table';
+    H.tp(168, 23, 999); H.step(30); EchoPulse.cool = 0; EchoPulse.fire(); const t = Ents.list.find(e => e.type === 'spot' && e.opts.spot === 'table'); out.far = t.ping > 0;
+    H.tp(177, 23, 999); H.step(30); EchoPulse.cool = 0; EchoPulse.fire(); out.near = t.ping > 0; out.echo = Echo.line && Echo.line.en;
+    H.tp(179, 23, 999); H.step(4); H.press('up'); H.step(150); out.key2 = Castle.hasKey;
+    return out;
+  });
+  expect(r.best && r.st === 'swing' && r.key, `a luminária solta a chave (${JSON.stringify(r)})`);
+  expect(r.near && r.echo === 'Something is here!' && r.key2, `o pulso acha o esconderijo e ali está a chave (${JSON.stringify(r)})`);
+}, LC);
+
+test('Castelo C: o retrato do Rei jovem — WHO IS HE? diz HE IS THE KING. YESTERDAY, HE WAS HAPPY. e a moldura abre com a letra C; WHERE IS HE? e WHAT IS HE? dão outras respostas (verdadeiras)', async ({ page }) => {
+  await page.evaluate(HELPC);
+  const r0 = await page.evaluate(() => { HC.hit(152, 20); HC.hit(155, 20); HC.hit(158, 20); HC.hit(10, 26); H.tp(201, 23, 999); H.step(5); HC.ask('king', ['WHERE']); return { verb: P.interact && Doors.verb(P.interact) }; });
+  await page.evaluate(() => HC.settle());
+  const r1 = await page.evaluate(() => { const out = { said: Castle.bubbles.map(b => b.line.en) }; HC.ask('king', ['WHO']); return out; });
+  await page.evaluate(() => HC.settle());
+  const r2 = await page.evaluate(() => { const out = { said: Castle.bubbles.map(b => b.line.en) }; H.step(500); const k = Ents.list.find(e => e.type === 'pedestal' && e.opts.who === 'king'); out.open = k.frameK > 0.9; out.C = NEXY.Game.letters[3]; return out; });
+  expect(r0.verb === 'ASK' && r1.said.includes('He is here, in the picture!'), `WHERE IS HE? (${JSON.stringify(r1)})`);
+  expect(r2.said.includes('He is the King. Yesterday, he was happy.') && r2.open && r2.C, `WHO IS HE?: a história e a letra C (${JSON.stringify(r2)})`);
+}, LC);
+
+test('Castelo D: a biblioteca do silêncio — andando, a mariposa de papel dorme; correr faz barulho e ela acorda e vem; o pisão a rasga', async ({ page }) => {
+  await page.evaluate(HELPC);
+  const r = await page.evaluate(() => {
+    const out = {}; NEXY.Save.data.met.echo = true;
+    H.tp(214, 23, 999); H.set([]); H.step(20);
+    const m = Ents.list.find(e => e.type === 'moth' && Math.abs(e.x - 227 * TS) < 40); out.found = !!m;
+    H.set(['right']); for (let i = 0; i < 200 && P.cx < 224 * TS; i++) H.step(1); H.set([]); H.step(10); out.walk = m.state;
+    H.tp(214, 23, 999); H.set(['right']); Input.dashDir = 'right'; for (let i = 0; i < 240 && P.cx < 226 * TS; i++) { P.vx = Math.max(P.vx, 200); H.step(1); } H.set([]); Input.dashDir = null; out.run = m.state; out.rings = (Castle.rings2 || []).length > 0 || out.run === 'chase';
+    H.step(30);
+    m.x = P.cx - m.w / 2; m.y = P.y - m.h - 24; P.invuln = 999; P.vy = 300; P.y = m.y - P.h - 10; P.py = P.y; for (let i = 0; i < 20 && m.state !== 'dying'; i++) H.step(1);
+    out.dead = m.state === 'dying'; out.grim = !!NEXY.Save.data.grimoire.creatures.MOTH;
+    return out;
+  });
+  expect(r.found && r.walk === 'sleep', `andando, ela dorme (${JSON.stringify(r)})`);
+  expect(r.run === 'chase', `correndo, ela acorda (${JSON.stringify(r)})`);
+  expect(r.dead && r.grim, `pisão rasga e entra no Grimório (${JSON.stringify(r)})`);
+}, LC);
+
+test('Castelo D: THE BOOK IS WHERE — embaixo das pedras, três puxões: WHERE THE BOOK IS (a Echo avisa: o verbo!), depois WHERE IS THE BOOK? vira chão, o livro responde e vem a letra E; o vão se atravessa andando; outro caminho: as argolas sobre o vão', async ({ page }) => {
+  await page.evaluate(HELPC);
+  const r = await page.evaluate(() => {
+    const out = {}, row = Ents.list.find(e => e.type === 'wordrow' && e.id === 'row2');
+    const under = w => { const s = row.stones.find(q => q.word === w); H.tp(Math.floor((s.x + s.w / 2) / TS), 23, 999); H.set([]); H.step(8); return s; };
+    under('WHERE'); out.best = Hook.best && Hook.best.word; H.press('hook'); H.step(40); out.o1 = row.order.join(' ');
+    under('WHERE'); H.press('hook'); H.step(60); out.o2 = row.order.join(' '); out.tip = Echo.line && Echo.line.en;
+    under('IS'); H.press('hook'); H.step(60); out.o3 = row.order.join(' '); out.solved = row.solved;
+    H.step(200); out.said = Castle.bubbles.map(b => b.line.en); out.E = NEXY.Game.letters[4];
+    H.tp(260, 15, 999); H.set(['right']); for (let i = 0; i < 400 && P.cx < 279 * TS && !P.dead; i++) H.step(1); H.set([]); H.step(20); out.end = HC.at();
+    return out;
+  });
+  expect(r.best === 'WHERE' && r.o1 === 'THE BOOK WHERE IS' && r.o2 === 'WHERE THE BOOK IS', `os puxões (${JSON.stringify(r)})`);
+  expect(r.tip === 'Where... the book is? The verb!', `WHERE THE BOOK IS ainda não é pergunta (${JSON.stringify(r)})`);
+  expect(r.o3 === 'WHERE IS THE BOOK' && r.solved && r.said.includes('It is here! Take it.') && r.E, `WHERE IS THE BOOK? e a letra E (${JSON.stringify(r)})`);
+  expect(!r.end.dead && r.end.c >= 278 && r.end.feet === 16, `atravessa o vão andando (${JSON.stringify(r.end)})`);
+  const r2 = await page.evaluate(() => {
+    NEXY.Game.enterLevel('castle'); NEXY.Game.echoBorn = true; Echo.hidden = false; NEXY.Save.data.heart.seal = 1; H.noEnemies();
+    const out = {}; H.tp(261, 15, 999); H.set([]); H.step(5); H.press('jump'); Input.held.jump = true; H.step(16); Input.held.jump = false;
+    const rings = HC.rings(264, 275); out.n = rings.length; out.best = Hook.best === rings[0]; H.press('hook'); H.step(10); out.first = Hook.state;
+    out.ok = HC.swingTo(rings[1]);
+    for (let i = 0; i < 300 && !(P.vx > 90 && P.cx > Hook.ax); i++) { H.set([P.vx >= 0 ? 'right' : 'left']); H.step(1); }
+    H.set(['right']); H.press('jump'); Input.held.jump = true; H.step(16); H.press('jump'); H.step(20); Input.held.jump = false; H.step(80);
+    out.end = HC.at(); return out;
+  });
+  expect(r2.n === 2 && r2.best && r2.first === 'swing' && r2.ok && r2.end.feet === 16 && r2.end.c > 275 && !r2.end.dead, `argolas sobre o vão (${JSON.stringify(r2)})`);
 }, LC);
 
 test('Castelo: o gancho só existe no castelo; pendurada, ↑ sobe e ↓ desce na corda; pular solta com impulso; o golpe solta; o vento da ponte empurra para trás', async ({ browser }) => {

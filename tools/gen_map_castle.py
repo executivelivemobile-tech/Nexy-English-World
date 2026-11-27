@@ -5,7 +5,7 @@
 # Sempre há outro caminho, mais difícil: as argolas da ponte levadiça (A), as argolas sobre o poço (pátio) e as
 # argolas do teto do salão até a janela alta (B).
 import sys
-W, H = 170, 36
+W, H = 300, 36
 m = [['.' for _ in range(W)] for _ in range(H)]
 def put(x, y, c):
     assert m[y][x] == '.', f'overlap at {x},{y}: {m[y][x]} -> {c}'
@@ -42,8 +42,10 @@ put(57, 17, '2')                          # letra O (no balanço das argolas, ou
 orbs(29, [42, 44, 46])
 
 # ---------------- O TERRAÇO E O SALÃO DAS PORTAS (60-127): ARE YOU A DOOR? ----------------
-fill(61, 169, 24, 35, '#')                # o terraço e o chão do castelo (6 linhas acima do pátio)
-fill(76, 169, 0, 9, '#')                  # o teto do salão e do corredor
+fill(61, 299, 24, 35, '#')                # o terraço e o chão do castelo (6 linhas acima do pátio)
+fill(76, 149, 0, 9, '#')                  # o teto do salão e do corredor
+fill(150, 209, 0, 7, '#')                 # o teto da galeria (mais alto)
+fill(210, 299, 0, 3, '#')                 # o teto da biblioteca (bem alto: estantes até lá em cima)
 fill(76, 77, 10, 19, '#')                 # a parede da fachada (a entrada: linhas 20-23)
 orbs(23, [65, 67, 69, 71])
 put(79, 23, 'F')
@@ -58,10 +60,36 @@ put(121, 15, 'l')                         # uma vida, na sacada
 fill(124, 127, 10, 23, '#'); fill(124, 127, 13, 15, '.')   # a parede do salão e a janela (linhas 13-15)
 orbs(19, [82, 85, 88]); orbs(22, [96, 103, 110, 117])
 
-# ---------------- O CORREDOR (128-169): a saída do salão; a Galeria vem na próxima entrega ----------------
+# ---------------- O CORREDOR (128-149): a saída do salão ----------------
 put(132, 23, 'F')
-orbs(22, [136, 138, 140, 146, 148, 150])
-fill(162, 169, 10, 23, '#')               # a porta da galeria (fechada por enquanto)
+orbs(22, [136, 138, 140, 146, 148])
+
+# ---------------- C · A GALERIA DOS RETRATOS (150-209): WHERE IS THE KEY? (o retrato responde: escute) ----------------
+put(152, 20, 'g'); put(155, 20, 'h'); put(158, 20, 'j')   # WHERE, WHAT, WHO
+put(162, 23, 'Y')                         # o RETRATO DO GUARDA (ele sabe onde está a chave; o lugar é sorteado a cada visita)
+put(166, 23, 'F')
+put(171, 23, 'K')                         # o relógio (BEHIND THE CLOCK)
+put(179, 23, 'T')                         # a mesa (UNDER THE TABLE)
+put(187, 14, 'L')                         # a luminária, presa no teto (ON THE LAMP: o gancho a sacode)
+put(195, 23, 'S')                         # entre as estátuas (BETWEEN THE STATUES)
+put(201, 23, 'Z')                         # o retrato do Rei jovem (WHO IS HE?): a moldura se abre e mostra a letra C
+fill(205, 206, 8, 17, '#')                # a parede da porta da galeria (a grade: o alvo gallerygate, c205-206 L18-23)
+orbs(22, [168, 175, 183, 191, 198]); orbs(12, [185, 186, 188, 189])
+
+# ---------------- D · A BIBLIOTECA DO SILÊNCIO (210-299): WHERE IS THE BOOK? (três puxões) ----------------
+put(212, 23, 'F')
+# estantes (plataformas) até a borda da esquerda (linha 16); as mariposas de papel dormem nelas
+fill(232, 236, 21, 21, '='); fill(240, 244, 18, 18, '='); fill(248, 252, 21, 21, '=')
+fill(254, 262, 16, 23, '#')               # a borda da esquerda (topo na linha 16)
+put(234, 20, 'n'); put(242, 17, 'n'); put(258, 15, 'n'); put(227, 23, 'n')
+# o vão (c263-274): a frase de pedra THE BOOK · IS · WHERE (3 pedras de 4 colunas) na linha 16; embaixo, o chão da biblioteca
+put(263, 16, 'r')
+# outro caminho: argolas sobre o vão (com uma mariposa por perto)
+put(266, 11, '0'); put(272, 10, '0'); put(269, 7, 'n')
+fill(275, 299, 16, 23, '#')               # a borda da direita (topo na linha 16) e a saída para a torre
+fill(296, 299, 4, 15, '#')                # a parede do fim (a torre vem na próxima entrega)
+put(278, 15, 'F')
+orbs(23, [216, 218, 220, 222, 238, 246]); orbs(15, [280, 282, 284, 286])
 
 rows = [''.join(r) for r in m]
 out = sys.argv[1] if len(sys.argv) > 1 else 'src/levels/castle.map'

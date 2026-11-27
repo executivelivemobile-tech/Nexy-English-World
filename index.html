@@ -877,6 +877,14 @@ const WORDS = {
   CLOCK:   { cls: 'noun', pt: 'relógio', say: 'clock', lore: 'Para o tempo por alguns segundos: tudo fica parado, menos a Nexy.' },
   // O CASTELO DO REI DO SILÊNCIO (o castelo do Mundo 1): a Nexy pergunta, e o castelo é obrigado a responder
   'COME IN': { cls: 'verb', pt: 'entrar', say: 'come in', lore: 'CAN I COME IN? = posso entrar? Quem pede licença com a pergunta certa nunca fica do lado de fora.' },
+  WHERE:   { cls: 'question', pt: 'onde', say: 'where', lore: 'A pergunta do lugar. WHERE IS THE KEY? O retrato sabe; basta escutar.' },
+  WHAT:    { cls: 'question', pt: 'o quê / qual', say: 'what', lore: 'A pergunta da coisa. WHAT IS IT? = o que é isso? Para o lugar, é outra: WHERE.' },
+  WHO:     { cls: 'question', pt: 'quem', say: 'who', lore: 'A pergunta da pessoa. A primeira porta da catedral perguntou WHO ARE YOU?; no castelo, quem pergunta é você.' },
+  KING:    { cls: 'noun', pt: 'rei', say: 'king', lore: 'O Rei do Silêncio. Ontem ele era feliz, diz o retrato. Hoje, ninguém sabe a voz dele.' },
+  BOOK:    { cls: 'noun', pt: 'livro', say: 'book', lore: 'Na Biblioteca do Silêncio, os livros perderam as palavras. Um deles ainda responde: WHERE IS THE BOOK?' },
+  TABLE:   { cls: 'noun', pt: 'mesa', say: 'table', lore: 'Na galeria, a mesa esconde o que está embaixo dela: UNDER THE TABLE.' },
+  LAMP:    { cls: 'noun', pt: 'luminária / lâmpada', say: 'lamp', lore: 'Pendurada no teto da galeria. O que está ON THE LAMP só cai com um puxão do gancho.' },
+  STATUES: { cls: 'noun', pt: 'estátuas', say: 'statues', lore: 'Duas estátuas mudas, com a mão sobre a boca. BETWEEN THE STATUES = no meio delas.' },
 };
 const CREATURES = {
   CRAWLER: { pt: 'rastejante', say: 'Crawler', lore: 'Rasteja porque nunca aprendeu a falar.' },
@@ -890,6 +898,7 @@ const CREATURES = {
   BAT:      { pt: 'morcego', say: 'Bat', lore: 'Dorme de cabeça para baixo no teto. Quando a Nexy passa embaixo, mergulha em onda. Pisão, fogo ou martelo derrubam.' },
   EYE:      { pt: 'olho de ferro', say: 'Iron eye', lore: 'Vigia a galeria com um facho de luz. Se te vê, os guardas te põem para fora da sala. O facho não atravessa os pilares.' },
   WARDEN:   { pt: 'guardião de ferro', say: 'Iron Warden', lore: 'Escreve as leis do forte numa tábua de ferro. Reescreva a lei e ele cai; ou jogue nele as bolas de ferro que ele mesmo solta.' },
+  MOTH:     { pt: 'mariposa de papel', say: 'Paper moth', lore: 'Mora nas estantes da Biblioteca do Silêncio. Dorme até ouvir barulho (correr, cair de alto); acordada, voa atrás da Nexy. Um pisão rasga o papel.' },
   MIMIC:    { pt: 'mímico', say: 'Mimic', lore: 'Finge ser uma porta do castelo. Uma pergunta (ARE YOU A DOOR?) o obriga a dizer a verdade. Pisão fecha a boca dele por um instante; com giro, ele se quebra.' },
 };
 // O ECHO, o companheiro da Nexy: se apresenta na primeira partida e fala nas horas certas (frases A1 com legenda)
@@ -963,7 +972,16 @@ const ECHO = {
     doors: [{ en: 'Four doors... which one is true?', pt: 'Quatro portas, mas algumas mentem. Pergunte a cada uma: ela é obrigada a dizer a verdade.' }],
     mimic: [{ en: 'A mimic! Look out!', pt: 'Um mímico! Ele fingia ser uma porta. O pisão fecha a boca dele; com giro (X), ele quebra.' }],
     realDoor: [{ en: 'It is a door! Go in!', pt: 'Essa é uma porta de verdade. Aperte ↑ para entrar.' }],
-    soon: [{ en: 'It is closed... for now.', pt: 'Daqui para a frente o castelo ainda está sendo construído: a Galeria dos Retratos vem na próxima entrega.' }],
+    soon: [{ en: 'It is closed... for now.', pt: 'Daqui para a frente o castelo ainda está sendo construído: a Torre vem na próxima entrega.' }],
+    gallery: [{ en: 'The door is locked. Ask the portrait!', pt: 'A porta da galeria está trancada. O retrato do guarda sabe onde está a chave: pergunte a ele (↑).' }],
+    listen: [{ en: 'Listen! Where is it?', pt: 'Escute a resposta: ela diz onde a chave está. Depois vá até lá e aperte ↑ (LOOK).' }],
+    keyFound: [{ en: 'A key! The door!', pt: 'A chave! Agora a porta da galeria abre quando você chegar perto dela.' }],
+    notHere: [{ en: 'Not here! Ask again.', pt: 'Não está aqui. Pergunte de novo ao retrato e escute bem onde ela está.' }],
+    kingPortrait: [{ en: 'Happy? And today?', pt: 'Ontem ele era feliz... E hoje? Por que o Rei ficou calado?' }],
+    library: [{ en: 'Shh... walk slowly.', pt: 'A Biblioteca do Silêncio. Correr e cair de alto fazem barulho, e o barulho acorda as mariposas de papel.' }],
+    moth: [{ en: 'A paper moth! It can hear you!', pt: 'Uma mariposa de papel acordou com o barulho! Um pisão rasga o papel. Ande devagar para ela não acordar.' }],
+    row2: [{ en: 'Where is the book?', pt: 'As pedras dizem THE BOOK IS WHERE. Faça a pergunta: a palavra de pergunta vai na frente, depois o verbo.' }],
+
   },
 };
 // A LEI DAS PALAVRAS: o prólogo da primeira partida (73_echo.js → Prologue). Quem fala é o narrador (a voz antiga);
@@ -1149,6 +1167,10 @@ const CASTLE = {
   hookLine: { en: 'A question is a hook.', pt: 'Uma pergunta é um gancho: ela puxa a resposta. Aqui, a Echo vira um.' },
   // a frase de pedra do pátio: cada puxão do gancho troca a palavra com a da esquerda; na ordem da pergunta ela vira chão
   row1: { words: ['IT', 'IS', 'A', 'BRIDGE'], answer: ['IS', 'IT', 'A', 'BRIDGE'], reply: { en: 'Yes, it is.', pt: 'Sim, é. (A ponte acreditou e virou chão.)' } },
+  // a frase da biblioteca: três puxões. WHERE THE BOOK IS é a ordem de dentro de outra frase (do you know where the book is?),
+  // ainda não é pergunta: a Echo avisa nessa hora
+  row2: { words: ['THE BOOK', 'IS', 'WHERE'], answer: ['WHERE', 'IS', 'THE BOOK'], reply: { en: 'It is here! Take it.', pt: 'Está aqui! Pegue. (O livro voa até você.)' },
+    tips: { 'WHERE THE BOOK IS': { en: 'Where... the book is? The verb!', pt: 'Quase! Numa pergunta, depois do WHERE vem o verbo: WHERE IS...?' } } },
 };
 // o SENTINELA (o chefe da 1-3): a cada rodada o núcleo fica num lugar diferente perto do escudo.
 // Quem diz no terminal onde ele está (IT IS UNDER THE SHIELD) abre o escudo por 'open' s; sem inglês, ele esquenta
@@ -2361,7 +2383,9 @@ LEVELS.fortress = {
    respondeu; aqui ela pergunta, e o que responde é obrigado a dizer a verdade. Item novo: o GANCHO DA PERGUNTA (a Echo
    vira um "?": argolas para balançar, palavras de pedra para puxar). Desafio crescente, na ordem natural em que se
    aprende a perguntar: CAN I...? (2 lacunas, a ordem) → IS IT...? (o verbo pula para a frente, de verdade, com o gancho)
-   → ARE YOU A DOOR? (3 lacunas, o verbo certo para YOU e a porta que mente).
+   → ARE YOU A DOOR? (3 lacunas, o verbo certo para YOU e a porta que mente) → WHERE IS THE KEY? (a palavra de pergunta
+   certa e ESCUTAR a resposta: o lugar é sorteado) → WHERE IS THE BOOK? (a frase de pedra em três puxões; WHERE THE BOOK IS
+   ainda não é pergunta).
 
    ───────────── LEGENDA DESTA FASE (além da legenda global) ─────────────
      1 2 3     letras V O I (C e E vêm nas próximas seções)
@@ -2369,53 +2393,66 @@ LEVELS.fortress = {
      !         o ATRIL do portão (pergunte: CAN I COME IN?)        D  a PONTE LEVADIÇA (desce quando o portão responde)
      0         argola de ferro (o gancho prende; ↑ ↓ na corda)    w  a escada de palavras do pátio (CASTLE.row1)
      6 7 8 9   as quatro portas do salão (uma é de verdade; as outras são MÍMICOS)
-     v         morcego          l  vida
+     v         morcego          l  vida          n  mariposa de papel (acorda com barulho)
+     g h j     blocos WHERE, WHAT, WHO          Y  o retrato do guarda (WHERE IS THE KEY?)   Z  o retrato do Rei jovem (WHO IS HE?)
+     K T S     os lugares da chave: o relógio, a mesa, as estátuas (↑ LOOK)      L  a luminária (o gancho a sacode)
+     r         a frase de pedra da biblioteca (CASTLE.row2)
    As portas usam o mesmo painel (doors.hall); a de verdade é sorteada a cada visita (Castle.realDoor). */
 LEVELS.castle = {
   id: 'castle', world: 1, tag: 'WORLD 1 · CASTLE', name: 'ASK!', masterWord: 'VOICE', music: 'castle', bg: 'castle', barMax: 12, seal: true, hook: true,
-  // 170 colunas × 36 linhas (por enquanto: a ponte, o pátio, o salão das portas e o corredor). O chão de fora fica na linha 30; o de dentro, na 24.
+  // 300 colunas × 36 linhas (por enquanto: a ponte, o pátio, o salão das portas, a galeria e a biblioteca). O chão de fora fica na linha 30; o de dentro, na 24.
   map: [
-      '............................................................................##############################################################################################', // 00
-      '............................................................................##############################################################################################', // 01
-      '............................................................................##############################################################################################', // 02
-      '............................................................................##############################################################################################', // 03
-      '............................................................................##############################################################################################', // 04
-      '............................................................................##############################################################################################', // 05
-      '............................................................................##############################################################################################', // 06
-      '............................................................................##############################################################################################', // 07
-      '............................................................................##############################################################################################', // 08
-      '............................................................................##############################################################################################', // 09
-      '.................................oooo.......................................##..............................................####..................................########', // 10
-      '.............................0..............................................##..........................v...................####..................................########', // 11
-      '................................######......................................##................................3.............####..................................########', // 12
-      '................................######......................................##....................................0...............................................########', // 13
-      '................................######......................................##............................0.......................................................########', // 14
-      '................................######......................................##....................0......................l........................................########', // 15
-      '................................######......................................##.........................................=====####..................................########', // 16
-      '..........................0.....######...................2..................##..............................................####..................................########', // 17
-      '........................1.......######....................0.................##..............................................####..................................########', // 18
-      '................................######......................................##....o..o..o...................................####..................................########', // 19
-      '................................######............................................d..e..f...................................####..................................########', // 20
-      '......................0.........######................0.....................................................................####..................................########', // 21
-      '................................######..........................................................o......o......o......o......####........o.o.o.....o.o.o...........########', // 22
-      '................................######...........................o.o.o.o.......F.............6......7......8......9.........####....F.............................########', // 23
-      '..................0.............######.......................#############################################################################################################', // 24
-      '.............................................................#############################################################################################################', // 25
-      '....a..b..c..................................................#############################################################################################################', // 26
-      '.................................................w...........#############################################################################################################', // 27
-      '......o..o..o................................................#############################################################################################################', // 28
-      '..P..........!..........................F.o.o.o..............#############################################################################################################', // 29
-      '###############................D##########################################################################################################################################', // 30
-      '###############.................##########################################################################################################################################', // 31
-      '###############.................##########################################################################################################################################', // 32
-      '###############.................##########################################################################################################################################', // 33
-      '###############.................##########################################################################################################################################', // 34
-      '###############.................##########################################################################################################################################' // 35
+      '............................................................................################################################################################################################################################################################################################################', // 00
+      '............................................................................################################################################################################################################################################################################################################', // 01
+      '............................................................................################################################################################################################################################################################################################################', // 02
+      '............................................................................################################################################################################################################################################################################################################', // 03
+      '............................................................................######################################################################################################################################......................................................................................####', // 04
+      '............................................................................######################################################################################################################################......................................................................................####', // 05
+      '............................................................................######################################################################################################################################......................................................................................####', // 06
+      '............................................................................######################################################################################################################################...........................................................n..........................####', // 07
+      '............................................................................##########################################################################.......................................................##.........................................................................................####', // 08
+      '............................................................................##########################################################################.......................................................##.........................................................................................####', // 09
+      '.................................oooo.......................................##..............................................####.............................................................................##.................................................................0.......................####', // 10
+      '.............................0..............................................##..........................v...................####.............................................................................##...........................................................0.............................####', // 11
+      '................................######......................................##................................3.............####.........................................................oo.oo...............##.........................................................................................####', // 12
+      '................................######......................................##....................................0..........................................................................................##.........................................................................................####', // 13
+      '................................######......................................##............................0................................................................................L.................##.........................................................................................####', // 14
+      '................................######......................................##....................0......................l...................................................................................##...................................................n...................F.o.o.o.o.........####', // 15
+      '................................######......................................##.........................................=====####.............................................................................##...............................................#########r...........#########################', // 16
+      '..........................0.....######...................2..................##..............................................####.............................................................................##...................................n...........#########............#########################', // 17
+      '........................1.......######....................0.................##..............................................####................................................................................................................=====.........#########............#########################', // 18
+      '................................######......................................##....o..o..o...................................####..............................................................................................................................#########............#########################', // 19
+      '................................######............................................d..e..f...................................####........................g..h..j...........................................................................n...................#########............#########################', // 20
+      '......................0.........######................0.....................................................................####........................................................................................................=====...........=====.#########............#########################', // 21
+      '................................######..........................................................o......o......o......o......####........o.o.o.....o.o...................o......o.......o.......o......o.......................................................#########............#########################', // 22
+      '................................######...........................o.o.o.o.......F.............6......7......8......9.........####....F.............................Y...F....K.......T...............S.....Z..........F...o.o.o.o....n..........o.......o.......#########............#########################', // 23
+      '..................0.............######.......................###############################################################################################################################################################################################################################################', // 24
+      '.............................................................###############################################################################################################################################################################################################################################', // 25
+      '....a..b..c..................................................###############################################################################################################################################################################################################################################', // 26
+      '.................................................w...........###############################################################################################################################################################################################################################################', // 27
+      '......o..o..o................................................###############################################################################################################################################################################################################################################', // 28
+      '..P..........!..........................F.o.o.o..............###############################################################################################################################################################################################################################################', // 29
+      '###############................D############################################################################################################################################################################################################################################################################', // 30
+      '###############.................############################################################################################################################################################################################################################################################################', // 31
+      '###############.................############################################################################################################################################################################################################################################################################', // 32
+      '###############.................############################################################################################################################################################################################################################################################################', // 33
+      '###############.................############################################################################################################################################################################################################################################################################', // 34
+      '###############.................############################################################################################################################################################################################################################################################################' // 35
   ],
-  inside: [[76, 169]],                 // colunas com o fundo de dentro do castelo (o resto é a montanha na tempestade)
+  inside: [[76, 299]],                 // colunas com o fundo de dentro do castelo (o resto é a montanha na tempestade)
+  library: [210, 299],                 // o fundo de estantes (e o silêncio: correr e cair de alto acordam as mariposas)
+  zones: [{ c0: 210, c1: 299, muffle: true, dark: 0.35 }],
+  extraLetters: 2,                     // C e E não estão no mapa: saem do retrato do Rei e do livro da biblioteca
   wind: { c0: 0, c1: 37 },             // as rajadas de vento (empurram para trás) na ponte levadiça
   extraWords: ['NOBODY'],              // escrita na placa do portão
   extraCreatures: ['MIMIC'],           // sai de uma porta que mentia
+  // os lugares onde a chave da galeria pode estar (sorteado a cada visita: Castle.keySpot); o retrato diz onde
+  keySpots: {
+    clock: { en: 'It is behind the clock.', pt: 'Está atrás do relógio.' },
+    table: { en: 'It is under the table.', pt: 'Está embaixo da mesa.' },
+    lamp: { en: 'It is on the lamp.', pt: 'Está em cima da luminária. (O gancho sacode a luminária.)' },
+    statues: { en: 'It is between the statues.', pt: 'Está entre as estátuas.' },
+  },
   blocks: {
     'a': { block: 'question', content: { word: 'CAN' } },
     'b': { block: 'question', content: { word: 'I' } },
@@ -2423,6 +2460,9 @@ LEVELS.castle = {
     'd': { block: 'question', content: { word: 'ARE' } },
     'e': { block: 'question', content: { word: 'YOU' } },
     'f': { block: 'question', content: { word: 'DOOR' } },
+    'g': { block: 'question', content: { word: 'WHERE' } },
+    'h': { block: 'question', content: { word: 'WHAT' } },
+    'j': { block: 'question', content: { word: 'WHO' } },
   },
   entities: {
     '1': { entity: 'letter', index: 0 }, '2': { entity: 'letter', index: 1 }, '3': { entity: 'letter', index: 2 },
@@ -2434,6 +2474,16 @@ LEVELS.castle = {
     '8': { entity: 'castledoor', door: 'hall3', i: 2 }, '9': { entity: 'castledoor', door: 'hall4', i: 3 },
     'v': { entity: 'bat', respawn: 'offscreen' },
     'l': { entity: 'life' },
+    'n': { entity: 'moth', respawn: 'offscreen' },
+    'Y': { entity: 'pedestal', door: 'guard', look: 'portrait', who: 'guard' },
+    'Z': { entity: 'pedestal', door: 'king', look: 'portrait', who: 'king' },
+    'K': { entity: 'spot', spot: 'clock', door: 'spot1' }, 'T': { entity: 'spot', spot: 'table', door: 'spot2' }, 'S': { entity: 'spot', spot: 'statues', door: 'spot3' },
+    'L': { entity: 'lamp' },
+    'r': { entity: 'wordrow', row: 'row2', slot: 4, rise: 0, ring: [276, 12], letter: 4 },
+  },
+  targets: {
+    // a grade da porta da galeria: sobe quando a Nexy chega com a chave
+    gallerygate: { kind: 'rune', c: 205, r: 23, anchor: 'left', state: 'big', big: { w: 2, h: 6 }, small: { w: 0, h: 0 }, hFirst: true, look: 'portcullis' },
   },
   // a porta de verdade leva ao corredor
   warp: { c: 131, r: 23 },
@@ -2442,6 +2492,10 @@ LEVELS.castle = {
     { c: 16, r: 27, en: 'E · HOOK', pt: 'outro caminho: as argolas (E prende o gancho; ↑ ↓ na corda; pule para soltar)', until: 'gate' },
     { c: 44, r: 24, en: 'PULL THE VERB', pt: 'embaixo de uma pedra, aperte E: ela troca de lugar com a da esquerda', until: 'row1' },
     { c: 90, r: 17, en: 'ASK EACH DOOR', pt: '↑ numa porta: a pergunta a obriga a dizer a verdade', until: 'hallopen' },
+    { c: 155, r: 16, en: 'WHERE · WHAT · WHO', pt: 'WHERE = onde · WHAT = o quê · WHO = quem', until: 'guard' },
+    { c: 168, r: 17, en: 'LISTEN!', pt: 'o retrato responde em inglês: escute onde está a chave e vá até lá (↑ LOOK)', until: 'key' },
+    { c: 216, r: 18, en: 'SHH!', pt: 'correr e cair de alto fazem barulho e acordam as mariposas de papel: ande devagar', until: 'row2' },
+    { c: 264, r: 21, en: 'WHERE FIRST', pt: 'embaixo das pedras, puxe com o gancho: primeiro a palavra de pergunta, depois o verbo', until: 'row2' },
   ],
   doors: {
     // o portão: a placa diz NOBODY CAN COME IN (a lei do Rei); a pergunta certa obriga o portão a dizer a verdade
@@ -2466,6 +2520,28 @@ LEVELS.castle = {
         { words: ['*', '*', '*'], result: { type: 'silent', target: 'door', tip: { en: 'Ask the door: are you...?', pt: 'Fale com a porta (você = YOU): ARE YOU A DOOR?' } } },
       ],
     },
+    // C · o retrato do guarda: a pergunta pelo LUGAR (WHERE). WHAT e WHO também são perguntas, mas sobre outra coisa
+    guard: {
+      kind: 'pedestal', look: 'portrait', quiet: true, title: 'ASK THE PORTRAIT', inscription: 'THE DOOR IS LOCKED.', mold: ['_', 'IS', 'THE', 'KEY', '?'], consume: false, reusable: true,
+      accept: [{ words: ['WHERE'], result: { type: 'ask', target: 'portrait' } }],
+      enact: [
+        { words: ['WHAT'], result: { type: 'reply', target: 'portrait', reply: { en: 'It is a key. A gold key!', pt: 'É uma chave. Uma chave dourada! (WHAT = o quê. Para saber ONDE: WHERE.)' } } },
+        { words: ['WHO'], result: { type: 'silent', target: 'portrait', tip: { en: 'Who? A key is not a person!', pt: 'WHO = quem (para pessoas). Para saber o LUGAR: WHERE = onde.' } } },
+        { words: ['*'], result: { type: 'silent', target: 'portrait', tip: { en: 'Where is it?', pt: 'Para saber onde está, a pergunta começa com WHERE.' } } },
+      ],
+    },
+    // o retrato do Rei jovem (opcional): WHO IS HE? A resposta conta o começo da história (e a moldura guarda a letra C)
+    king: {
+      kind: 'pedestal', look: 'portrait', quiet: true, title: 'ASK THE PORTRAIT', inscription: 'A KING?', mold: ['_', 'IS', 'HE', '?'], consume: false, reusable: true,
+      accept: [{ words: ['WHO'], result: { type: 'ask', target: 'king', reply: { en: 'He is the King. Yesterday, he was happy.', pt: 'Ele é o Rei. Ontem, ele era feliz. (E hoje?)' } } }],
+      enact: [
+        { words: ['WHAT'], result: { type: 'reply', target: 'king', reply: { en: 'He is not a thing!', pt: 'Ele não é uma coisa! (WHAT é para coisas. Para pessoas: WHO.)' } } },
+        { words: ['WHERE'], result: { type: 'reply', target: 'king', reply: { en: 'He is here, in the picture!', pt: 'Ele está aqui, no quadro! (WHERE = onde. Para saber QUEM ele é: WHO.)' } } },
+        { words: ['*'], result: { type: 'silent', target: 'king', tip: { en: 'Who is he?', pt: 'Para saber QUEM é: WHO.' } } },
+      ],
+    },
+    // os lugares da chave (↑ LOOK procura; o painel não abre)
+    spot: { kind: 'pedestal', look: 'search', quiet: true, title: 'LOOK', inscription: 'WHERE IS THE KEY?', mold: ['?'], accept: [], enact: [] },
   },
   // a ordem dos enfeites importa: o que vem antes fica atrás
   decor: [
@@ -2482,9 +2558,18 @@ LEVELS.castle = {
     { kind: 'carve', c: 100, r: 18, w: 6, text: 'IS IT A DOOR?', sub: 'ASK. IT MUST ANSWER.' },
     { kind: 'chain', c: 98, r: 10, h: 5 }, { kind: 'chain', c: 106, r: 10, h: 4 }, { kind: 'chain', c: 114, r: 10, h: 3 },
     { kind: 'torch', c: 91, r: 19 }, { kind: 'torch', c: 119, r: 19 },
-    // o corredor: o primeiro retrato e a porta da galeria (fechada por enquanto)
-    { kind: 'portrait', c: 140, r: 13, w: 3, h: 4 }, { kind: 'portrait', c: 150, r: 13, w: 3, h: 4 },
-    { kind: 'sealed', c: 158, r: 17, w: 4, h: 7 },
+    // o corredor: os primeiros retratos (a boca apagada)
+    { kind: 'portrait', c: 138, r: 13, w: 3, h: 4 }, { kind: 'portrait', c: 145, r: 13, w: 3, h: 4 },
+    // C · a galeria: vitrais, os nomes das coisas (pré-ensino: imagem + palavra) e mais retratos mudos
+    { kind: 'screen', c: 151, r: 10, w: 3, h: 6 }, { kind: 'screen', c: 182, r: 9, w: 3, h: 5 },
+    { kind: 'portrait', c: 174, r: 11, w: 3, h: 4 }, { kind: 'portrait', c: 190, r: 10, w: 2, h: 3 },
+    { kind: 'clock', c: 170, r: 19 }, { kind: 'table', c: 177, r: 21, w: 4 }, { kind: 'statue', c: 193, r: 19 }, { kind: 'statue', c: 197, r: 19 },
+    { kind: 'tag', c: 170, r: 17, w: 2, text: 'CLOCK' }, { kind: 'tag', c: 178, r: 19, w: 2, text: 'TABLE' }, { kind: 'tag', c: 189, r: 15, w: 2, text: 'LAMP' }, { kind: 'tag', c: 194, r: 16, w: 3, text: 'STATUES' },
+    { kind: 'torch', c: 160, r: 19 }, { kind: 'torch', c: 203, r: 19 },
+    // D · a biblioteca: as placas de silêncio e a porta da torre (fechada por enquanto)
+    { kind: 'carve', c: 214, r: 13, w: 5, text: 'SHH!', sub: 'THE LIBRARY OF SILENCE' },
+    { kind: 'tag', c: 263, r: 14, w: 4, text: 'BOOK?' },
+    { kind: 'sealed', c: 291, r: 9, w: 4, h: 7, text: 'THE TOWER' },
   ],
 };
 
@@ -3486,7 +3571,7 @@ function wordCapsuleSprite(word) {
 const T = { AIR: 0, SOLID: 1, PLATFORM: 2, FAKE: 3, CRACKED: 4, BLOCK: 5, DOOR: 6, RUNE: 7 };
 const TS = CFG.TILE;
 // inimigos que nascem dos spawns (e o nome no Grimório)
-const CREATURE_OF = { crawler: 'CRAWLER', casco: 'SHELL', flyer: 'FLYER', thief: 'THIEF', giant: 'CRAWLER', knight: 'KNIGHT', gargoyle: 'GARGOYLE', drone: 'DRONE', sentinel: 'SENTINEL', conga: 'CRAWLER', bat: 'BAT', eye: 'EYE', warden: 'WARDEN', mimic: 'MIMIC' };
+const CREATURE_OF = { crawler: 'CRAWLER', casco: 'SHELL', flyer: 'FLYER', thief: 'THIEF', giant: 'CRAWLER', knight: 'KNIGHT', gargoyle: 'GARGOYLE', drone: 'DRONE', sentinel: 'SENTINEL', conga: 'CRAWLER', bat: 'BAT', eye: 'EYE', warden: 'WARDEN', mimic: 'MIMIC', moth: 'MOTH' };
 
 const World = {
   level: null, w: 0, h: 0, pxW: 0, pxH: 0, tiles: null, blocks: new Map(), doorTiles: new Map(), doors: {},
@@ -3570,7 +3655,8 @@ const World = {
       secrets++;
     }
     for (const w of level.extraWords || []) words.add(w);
-    for (const c of level.extraCreatures || []) creatures.add(c);   // as que só aparecem durante a fase (o mímico sai da porta)
+    for (const c of level.extraCreatures || []) creatures.add(c);
+    letters += level.extraLetters || 0;   // letras que saem durante a fase (o retrato do Rei, o livro da biblioteca)   // as que só aparecem durante a fase (o mímico sai da porta)
     this.totals = { words: words.size, wordList: [...words], letters, exits, secrets, creatures: creatures.size, creatureList: [...creatures] };
   },
 
@@ -4692,7 +4778,7 @@ Ents.reg('letter', {
     if (Game.letters[e.index]) { e.dead = true; return; }
     if (e.magnet) {
       const dx = P.cx - (e.x + 14), dy = P.cy - (e.y + 14), d = Math.hypot(dx, dy) || 1;
-      if (d < TS * 3) { const sp = 120 + (TS * 3 - d) * 6; e.x += dx / d * sp * dt; e.y += dy / d * sp * dt; }
+      if (d < TS * 3 || (e.seek && e.t > 0.6)) { const sp = Math.max(e.seek ? 300 : 0, 120 + (TS * 3 - d) * 6); e.x += dx / d * sp * dt; e.y += dy / d * sp * dt; }
     }
     if (overlap(e, P.box())) { e.dead = true; Game.collectLetter(e.index, e); }
   },
@@ -4911,6 +4997,7 @@ Ents.reg('pedestal', {
     if (e.opts.look === 'law') return Fort.drawStone(ctx, x, y, t, e);
     if (e.opts.look === 'tablet') return Warden.drawTablet(ctx, x, y, t);
     if (e.opts.look === 'ask') return Castle.drawLectern(ctx, x, y, t);
+    if (e.opts.look === 'portrait') return Castle.drawPortrait(ctx, x, y, t, e);
     R.draw(R.glow('c', 40), x + 16, y - 8, 1, 0.4 + 0.15 * Math.sin(t * 2), true);
     rrect(ctx, x + 6, y + 6, 20, 26, [4, 4, 0, 0]); ctx.fillStyle = 'rgba(10,15,18,0.9)'; ctx.fill(); ctx.strokeStyle = wa(0.14); ctx.lineWidth = 1; ctx.stroke();
     rrect(ctx, x + 1, y + 2, 30, 6, 3); ctx.fillStyle = 'rgba(10,15,18,0.95)'; ctx.fill(); ctx.strokeStyle = ca(0.55); ctx.stroke();
@@ -5596,6 +5683,7 @@ const P = {
     else if (e.type === 'drone') Enemy.kill(e, 'pop', this.facing);   // o drone cai com qualquer pisão
     else if (e.type === 'bat') Enemy.kill(e, 'pop', this.facing);     // o morcego também
     else if (e.type === 'mimic') Ents.types.mimic.stomp(e);           // o mímico fecha a boca (dois pisões o quebram)
+    else if (e.type === 'moth') Enemy.kill(e, 'pop', this.facing);    // a mariposa de papel rasga
     else if (e.state === 'walk') { Ents.types.casco.toShell(e); e.immune = 0.15; Game.registerCreature('SHELL'); }
     else if (e.state === 'slide') { e.state = 'shell'; e.vx = 0; e.immune = 0.15; }
     this.y = topY - this.h;
@@ -5930,7 +6018,7 @@ const Cam = {
 /* ============================== PORTAS: desenho das inscrições e moldes ============================== */
 const Doors = {
   // o que o ↑ faz: falar (pedestal), perguntar (o castelo), entrar (a porta que abriu), usar, ler, abrir
-  verb(d) { return d.ent && d.ent.type === 'castledoor' ? (d.ent.state === 'open' ? 'ENTER' : 'ASK') : d.def && d.def.look === 'ask' ? 'ASK' : d.kind === 'pedestal' ? 'SPEAK' : d.kind === 'engine' ? 'USE' : d.kind === 'citymap' ? 'READ' : 'OPEN'; },
+  verb(d) { return d.ent && d.ent.type === 'spot' ? 'LOOK' : d.ent && d.ent.type === 'castledoor' ? (d.ent.state === 'open' ? 'ENTER' : 'ASK') : d.def && (d.def.look === 'ask' || d.def.look === 'portrait') ? 'ASK' : d.kind === 'pedestal' ? 'SPEAK' : d.kind === 'engine' ? 'USE' : d.kind === 'citymap' ? 'READ' : 'OPEN'; },
   moldSprite(d) {
     const solved = d.solved ? d.solved.join(',') : '';
     const key = 'moldS:' + d.id + ':' + solved, hit = R.cache.get(key);
@@ -7624,6 +7712,7 @@ const Game = {
     if (d.kind === 'engine') { Engine.use(d); return; }
     if (d.kind === 'citymap') { CityMap.open(d); return; }
     if (Castle.useDoor(d)) return;   // a porta do castelo que abriu: entra
+    if (Castle.useSpot(d)) return;   // a galeria: procurar a chave (↑ LOOK)
     if (d.kind === 'chest') { this.state = 'chest'; P.vx *= 0.3; Chest.open(d); return; }
     this.state = 'panel'; P.vx *= 0.3; Panel.open(d);
   },
@@ -8370,8 +8459,8 @@ const EchoPulse = {
       if (Math.hypot(vx - Echo.x, vy - Echo.y) <= this.R) { v.ping = 3; found++; }
     }
     // no TO BE PALACE o pulso também vê o passado: o contorno do que existia e a Echo dizendo o que era
-    const past = Palace.ping(), box = City.ping();   // na cidade: a caixa escondida atrás de algo
-    if (found && !past && !box) Echo.talk(ECHO.lines.found);
+    const past = Palace.ping(), box = City.ping(), key = Castle.ping();   // na cidade: a caixa escondida; no castelo: o esconderijo da chave
+    if (found && !past && !box && !key) Echo.talk(ECHO.lines.found);
     return true;
   },
   update(dt) {
@@ -12056,10 +12145,12 @@ const TestMode = {
     { id: 'fortress', name: 'FORT · CAN YOU?', spots: [["Portão · YOU CAN'T JUMP", 3, 27], ['Esgoto (outro caminho)', 22, 33], ['Salão dos esmagadores', 56, 27], ['Poço · THE FLOOR', 97, 27], ['Galeria dos olhos', 125, 27], ['Torre do ferro', 188, 27], ['Muralhas', 222, 12], ['Arena do Guardião', 247, 12]],
       checks: ["Chegada: I CAN · YOU CAN · SHE CAN · THEY CAN e CAN'T", "Portão: I CAN JUMP (ou o esgoto, sem pular)", "Salão: THE STONES CAN'T FALL (ou o ritmo, ou o CLOCK)", 'Poço: THE FLOOR CAN MOVE (ou as plataformas que caem)',
         "Galeria: NO, THEY CAN'T (ou a sombra dos pilares); MARTELO no nicho", "Torre: THE IRON CAN'T RISE (ou subir rápido)", 'Guardião: as 3 leis; e vencer só com as bolas de ferro', 'Selo da Lei: leitura, escalada (COULD) e o pulo duplo'] },
-    { id: 'castle', name: 'CASTLE · ASK!', spots: [['Ponte levadiça (atril)', 3, 29], ['Argolas da ponte (outro caminho)', 14, 29], ['Pátio · a frase de pedra', 41, 29], ['Terraço', 62, 23], ['Salão das Portas', 80, 23], ['Corredor', 132, 23]],
+    { id: 'castle', name: 'CASTLE · ASK!', spots: [['Ponte levadiça (atril)', 3, 29], ['Argolas da ponte (outro caminho)', 14, 29], ['Pátio · a frase de pedra', 41, 29], ['Terraço', 62, 23], ['Salão das Portas', 80, 23], ['Corredor', 132, 23], ['Galeria dos Retratos', 160, 23], ['Biblioteca do Silêncio', 212, 23], ['Biblioteca · a frase do livro', 262, 23], ['Fim (por enquanto)', 280, 15]],
       checks: ['Chegada: a tabela (o verbo pula para a frente), a 4ª Lei e o gancho', 'Portão: CAN I COME IN? (I CAN COME IN? fica calado, com dica); a ponte desce', 'Vento: a rajada empurra para trás (a chuva entorta antes)',
         'Outro caminho da ponte: argolas até o telhado da guarita (letra V)', 'Pátio: puxar IS com o gancho → IS IT A BRIDGE? vira chão e nasce o "?" de argola', 'Outro caminho do pátio: duas argolas sobre o poço (letra O)',
-        'Salão: ARE YOU A DOOR? em cada porta; a de verdade abre (↑ entra), o mímico pula; YOU ARE A DOOR? fica calado', 'Outro caminho do salão: argolas do teto, sacada, janela alta (letra I e vida)'] },
+        'Salão: ARE YOU A DOOR? em cada porta; a de verdade abre (↑ entra), o mímico pula; YOU ARE A DOOR? fica calado', 'Outro caminho do salão: argolas do teto, sacada, janela alta (letra I e vida)',
+        'Galeria: WHERE IS THE KEY? (o lugar muda a cada visita: escute); WHAT dá IT IS A KEY; lugar errado solta morcego', 'Galeria: a luminária (gancho) e o pulso que acha o esconderijo; o retrato do Rei (WHO IS HE?) e a letra C',
+        'Biblioteca: correr ou cair de alto acorda as mariposas; andar não', 'Biblioteca: THE BOOK IS WHERE → WHERE IS THE BOOK? em três puxões (WHERE THE BOOK IS tem dica); letra E; ou as argolas'] },
   ],
   KEY: 'nexy-english-world.test',
   load() { try { return JSON.parse(window.localStorage.getItem(this.KEY)) || {}; } catch (e) { return {}; } },
@@ -13562,10 +13653,13 @@ const Seal = {
    silêncio, o salão com vitrais que são telas e as palavras roubadas passando nelas. */
 const Castle = {
   flags: {}, bubbles: [], realDoor: 0, forceDoor: null, gustK: 0, flash: 0, boltT: 5, bolt: null, lastPh: 0,
-  reset() { this.flags = {}; this.bubbles = []; this.gustK = 0; this.flash = 0; this.boltT = 5; this.bolt = null; Hook.reset(); },
+  reset() { this.flags = {}; this.bubbles = []; this.gustK = 0; this.flash = 0; this.boltT = 5; this.bolt = null; this.hasKey = false; this.noiseT = 0; Hook.reset(); },
   active() { return !!(World.level && World.level.bg === 'castle'); },
   // a porta de verdade do salão é sorteada a cada visita (não dá para decorar: é preciso perguntar)
-  setup() { this.flags = {}; this.bubbles = []; this.realDoor = this.forceDoor != null ? this.forceDoor : Math.floor(Math.random() * 4); },
+  setup(level) {
+    this.flags = {}; this.bubbles = []; this.realDoor = this.forceDoor != null ? this.forceDoor : Math.floor(Math.random() * 4);
+    const spots = Object.keys(level.keySpots || {}); this.keySpot = this.forceKey || spots[Math.floor(Math.random() * spots.length)] || null; this.hasKey = false;
+  },
   enter(viaTransition) {
     if (Game.noIntro) return;
     if (!Save.data.met.castle) setTimeout(() => { if (Game.state === 'play' && World.level.id === 'castle' && !Game.scene()) CastleIntro.start(); }, viaTransition ? 0 : 50);
@@ -13603,8 +13697,12 @@ const Castle = {
     if (Game.echoBorn && !Echo.line && !P.dead) {
       if (!this.flags.row && c > 41 && c < 48) { this.flags.row = true; Echo.talk(ECHO.lines.row); }
       else if (!this.flags.doors && c > 89 && c < 120) { this.flags.doors = true; Echo.talk(ECHO.lines.doors); }
-      else if (!this.flags.soon && c > 152) { this.flags.soon = true; Echo.talk(ECHO.lines.soon); }
+      else if (!this.flags.gallery && c > 160 && c < 170 && !this.hasKey) { this.flags.gallery = true; Echo.talk(ECHO.lines.gallery); }
+      else if (!this.flags.library && c > 211 && c < 220) { this.flags.library = true; Echo.talk(ECHO.lines.library); }
+      else if (!this.flags.row2 && c > 258 && c < 275) { this.flags.row2 = true; Echo.talk(ECHO.lines.row2); }
+      else if (!this.flags.soon && c > 287) { this.flags.soon = true; Echo.talk(ECHO.lines.soon); }
     }
+    this.update2(dt);
   },
 
   /* ---------- a 4ª Lei: a pergunta certa obriga a coisa a responder (e a resposta é a verdade) ---------- */
@@ -13616,6 +13714,8 @@ const Castle = {
       this.say(f.x, f.y - 52, r.reply, { col: 'c' });
       Game.later(1.3, () => Ents.types.drawbridge.lower(br));
     } else if (r.target === 'door') this.doorAnswer(d);
+    else if (r.target === 'portrait') this.portraitAnswer(d);
+    else if (r.target === 'king') this.kingAnswer(d, r);
   },
   // a frase não é uma pergunta (ou é outra pergunta): a coisa fica calada (…); a Echo explica (Sentence.enact → tip)
   silent(d) {
@@ -13626,6 +13726,7 @@ const Castle = {
   reply(d, r) { const p = this.speaker(d); if (d.ent) d.ent.talk = 2.4; this.say(p.x, p.y, r.reply, { col: 'm' }); },
   speaker(d) {
     if (d.ent && d.ent.type === 'castledoor') return { x: d.ent.x + d.ent.w / 2, y: d.ent.y - 10 };
+    if (d.ent && d.ent.opts.look === 'portrait') return { x: d.ent.x + 16, y: d.ent.y - 260 };
     const br = d.id === 'gate' && Ents.list.find(e => e.type === 'drawbridge');
     if (br) { const f = Ents.types.drawbridge.face(br); Cam.focusX = f.x - 2 * TS; Cam.focusT = 2.2; return { x: f.x, y: f.y - 52 }; }
     return { x: d.x + 16, y: d.y - 70 };
@@ -13662,7 +13763,7 @@ const Castle = {
   },
   // um balão sobre a coisa que fala (aparece quando a voz começa, como o da Echo). col: c ciano (sim) · m magenta (não) · w calada
   say(x, y, line, o = {}) {
-    const b = { x, y, line, t: 0, dur: o.dur || Math.max(2.8, line.en.length * 0.09 + 1.6), col: o.col || 'c', live: false };
+    const b = { x, y, line, t: 0, dur: o.dur || Math.max(2.8, line.en.length * 0.09 + 1.6) + (o.listen ? 1.6 : 0), col: o.col || 'c', live: false, listen: o.listen ? 1.6 : 0 };
     this.bubbles.push(b);
     if (o.voice === false || !Voice.say(line.en, 'door', { pitch: o.pitch || 0.94, onStart: () => { b.live = true; } })) b.live = true;
     setTimeout(() => { b.live = true; }, 2600);   // a fila de vozes demorou demais: mostra assim mesmo
@@ -13673,7 +13774,9 @@ const Castle = {
       if (!b.live) continue;
       const k = Math.min(1, b.t * 5, (b.dur - b.t) * 4); if (k <= 0) continue;
       const glow = b.col === 'm' ? 'rgba(217,70,239,0.95)' : b.col === 'w' ? 'rgba(255,255,255,0.5)' : 'rgba(34,211,238,0.95)';
-      const en = R.text(b.line.en, '800 14px Orbitron, Inter, sans-serif', '#ffffff', glow, 8), pt = b.line.pt ? R.text(b.line.pt, '400 11px Inter, sans-serif', wa(0.72), null, 0) : null;
+      // escutar primeiro: a resposta do retrato só aparece escrita um instante depois da voz (com legendas, na hora)
+      const hear = b.listen && b.t < b.listen && !Save.data.assist.subtitles && Voice.enabled && !AudioSys.muted;
+      const en = R.text(hear ? '((( · · · )))' : b.line.en, '800 14px Orbitron, Inter, sans-serif', '#ffffff', glow, 8), pt = b.line.pt && !hear ? R.text(b.line.pt, '400 11px Inter, sans-serif', wa(0.72), null, 0) : null;
       const w = Math.max(en.w, pt ? pt.w : 0) + 8, h = pt ? 48 : 34, x = clamp(b.x - camX, w / 2 + 8, CFG.VIEW_W - w / 2 - 8), y = b.y - camY - h / 2 - 8;
       ctx.save(); ctx.globalAlpha = k;
       rrect(ctx, x - w / 2, y - h / 2, w, h, 12); ctx.fillStyle = 'rgba(4,3,8,0.88)'; ctx.fill(); ctx.strokeStyle = glow; ctx.lineWidth = 1.2; ctx.stroke();
@@ -13788,7 +13891,7 @@ const Castle = {
       for (const s of [1, -1]) { ctx.beginPath(); for (let i = 0; i <= 10; i++) { const px = x + 6 + (w - 12) * i / 10, py = y + h * 0.35 + s * (i - 5) * 9; ctx.moveTo(px + 3, py); ctx.ellipse(px, py, 3, 2, 0, 0, Math.PI * 2); } ctx.stroke(); }
       rrect(ctx, x + w / 2 - 9, y + h * 0.35 - 7, 18, 16, 3); ctx.fillStyle = '#18141f'; ctx.fill(); ctx.strokeStyle = AMBER(0.6); ctx.stroke();
       R.draw(R.text('THE GALLERY', '800 9px Orbitron, Inter, sans-serif', AMBER(0.9), null, 0), x + w / 2, y + h * 0.7, 1, 0.9);
-    } else Fort.drawDecor(ctx, e, x, y);
+    } else if (!this.drawDecor2(ctx, e, x, y)) Fort.drawDecor(ctx, e, x, y);
   },
 };
 
@@ -13801,7 +13904,7 @@ const Hook = {
   reset() { this.state = null; this.target = null; this.best = null; this.cool = 0; this.flyT = 0; },
   available() { return !!(World.level && World.level.hook) && Game.echoBorn; },
   hand() { return { x: P.cx + P.facing * 6, y: P.y + 14 }; },
-  point(e) { return e.type === 'ring' ? { x: e.x + e.w / 2, y: e.y + e.h / 2 } : { x: e.x + e.w / 2, y: e.y + e.h / 2 }; },
+  point(e) { return e.hookAt ? e.hookAt : { x: e.x + e.w / 2, y: e.y + e.h / 2 }; },
   // o alvo: o mais perto dentro do alcance, de preferência à frente; argolas só acima da mão. No ar, a argola ganha da
   // pedra (quem pula quer balançar); no chão, embaixo de uma pedra, a pedra de cima ganha (é ela que se quer puxar)
   pick() {
@@ -13810,7 +13913,8 @@ const Hook = {
       if (e.dead || !e.hook || (e.hook === 'stone' && (e.row.solved || swing)) || (e.appear != null && e.appear < 1) || (swing && e === this.target)) continue;
       const p = this.point(e), dx = p.x - h.x, dy = p.y - h.y, d = Math.hypot(dx, dy), range = e.hook === 'stone' ? 320 : this.RANGE;
       if (d > range || (e.hook !== 'stone' && dy > 24)) continue;
-      const s = (dx * P.facing < -10 ? d * 1.8 : d) + (air && e.hook === 'stone' ? 600 : 0);
+      // atrás da Nexy só perde se estiver mesmo atrás (uma pedra quase em cima da cabeça não está atrás)
+      const s = (dx * P.facing < -Math.max(24, Math.abs(dy) * 0.5) ? d * 1.8 : d) + (air && e.hook === 'stone' ? 600 : 0);
       if (s < bs) { bs = s; best = e; }
     }
     return best;
@@ -13846,6 +13950,7 @@ const Hook = {
     if (t.hook === 'stone') { this.state = 'pull'; this.flyT = 0; SFX.clang(); Ents.types.wordstone.pull(t); return; }
     const d = Math.hypot(P.cx - this.ax, P.cy - this.ay);
     this.state = 'swing'; this.L = clamp(d - (P.onGround ? 36 : 0), this.MINL, this.RANGE);
+    if (Ents.types[t.type].onHook) Ents.types[t.type].onHook(t);   // a luminária da galeria balança e solta o que estava nela
     P.onGround = false; P.usedDouble = false; P.spinning = false; P.combo = 0; P.crouch && P.setCrouch(false);
     SFX.clang(); FX.burst(this.ax, this.ay, 14, 'm', 160, { life: 0.4, g: 0 });
     if (!Castle.flags.climbTip && Game.echoBorn) { Castle.flags.climbTip = true; Game.later(0.5, () => Echo.talk(ECHO.lines.hookClimb)); }
@@ -14003,6 +14108,8 @@ Ents.reg('wordrow', {
     if (e.solved) return;
     if (e.order.join(' ') === e.answer.join(' ')) return this.solve(e);
     e.wrongs++;
+    const tip = (CASTLE[e.id].tips || {})[e.order.join(' ')];
+    if (tip && Game.echoBorn) { if (!e.tipsSeen) e.tipsSeen = {}; if (!e.tipsSeen[tip.en]) { e.tipsSeen[tip.en] = true; Echo.talk([tip]); return; } }
     if (e.wrongs >= 2 && !e.tipped && Game.echoBorn) { e.tipped = true; Echo.talk(ECHO.lines.rowWrong); }
   },
   solve(e) {
@@ -14013,7 +14120,8 @@ Ents.reg('wordrow', {
     SFX.law(); Game.shake(4); Game.hitstop(3);
     FX.burst(e.x + e.w / 2, e.y + 10, 50, 'c', 300, { life: 0.9, g: 0 }); FX.burst(e.x + e.w / 2, e.y + 10, 24, 'm', 220, { life: 0.7, g: 0 });
     const [c, r] = e.opts.ring; Game.later(0.9, () => { Ents.spawn('ring', { c, r, opts: { q: true } }); SFX.shimmer(); if (Game.echoBorn) Game.later(0.4, () => Echo.talk(ECHO.lines.rowOk)); });
-    for (const w of e.order) { if (WORDS[w] && !Game.wordsSeen.has(w)) { Game.wordsSeen.add(w); Game.learnedOrder.push(w); } Game.grimoireWord(w, e.answer.join(' ') + '?'); }
+    for (const w of e.order.join(' ').split(' ')) { if (WORDS[w] && !Game.wordsSeen.has(w)) { Game.wordsSeen.add(w); Game.learnedOrder.push(w); } Game.grimoireWord(w, e.answer.join(' ') + '?'); }
+    if (e.opts.letter != null) Game.later(1.2, () => { Ents.spawn('letter', { index: e.opts.letter, x: e.x + e.w / 2, y: e.y - 20, magnet: true, seek: true }); SFX.wordAppear(); });
   },
   update(e, dt) { e.glow = Math.max(0, e.glow - dt * 0.5); },
   draw(ctx, e, x, y) {
@@ -14312,8 +14420,9 @@ BG.drawCastle = function (ctx, camX, camY, time) {
   // DENTRO: a parede do fundo do salão (a fachada cobre a emenda)
   if (facade < CFG.VIEW_W) {
     ctx.save(); ctx.beginPath(); ctx.rect(Math.max(0, facade), 0, CFG.VIEW_W, CFG.VIEW_H); ctx.clip();
-    const hx = -(((camX - 76 * TS) * 0.45) % 1024) - (camX < 76 * TS ? 0 : 0), hy = -40 - (camY - 10 * TS) * 0.2;
+    const hx = -(((camX - 76 * TS) * 0.45) % 1024), hy = -40 - (camY - 10 * TS) * 0.2;
     for (let k = -1; k < 3; k++) ctx.drawImage(this.castleHall.c, hx + k * 1024, hy, 1024, 540);
+    this.drawLibrary(ctx, camX, camY, time);   // a biblioteca: as estantes cobrem os arcos
     if (fl > 0) { ctx.fillStyle = `rgba(196,181,253,${(fl * 0.08).toFixed(3)})`; ctx.fillRect(0, 0, CFG.VIEW_W, CFG.VIEW_H); }
     ctx.restore();
   }
@@ -14322,6 +14431,7 @@ BG.drawCastle = function (ctx, camX, camY, time) {
 Castle.drawFront = function (ctx, camX, camY) {
   if (!this.active()) return;
   const facade = 76 * TS - camX, t = Game.time, wind = this.gustK;
+  this.drawNoise(ctx, camX, camY);   // os anéis de som da biblioteca
   if (facade > 0) {
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, Math.min(CFG.VIEW_W, facade), CFG.VIEW_H); ctx.clip();
     ctx.strokeStyle = 'rgba(190,200,230,0.22)'; ctx.lineWidth = 1; ctx.beginPath();
@@ -14333,6 +14443,318 @@ Castle.drawFront = function (ctx, camX, camY) {
     ctx.stroke(); ctx.restore();
   }
   if (this.flash > 0.02) { ctx.fillStyle = `rgba(230,235,255,${(this.flash * (facade > 0 ? 0.22 : 0.08)).toFixed(3)})`; ctx.fillRect(0, 0, CFG.VIEW_W, CFG.VIEW_H); }
+};
+/* ============================== O CASTELO, PARTE 2: a Galeria dos Retratos e a Biblioteca do Silêncio ==============================
+   C · A GALERIA: a porta está trancada. O retrato do guarda sabe onde está a chave, e o lugar é sorteado a cada visita
+   (Castle.keySpot: atrás do relógio, embaixo da mesa, em cima da luminária, entre as estátuas). WHERE IS THE KEY? faz o
+   retrato responder em voz; o texto só aparece um instante depois (primeiro escutar). Entender a resposta decide para onde
+   ir: ↑ LOOK num lugar errado solta um morcego. WHAT IS THE KEY? também é pergunta, mas sobre outra coisa (IT IS A KEY).
+   Outro caminho: o pulso da Echo faz o esconderijo brilhar quando ela passa perto (procurar sem perguntar custa morcegos).
+   O retrato do Rei jovem (WHO IS HE?) conta o começo da história e guarda a letra C.
+   D · A BIBLIOTECA DO SILÊNCIO: correr e cair de alto fazem barulho (anéis de som no chão) e acordam as MARIPOSAS DE
+   PAPEL. A frase de pedra THE BOOK IS WHERE vira WHERE IS THE BOOK? em três puxões (WHERE THE BOOK IS ainda não é pergunta:
+   a Echo avisa); o livro responde e voa até a Nexy com a letra E. Outro caminho: as argolas sobre o vão. */
+Object.assign(Castle, {
+  // o retrato do guarda: a resposta é para ESCUTAR (o balão mostra o texto depois da voz)
+  portraitAnswer(d) {
+    const ans = World.level.keySpots && World.level.keySpots[this.keySpot]; if (!ans) return;
+    const p = this.speaker(d); if (d.ent) d.ent.talk = 3.4;
+    this.say(p.x, p.y, ans, { col: 'c', listen: true });
+    this.told = true;
+    if (!this.flags.listen && Game.echoBorn) { this.flags.listen = true; Game.later(0.4, () => Echo.talk(ECHO.lines.listen)); }
+  },
+  // o retrato do Rei jovem: WHO IS HE? A moldura se abre e guarda a letra C
+  kingAnswer(d, r) {
+    const e = d.ent, p = this.speaker(d); if (!e) return;
+    e.talk = 3.4; this.say(p.x, p.y, r.reply, { col: 'c' });
+    if (e.opened) return;
+    e.opened = true;
+    Game.later(2.6, () => {
+      e.frameK = 0.001; SFX.doorOpen(); Game.shake(2);
+      Ents.spawn('letter', { index: 3, x: e.x + 16, y: e.y - 120, magnet: true, seek: true });
+      if (Game.echoBorn) Game.later(0.9, () => Echo.talk(ECHO.lines.kingPortrait));
+    });
+  },
+  // ↑ LOOK num lugar da galeria (o painel não abre): a chave está aqui? Se não, sai um morcego
+  useSpot(d) { const e = d.ent; if (!e || e.type !== 'spot') return false; this.search(e); return true; },
+  search(e) {
+    if (e.searched || this.hasKey) { SFX.thud(); return; }
+    e.searched = true;
+    if (e.opts.spot === this.keySpot) return this.giveKey(e.x + 16, e.y - 6);
+    e.shake = 0.8; this.batOut(e.x + 16, e.y - 30);
+    this.say(e.x + 16, e.y - 44, { en: 'Not here!', pt: 'Não está aqui.' }, { voice: false, col: 'w', dur: 1.6 });
+    if (Game.echoBorn) Game.later(0.7, () => Echo.talk(this.told ? ECHO.lines.notHere : ECHO.lines.gallery));
+  },
+  // do esconderijo errado sai um morcego que já vem mergulhando
+  batOut(x, y) {
+    const b = Ents.spawn('bat', { x: x - 13, y }); b.hx = b.x; b.hy = y - 2.5 * TS; b.state = 'swoop'; b.ft = 0; b.dir = sign(P.cx - x) || 1; b.base = b.y;
+    SFX.bat(); FX.burst(x, y, 16, 'w', 160, { life: 0.5, g: 0 });
+  },
+  giveKey(x, y) {
+    if (this.hasKey || Ents.list.some(k => k.type === 'key' && !k.dead)) return;
+    Ents.spawn('key', { x: x - 10, y: y - 10 }); SFX.wordAppear(); FX.burst(x, y, 26, 'w', 220, { life: 0.7, g: 0 });
+  },
+  // o pulso da Echo: perto do esconderijo, ele brilha (o outro caminho, para quem procura sem perguntar)
+  ping() {
+    if (!this.active() || this.hasKey || !this.keySpot) return false;
+    const e = Ents.list.find(q => (q.type === 'spot' && q.opts.spot === this.keySpot) || (q.type === 'lamp' && this.keySpot === 'lamp'));
+    if (!e || Math.hypot(e.x + e.w / 2 - Echo.x, e.y + e.h / 2 - Echo.y) > EchoPulse.R) return false;
+    e.ping = 3; Echo.talk(ECHO.lines.found); return true;
+  },
+  // o barulho na biblioteca: anéis de som no chão; as mariposas que estão perto acordam
+  inLibrary(x) { const L = World.level.library; return !!L && x / TS >= L[0] && x / TS < L[1] + 1; },
+  noise(x, y, r) {
+    (this.rings2 = this.rings2 || []).push({ x, y, r: 6, max: r, life: 1 });
+    for (const m of Ents.list) if (m.type === 'moth' && !m.dead && m.state === 'sleep' && Math.hypot(m.x + m.w / 2 - x, m.y + m.h / 2 - y) < r) Ents.types.moth.wake(m);
+  },
+  update2(dt) {
+    // os retratos que falam: a boca acompanha a voz; a moldura do Rei abre
+    for (const e of Ents.list) if (e.type === 'pedestal' && e.opts.look === 'portrait') { if (e.talk > 0) e.talk -= dt; if (e.frameK > 0 && e.frameK < 1) e.frameK = Math.min(1, e.frameK + dt * 1.5); }
+    // a grade da galeria sobe quando a Nexy chega com a chave
+    const g = World.targets.gallerygate;
+    if (g && g.state === 'big' && this.hasKey && P.cx > (g.c - 4) * TS && !P.dead) { World.setTarget('gallerygate', 'small'); SFX.doorOpen(); Game.shake(3); UI.msg('THE DOOR IS OPEN', 1800); }
+    // a biblioteca: pousar caindo de alto ou correr fazem barulho (andar não)
+    if (this.noiseT > 0) this.noiseT -= dt;
+    if (this.inLibrary(P.cx) && !P.dead && Game.state === 'play') {
+      if (P.onGround && !this.wasGround && this.prevVy > 430) this.noise(P.cx, P.y + P.h, 6 * TS);
+      else if (P.onGround && Math.abs(P.vx) > 175 && this.noiseT <= 0) { this.noiseT = 0.35; this.noise(P.cx, P.y + P.h, 4.5 * TS); }
+    }
+    this.wasGround = P.onGround; this.prevVy = P.onGround ? 0 : P.vy;
+    for (const r of this.rings2 || []) { r.r += dt * 280; r.life -= dt * 1.5; }
+    this.rings2 = (this.rings2 || []).filter(r => r.life > 0 && r.r < r.max + 20);
+  },
+  drawNoise(ctx, camX, camY) {
+    for (const r of this.rings2 || []) {
+      ctx.save(); ctx.translate(r.x - camX, r.y - camY); ctx.scale(1, 0.35);
+      ctx.beginPath(); ctx.arc(0, 0, r.r, Math.PI, 0); ctx.strokeStyle = `rgba(240,171,252,${(0.6 * r.life).toFixed(3)})`; ctx.lineWidth = 2.4; ctx.stroke();
+      ctx.restore();
+    }
+  },
+
+  /* ---------- o retrato que fala (pedestal look 'portrait'): o quadro grande na parede, a plaquinha no chão ---------- */
+  drawPortrait(ctx, x, y, t, e) {
+    const king = e.opts.who === 'king', cx = x + 16, w = 112, h = 140, fx = cx - w / 2, fy = y - 246, talk = Math.min(1, e.talk || 0), d = World.doors[e.opts.door];
+    // a plaquinha do chão (onde se pergunta)
+    ctx.beginPath(); ctx.moveTo(cx - 3, y + 32); ctx.lineTo(cx - 3, y + 12); ctx.lineTo(cx + 3, y + 12); ctx.lineTo(cx + 3, y + 32); ctx.fillStyle = '#0f0c14'; ctx.fill();
+    rrect(ctx, cx - 14, y + 2, 28, 12, 3); ctx.fillStyle = '#1b1610'; ctx.fill(); ctx.strokeStyle = AMBER(0.6); ctx.lineWidth = 1; ctx.stroke();
+    R.draw(R.text('?', '900 10px Orbitron, Inter, sans-serif', AMBER(0.95), null, 0), cx, y + 8.5, 1, 1);
+    // a moldura dourada (a do Rei se abre e mostra o nicho da letra C)
+    const open = e.frameK ? Math.min(1, e.frameK) : 0;
+    if (open > 0) { rrect(ctx, fx + 6, fy + 6, w - 12, h - 12, 3); ctx.fillStyle = '#050407'; ctx.fill(); R.draw(Fort.glowA(40), cx, fy + h / 2, 1.2, 0.4, true); }
+    ctx.save();
+    if (open > 0) { ctx.translate(fx, 0); ctx.scale(1 - 0.85 * open, 1); ctx.translate(-fx, 0); }
+    R.draw(R.glow(talk > 0 ? 'c' : 'm', 64), cx, fy + h / 2, 1.6, 0.12 + 0.3 * talk, true);
+    rrect(ctx, fx, fy, w, h, 4); ctx.fillStyle = '#0b0910'; ctx.fill(); ctx.strokeStyle = AMBER(0.7); ctx.lineWidth = 4; ctx.stroke();
+    rrect(ctx, fx + 9, fy + 9, w - 18, h - 18, 2); ctx.strokeStyle = AMBER(0.25); ctx.lineWidth = 1; ctx.stroke();
+    const g = ctx.createLinearGradient(0, fy, 0, fy + h); g.addColorStop(0, king ? 'rgba(120,53,15,0.4)' : 'rgba(30,58,72,0.45)'); g.addColorStop(1, 'rgba(12,8,20,0.7)');
+    ctx.fillStyle = g; ctx.fillRect(fx + 10, fy + 10, w - 20, h - 20);
+    // o rosto
+    const hy = fy + h * 0.42;
+    ctx.beginPath(); ctx.moveTo(cx - 40, fy + h - 10); ctx.quadraticCurveTo(cx, fy + h * 0.62, cx + 40, fy + h - 10); ctx.fillStyle = king ? 'rgba(76,29,149,0.85)' : 'rgba(30,41,59,0.9)'; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx, hy, 20, 25, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(58,46,74,0.98)'; ctx.fill();
+    if (king) {
+      // a coroa de palavras (as cápsulas acesas: o Rei de ontem ainda tinha a voz)
+      for (let i = 0; i < 5; i++) { const a = -Math.PI * (0.18 + i * 0.16); const px = cx + Math.cos(a) * 24, py = hy - 14 + Math.sin(a) * 22; capsulePath(ctx, px, py, 10, 6); ctx.fillStyle = ['#22d3ee', '#d946ef', '#fbbf24', '#a78bfa', '#22d3ee'][i]; ctx.globalAlpha = 0.9; ctx.fill(); ctx.globalAlpha = 1; }
+    } else {
+      // o elmo do guarda
+      ctx.beginPath(); ctx.moveTo(cx - 22, hy - 6); ctx.quadraticCurveTo(cx, hy - 40, cx + 22, hy - 6); ctx.closePath(); ctx.fillStyle = 'rgba(100,110,130,0.7)'; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(cx, hy - 34); ctx.lineTo(cx, hy - 44); ctx.strokeStyle = 'rgba(217,70,239,0.7)'; ctx.lineWidth = 3; ctx.stroke();
+    }
+    const look = clamp((P.cx - cx) / 300, -1, 1) * 2.5;
+    for (const s of [-7, 7]) { ctx.beginPath(); ctx.arc(cx + s + look, hy - 3, 2, 0, Math.PI * 2); ctx.fillStyle = talk > 0 ? '#a5f3fc' : ca(0.7); ctx.fill(); }
+    if (talk > 0) { const mo = 2 + 5 * Math.abs(Math.sin(t * 13)) * talk; ctx.beginPath(); ctx.ellipse(cx, hy + 11, 7, mo, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(34,211,238,0.6)'; ctx.fill(); }
+    else if (king) { ctx.beginPath(); ctx.arc(cx, hy + 7, 7, 0.15 * Math.PI, 0.85 * Math.PI); ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.lineWidth = 2; ctx.stroke(); }   // o sorriso de ontem
+    else { ctx.beginPath(); ctx.moveTo(cx - 7, hy + 11); ctx.lineTo(cx + 7, hy + 11); ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.lineWidth = 3; ctx.stroke(); }
+    R.draw(R.text(king ? 'THE KING · YESTERDAY' : 'THE GUARD', '700 7px Orbitron, Inter, sans-serif', AMBER(0.85), null, 0), cx, fy + h - 4, 1, 0.9);
+    ctx.restore();
+    // a frase de cima (o que se sabe) e a pergunta com as lacunas, numa placa embaixo do quadro
+    if (d) {
+      R.draw(R.text(d.def.inscription, '700 12px Orbitron, Inter, sans-serif', '#22d3ee', 'rgba(0,217,249,0.7)', 8), cx, fy - 14, 1, 0.95);
+      const ms = Doors.moldSprite(d); rrect(ctx, cx - ms.w / 2 + 4, y - 92, ms.w - 8, 34, 8); ctx.fillStyle = 'rgba(6,4,10,0.85)'; ctx.fill(); ctx.strokeStyle = AMBER(0.35); ctx.lineWidth = 1; ctx.stroke();
+      R.draw(ms, cx, y - 75, 1, 1);
+    }
+  },
+  // enfeites da galeria e da biblioteca (o resto fica em drawDecor)
+  drawDecor2(ctx, e, x, y) {
+    const o = e.opts, k = o.kind, time = Game.time;
+    if (k === 'clock') {
+      // o relógio de pé (atrás dele, a chave pode estar)
+      const cx = x + 16, s = Ents.list.find(q => q.type === 'spot' && q.opts.spot === 'clock'), sh = s && s.shake > 0 ? Math.sin(time * 60) * 2 * s.shake : 0;
+      ctx.save(); ctx.translate(sh, 0);
+      rrect(ctx, cx - 18, y, 36, 160, [14, 14, 2, 2]); ctx.fillStyle = '#16100c'; ctx.fill(); ctx.strokeStyle = AMBER(0.45); ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, y + 24, 13, 0, Math.PI * 2); ctx.fillStyle = '#e7e0d0'; ctx.globalAlpha = 0.85; ctx.fill(); ctx.globalAlpha = 1;
+      const a = time * 0.5; ctx.beginPath(); ctx.moveTo(cx, y + 24); ctx.lineTo(cx + Math.cos(a) * 10, y + 24 + Math.sin(a) * 10); ctx.moveTo(cx, y + 24); ctx.lineTo(cx + Math.cos(a * 12) * 7, y + 24 + Math.sin(a * 12) * 7); ctx.strokeStyle = '#111'; ctx.lineWidth = 1.4; ctx.stroke();
+      rrect(ctx, cx - 9, y + 50, 18, 80, 8); ctx.strokeStyle = AMBER(0.3); ctx.stroke();
+      const sw = Math.sin(time * 3) * 0.35; ctx.beginPath(); ctx.moveTo(cx, y + 54); ctx.lineTo(cx + Math.sin(sw) * 30, y + 54 + Math.cos(sw) * 60); ctx.strokeStyle = AMBER(0.6); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx + Math.sin(sw) * 30, y + 54 + Math.cos(sw) * 60, 6, 0, Math.PI * 2); ctx.fillStyle = AMBER(0.7); ctx.fill();
+      ctx.restore();
+    } else if (k === 'table') {
+      const w = o.w * TS, s = Ents.list.find(q => q.type === 'spot' && q.opts.spot === 'table'), sh = s && s.shake > 0 ? Math.sin(time * 60) * 2 * s.shake : 0;
+      ctx.save(); ctx.translate(sh, 0);
+      rrect(ctx, x, y + 8, w, 10, 3); ctx.fillStyle = '#1b130e'; ctx.fill(); ctx.strokeStyle = AMBER(0.45); ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + 2, y + 18); ctx.lineTo(x + w - 2, y + 18); ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.stroke();
+      for (const lx of [x + 10, x + w - 16]) { ctx.fillStyle = '#140e0a'; ctx.fillRect(lx, y + 18, 6, 78); }
+      // a toalha e a vela em cima
+      ctx.beginPath(); ctx.moveTo(x + 4, y + 18); ctx.lineTo(x + 18, y + 40); ctx.lineTo(x + w - 18, y + 40); ctx.lineTo(x + w - 4, y + 18); ctx.fillStyle = 'rgba(76,29,149,0.55)'; ctx.fill();
+      ctx.fillStyle = '#e7e0d0'; ctx.fillRect(x + w / 2 - 3, y - 8, 6, 16); Fort.flame(ctx, x + w / 2, y - 8, 0.45, time);
+      ctx.restore();
+    } else if (k === 'shelf') City.tag(ctx, o.text || '', x + 16, y + 16);
+    else return false;
+    return true;
+  },
+});
+
+/* ============================== PEÇAS DA GALERIA E DA BIBLIOTECA ============================== */
+// O LUGAR DA CHAVE (o relógio, a mesa, as estátuas): só o ponto de procurar (↑ LOOK); o desenho é do enfeite.
+// O pulso da Echo faz o lugar certo brilhar (ping).
+Ents.reg('spot', {
+  layer: 'back',
+  init(e) {
+    e.w = 32; e.h = 32; e.x = e.c * TS; e.y = e.r * TS; e.shake = 0; e.ping = 0;
+    const id = e.opts.door;
+    World.doors[id] = { id, def: World.level.doors.spot, kind: 'pedestal', x: e.x, y: e.y, w: 32, h: 32, open: false, opening: 0, errors: 0, read: true, hint: false, morph: 0, ent: e };
+  },
+  update(e, dt) { e.shake = Math.max(0, e.shake - dt * 1.4); if (e.ping > 0) e.ping -= dt; },
+  draw(ctx, e, x, y) {
+    if (e.ping > 0) { const k = Math.min(1, e.ping); R.draw(R.glow('m', 40), x + 16, y + 4, 1.3, 0.6 * k, true); R.draw(R.text('?', '900 16px Orbitron, Inter, sans-serif', '#ffffff', 'rgba(217,70,239,1)', 8), x + 16, y - 6 + Math.sin(e.t * 6) * 3, 1, k); }
+    if (e.searched && !(e.opts.spot === Castle.keySpot)) { ctx.beginPath(); ctx.moveTo(x + 8, y + 30); ctx.lineTo(x + 24, y + 30); ctx.strokeStyle = wa(0.2); ctx.stroke(); }
+  },
+});
+// A LUMINÁRIA da galeria: pendurada no teto. O gancho prende nela (dá para balançar) e o que estava em cima cai
+Ents.reg('lamp', {
+  layer: 'mid',
+  init(e) {
+    e.w = 60; e.h = 30; e.x = e.c * TS + 16 - 30; e.y = e.r * TS; e.hook = 'ring'; e.ping = 0; e.sw = 0; e.swV = 0;
+    let rr = e.r - 1, n = 0; while (rr >= 0 && World.type(e.c, rr) === T.AIR) { rr--; n++; }
+    e.chain = (n + 0.5) * TS; e.hookAt = { x: e.x + 30, y: e.y + 2 };
+  },
+  onHook(e) {
+    e.swV += 2.4; SFX.clang();
+    if (e.shook) return;
+    e.shook = true;
+    if (Castle.keySpot === 'lamp' && !Castle.hasKey) Castle.giveKey(e.x + 30, e.y - 10);
+    else { Castle.batOut(e.x + 30, e.y + 20); Castle.say(e.x + 30, e.y - 20, { en: 'Not here!', pt: 'Não está aqui.' }, { voice: false, col: 'w', dur: 1.6 }); if (Game.echoBorn) Game.later(0.7, () => Echo.talk(Castle.told ? ECHO.lines.notHere : ECHO.lines.gallery)); }
+  },
+  update(e, dt) {
+    e.swV += -e.sw * 9 * dt; e.swV *= 1 - 1.2 * dt; e.sw += e.swV * dt; if (e.ping > 0) e.ping -= dt;
+  },
+  draw(ctx, e, x, y) {
+    const cx = x + 30, t = e.t;
+    ctx.save(); ctx.translate(cx, y); ctx.rotate(e.sw * 0.25);
+    ctx.strokeStyle = 'rgba(205,195,220,0.35)'; ctx.lineWidth = 1.4;
+    for (let yy = 0; yy < e.chain; yy += 9) { ctx.beginPath(); ctx.ellipse(0, -8 - yy, (yy / 9) % 2 ? 1.5 : 3.4, 4.6, 0, 0, Math.PI * 2); ctx.stroke(); }
+    if (e.ping > 0) R.draw(R.glow('m', 48), 0, 8, 1.3, 0.6 * Math.min(1, e.ping), true);
+    R.draw(R.glow('c', 56), 0, 16, 1.4, 0.35, true);
+    // o aro de ferro com as velas de luz fria
+    ctx.beginPath(); ctx.ellipse(0, 18, 28, 7, 0, 0, Math.PI * 2); ctx.strokeStyle = AMBER(0.55); ctx.lineWidth = 2.4; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-26, 16); ctx.lineTo(0, 0); ctx.lineTo(26, 16); ctx.strokeStyle = AMBER(0.35); ctx.lineWidth = 1.2; ctx.stroke();
+    for (const s of [-20, -7, 7, 20]) { ctx.fillStyle = '#e7e0d0'; ctx.fillRect(s - 2, 6, 4, 9); R.draw(R.glow('c', 10), s, 4, 1, 0.8 + 0.2 * Math.sin(t * 9 + s), true); ctx.beginPath(); ctx.ellipse(s, 3, 2, 4, 0, 0, Math.PI * 2); ctx.fillStyle = '#a5f3fc'; ctx.fill(); }
+    ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.strokeStyle = Hook.target === e ? 'rgba(240,171,252,0.95)' : ca(0.75); ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.restore();
+  },
+});
+// A CHAVE DOURADA: sai do esconderijo girando e voa até a Nexy (a grade da galeria abre quando ela chegar perto)
+Ents.reg('key', {
+  layer: 'front',
+  init(e) { e.w = 20; e.h = 20; e.vy = -300; },
+  update(e, dt) {
+    if (e.t < 0.7) { e.vy += 700 * dt; e.y += e.vy * dt; return; }
+    const dx = P.cx - (e.x + 10), dy = P.cy - (e.y + 10), d = Math.hypot(dx, dy);
+    if (d < 18) {
+      e.dead = true; Castle.hasKey = true; Hints.mark('key'); SFX.letter(); UI.msg('KEY', 1600); Game.grimoireWord('KEY', 'WHERE IS THE KEY?');
+      FX.burst(P.cx, P.cy, 30, 'w', 220, { life: 0.7, g: 0 });
+      if (Game.echoBorn) Game.later(0.3, () => Echo.talk(ECHO.lines.keyFound));
+      return;
+    }
+    const v = Math.min(d, (260 + e.t * 200) * dt); e.x += dx / d * v; e.y += dy / d * v;
+  },
+  draw(ctx, e, x, y) {
+    const cx = x + 10, cy = y + 10;
+    R.draw(Fort.glowA(30), cx, cy, 1.2, 0.8, true);
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(e.t * 6); ctx.scale(Math.cos(e.t * 5), 1);
+    ctx.beginPath(); ctx.arc(-6, 0, 5, 0, Math.PI * 2); ctx.moveTo(-1, 0); ctx.lineTo(11, 0); ctx.moveTo(7, 0); ctx.lineTo(7, 4); ctx.moveTo(10, 0); ctx.lineTo(10, 5);
+    ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore();
+  },
+});
+// MARIPOSA DE PAPEL: dorme nas estantes da biblioteca. O barulho (correr, cair de alto) a acorda e ela voa atrás da Nexy
+// por alguns segundos; depois volta para a estante. Um pisão rasga o papel (fogo, laser e o tiro da Echo também).
+Ents.reg('moth', {
+  layer: 'enemy',
+  init(e) { e.w = 24; e.h = 18; e.enemy = true; e.kind = 'enemy'; e.creature = 'MOTH'; e.state = 'sleep'; e.res = {}; e.ft = 0; e.cool = 0; },
+  wake(e) {
+    if (e.state !== 'sleep' || e.cool > 0) return;
+    e.state = 'chase'; e.ft = 0; SFX.bat();
+    if (!Save.data.met.moth && Game.echoBorn) { Save.data.met.moth = true; Save.write(); Echo.talk(ECHO.lines.moth); }
+  },
+  update(e, dt) {
+    if (e.state === 'dying') return Enemy.dyingUpdate(e, dt);
+    if (e.hx == null) { e.hx = e.x; e.hy = e.y; }
+    if (e.cool > 0) e.cool -= dt;
+    if (e.state === 'sleep') { e.y = e.hy + Math.sin(e.t * 1.4) * 1; return; }
+    if (e.state === 'chase') {
+      e.ft += dt;
+      const dx = P.cx - (e.x + e.w / 2), dy = P.cy - 8 - (e.y + e.h / 2), d = Math.hypot(dx, dy) || 1;
+      e.x += dx / d * 92 * dt; e.y += dy / d * 92 * dt + Math.sin(e.ft * 7) * 50 * dt;
+      if (e.ft > 6.5 || d > 16 * TS || P.dead) e.state = 'home';
+    } else if (e.state === 'home') {
+      const hx = e.hx - e.x, hy = e.hy - e.y, d = Math.hypot(hx, hy);
+      if (d < 4) { e.x = e.hx; e.y = e.hy; e.state = 'sleep'; e.cool = 1.4; }
+      else { const v = Math.min(d, 120 * dt); e.x += hx / d * v; e.y += hy / d * v; }
+    }
+  },
+  draw(ctx, e, x, y) {
+    const cx = x + e.w / 2, cy = y + e.h / 2, t = e.t, sleep = e.state === 'sleep';
+    if (!sleep) Enemy.rim(cx, cy, e.w);
+    ctx.save(); ctx.translate(cx, cy); if (e.state === 'dying') ctx.rotate(e.spinA || 0);
+    const f = sleep ? 0.15 : 0.55 + 0.45 * Math.sin(t * 18);
+    for (const s of [-1, 1]) {
+      ctx.save(); ctx.scale(s, 1);
+      // as asas de papel dobrado (com o vinco e linhas de texto apagadas)
+      ctx.beginPath(); ctx.moveTo(1, -2); ctx.lineTo(4 + 12 * f, -9 - 2 * f); ctx.lineTo(3 + 13 * f, 2); ctx.closePath(); ctx.fillStyle = 'rgba(236,229,214,0.92)'; ctx.fill(); ctx.strokeStyle = 'rgba(120,100,80,0.6)'; ctx.lineWidth = 0.8; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(1, 0); ctx.lineTo(3 + 9 * f, 7); ctx.lineTo(2 + 4 * f, 3); ctx.closePath(); ctx.fillStyle = 'rgba(214,205,186,0.92)'; ctx.fill(); ctx.stroke();
+      ctx.beginPath(); for (let i = 0; i < 3; i++) { ctx.moveTo(4 + i * 2 * f, -5 + i * 2); ctx.lineTo(4 + (8 + i) * f, -5 + i * 2); } ctx.strokeStyle = 'rgba(60,50,40,0.35)'; ctx.stroke();
+      ctx.restore();
+    }
+    ctx.beginPath(); ctx.ellipse(0, 0, 2.4, 6, 0, 0, Math.PI * 2); ctx.fillStyle = '#2a2118'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-1, -5); ctx.quadraticCurveTo(-4, -10, -6, -9); ctx.moveTo(1, -5); ctx.quadraticCurveTo(4, -10, 6, -9); ctx.strokeStyle = 'rgba(60,50,40,0.8)'; ctx.lineWidth = 0.8; ctx.stroke();
+    if (!sleep) { R.draw(R.glow('m', 8), 0, -3, 1, 0.6, true); ctx.beginPath(); ctx.arc(-1.3, -3, 0.9, 0, Math.PI * 2); ctx.arc(1.3, -3, 0.9, 0, Math.PI * 2); ctx.fillStyle = '#f0abfc'; ctx.fill(); }
+    ctx.restore();
+    if (sleep) R.draw(R.text('shh', '600 7px Orbitron, Inter, sans-serif', wa(0.3), null, 0), cx + 12, y - 4 - Math.sin(t * 2) * 2, 1, 0.7);
+  },
+});
+
+/* ---------- o fundo da biblioteca: estantes até o teto, livros sem palavras e páginas soltas no ar ---------- */
+BG.makeCastleLibrary = function () {
+  const s = R.make(1024, 600), x = s.x, rnd = mulberry32(19);
+  x.fillStyle = '#08060c'; x.fillRect(0, 0, 1024, 600);
+  const cols = ['#3b2a4f', '#24414a', '#4a2430', '#4a3b1f', '#2e2440', '#1f3a33'];
+  for (let sy = 20; sy < 600; sy += 66) {
+    x.fillStyle = '#140f0c'; x.fillRect(0, sy + 52, 1024, 8);
+    let px = 6;
+    while (px < 1018) {
+      const bw = 7 + rnd() * 12, bh = 30 + rnd() * 20, c = cols[Math.floor(rnd() * cols.length)];
+      x.fillStyle = c; x.globalAlpha = 0.55 + rnd() * 0.25; x.fillRect(px, sy + 52 - bh, bw, bh); x.globalAlpha = 1;
+      if (rnd() < 0.3) { x.fillStyle = 'rgba(251,191,36,0.25)'; x.fillRect(px + 1, sy + 52 - bh + 6, bw - 2, 2); }
+      px += bw + (rnd() < 0.12 ? 14 + rnd() * 20 : 1);
+    }
+  }
+  for (let px = 0; px < 1024; px += 256) { x.fillStyle = '#0d0a0e'; x.fillRect(px, 0, 14, 600); x.fillStyle = 'rgba(167,139,250,0.06)'; x.fillRect(px + 12, 0, 2, 600); }
+  return s;
+};
+BG.drawLibrary = function (ctx, camX, camY, time) {
+  const L = World.level.library; if (!L) return;
+  const x0 = L[0] * TS - camX; if (x0 > CFG.VIEW_W) return;
+  if (!this.castleLib) this.castleLib = this.makeCastleLibrary();
+  ctx.save(); ctx.beginPath(); ctx.rect(Math.max(0, x0), 0, CFG.VIEW_W, CFG.VIEW_H); ctx.clip();
+  const lx = -(((camX - L[0] * TS) * 0.45) % 1024) + Math.max(0, x0) * 0, ly = -60 - (camY - 4 * TS) * 0.2;
+  for (let k = -1; k < 3; k++) ctx.drawImage(this.castleLib.c, lx + k * 1024, ly, 1024, 600);
+  // páginas soltas, descendo devagar e girando
+  for (let i = 0; i < 14; i++) {
+    const px = ((i * 151.7 - camX * 0.6 + Math.sin(time * 0.3 + i) * 40) % 1100 + 1100) % 1100 - 70, py = ((i * 77.3 + time * 14 - camY * 0.6) % 620 + 620) % 620 - 40;
+    ctx.save(); ctx.translate(px, py); ctx.rotate(Math.sin(time * 0.8 + i) * 0.8); ctx.scale(1, 0.5 + 0.5 * Math.abs(Math.sin(time + i)));
+    ctx.fillStyle = 'rgba(236,229,214,0.18)'; ctx.fillRect(-6, -8, 12, 16); ctx.restore();
+  }
+  ctx.restore();
 };
 /* ============================== API de teste no console ============================== */
 window.NEXY = {

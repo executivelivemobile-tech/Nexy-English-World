@@ -10,10 +10,13 @@
    silêncio, o salão com vitrais que são telas e as palavras roubadas passando nelas. */
 const Castle = {
   flags: {}, bubbles: [], realDoor: 0, forceDoor: null, gustK: 0, flash: 0, boltT: 5, bolt: null, lastPh: 0,
-  reset() { this.flags = {}; this.bubbles = []; this.gustK = 0; this.flash = 0; this.boltT = 5; this.bolt = null; Hook.reset(); },
+  reset() { this.flags = {}; this.bubbles = []; this.gustK = 0; this.flash = 0; this.boltT = 5; this.bolt = null; this.hasKey = false; this.noiseT = 0; Hook.reset(); },
   active() { return !!(World.level && World.level.bg === 'castle'); },
   // a porta de verdade do salão é sorteada a cada visita (não dá para decorar: é preciso perguntar)
-  setup() { this.flags = {}; this.bubbles = []; this.realDoor = this.forceDoor != null ? this.forceDoor : Math.floor(Math.random() * 4); },
+  setup(level) {
+    this.flags = {}; this.bubbles = []; this.realDoor = this.forceDoor != null ? this.forceDoor : Math.floor(Math.random() * 4);
+    const spots = Object.keys(level.keySpots || {}); this.keySpot = this.forceKey || spots[Math.floor(Math.random() * spots.length)] || null; this.hasKey = false;
+  },
   enter(viaTransition) {
     if (Game.noIntro) return;
     if (!Save.data.met.castle) setTimeout(() => { if (Game.state === 'play' && World.level.id === 'castle' && !Game.scene()) CastleIntro.start(); }, viaTransition ? 0 : 50);
@@ -51,8 +54,12 @@ const Castle = {
     if (Game.echoBorn && !Echo.line && !P.dead) {
       if (!this.flags.row && c > 41 && c < 48) { this.flags.row = true; Echo.talk(ECHO.lines.row); }
       else if (!this.flags.doors && c > 89 && c < 120) { this.flags.doors = true; Echo.talk(ECHO.lines.doors); }
-      else if (!this.flags.soon && c > 152) { this.flags.soon = true; Echo.talk(ECHO.lines.soon); }
+      else if (!this.flags.gallery && c > 160 && c < 170 && !this.hasKey) { this.flags.gallery = true; Echo.talk(ECHO.lines.gallery); }
+      else if (!this.flags.library && c > 211 && c < 220) { this.flags.library = true; Echo.talk(ECHO.lines.library); }
+      else if (!this.flags.row2 && c > 258 && c < 275) { this.flags.row2 = true; Echo.talk(ECHO.lines.row2); }
+      else if (!this.flags.soon && c > 287) { this.flags.soon = true; Echo.talk(ECHO.lines.soon); }
     }
+    this.update2(dt);
   },
 
   /* ---------- a 4ª Lei: a pergunta certa obriga a coisa a responder (e a resposta é a verdade) ---------- */
@@ -64,6 +71,8 @@ const Castle = {
       this.say(f.x, f.y - 52, r.reply, { col: 'c' });
       Game.later(1.3, () => Ents.types.drawbridge.lower(br));
     } else if (r.target === 'door') this.doorAnswer(d);
+    else if (r.target === 'portrait') this.portraitAnswer(d);
+    else if (r.target === 'king') this.kingAnswer(d, r);
   },
   // a frase não é uma pergunta (ou é outra pergunta): a coisa fica calada (…); a Echo explica (Sentence.enact → tip)
   silent(d) {
@@ -74,6 +83,7 @@ const Castle = {
   reply(d, r) { const p = this.speaker(d); if (d.ent) d.ent.talk = 2.4; this.say(p.x, p.y, r.reply, { col: 'm' }); },
   speaker(d) {
     if (d.ent && d.ent.type === 'castledoor') return { x: d.ent.x + d.ent.w / 2, y: d.ent.y - 10 };
+    if (d.ent && d.ent.opts.look === 'portrait') return { x: d.ent.x + 16, y: d.ent.y - 260 };
     const br = d.id === 'gate' && Ents.list.find(e => e.type === 'drawbridge');
     if (br) { const f = Ents.types.drawbridge.face(br); Cam.focusX = f.x - 2 * TS; Cam.focusT = 2.2; return { x: f.x, y: f.y - 52 }; }
     return { x: d.x + 16, y: d.y - 70 };
@@ -110,7 +120,7 @@ const Castle = {
   },
   // um balão sobre a coisa que fala (aparece quando a voz começa, como o da Echo). col: c ciano (sim) · m magenta (não) · w calada
   say(x, y, line, o = {}) {
-    const b = { x, y, line, t: 0, dur: o.dur || Math.max(2.8, line.en.length * 0.09 + 1.6), col: o.col || 'c', live: false };
+    const b = { x, y, line, t: 0, dur: o.dur || Math.max(2.8, line.en.length * 0.09 + 1.6) + (o.listen ? 1.6 : 0), col: o.col || 'c', live: false, listen: o.listen ? 1.6 : 0 };
     this.bubbles.push(b);
     if (o.voice === false || !Voice.say(line.en, 'door', { pitch: o.pitch || 0.94, onStart: () => { b.live = true; } })) b.live = true;
     setTimeout(() => { b.live = true; }, 2600);   // a fila de vozes demorou demais: mostra assim mesmo
@@ -121,7 +131,9 @@ const Castle = {
       if (!b.live) continue;
       const k = Math.min(1, b.t * 5, (b.dur - b.t) * 4); if (k <= 0) continue;
       const glow = b.col === 'm' ? 'rgba(217,70,239,0.95)' : b.col === 'w' ? 'rgba(255,255,255,0.5)' : 'rgba(34,211,238,0.95)';
-      const en = R.text(b.line.en, '800 14px Orbitron, Inter, sans-serif', '#ffffff', glow, 8), pt = b.line.pt ? R.text(b.line.pt, '400 11px Inter, sans-serif', wa(0.72), null, 0) : null;
+      // escutar primeiro: a resposta do retrato só aparece escrita um instante depois da voz (com legendas, na hora)
+      const hear = b.listen && b.t < b.listen && !Save.data.assist.subtitles && Voice.enabled && !AudioSys.muted;
+      const en = R.text(hear ? '((( · · · )))' : b.line.en, '800 14px Orbitron, Inter, sans-serif', '#ffffff', glow, 8), pt = b.line.pt && !hear ? R.text(b.line.pt, '400 11px Inter, sans-serif', wa(0.72), null, 0) : null;
       const w = Math.max(en.w, pt ? pt.w : 0) + 8, h = pt ? 48 : 34, x = clamp(b.x - camX, w / 2 + 8, CFG.VIEW_W - w / 2 - 8), y = b.y - camY - h / 2 - 8;
       ctx.save(); ctx.globalAlpha = k;
       rrect(ctx, x - w / 2, y - h / 2, w, h, 12); ctx.fillStyle = 'rgba(4,3,8,0.88)'; ctx.fill(); ctx.strokeStyle = glow; ctx.lineWidth = 1.2; ctx.stroke();
@@ -236,7 +248,7 @@ const Castle = {
       for (const s of [1, -1]) { ctx.beginPath(); for (let i = 0; i <= 10; i++) { const px = x + 6 + (w - 12) * i / 10, py = y + h * 0.35 + s * (i - 5) * 9; ctx.moveTo(px + 3, py); ctx.ellipse(px, py, 3, 2, 0, 0, Math.PI * 2); } ctx.stroke(); }
       rrect(ctx, x + w / 2 - 9, y + h * 0.35 - 7, 18, 16, 3); ctx.fillStyle = '#18141f'; ctx.fill(); ctx.strokeStyle = AMBER(0.6); ctx.stroke();
       R.draw(R.text('THE GALLERY', '800 9px Orbitron, Inter, sans-serif', AMBER(0.9), null, 0), x + w / 2, y + h * 0.7, 1, 0.9);
-    } else Fort.drawDecor(ctx, e, x, y);
+    } else if (!this.drawDecor2(ctx, e, x, y)) Fort.drawDecor(ctx, e, x, y);
   },
 };
 
@@ -249,7 +261,7 @@ const Hook = {
   reset() { this.state = null; this.target = null; this.best = null; this.cool = 0; this.flyT = 0; },
   available() { return !!(World.level && World.level.hook) && Game.echoBorn; },
   hand() { return { x: P.cx + P.facing * 6, y: P.y + 14 }; },
-  point(e) { return e.type === 'ring' ? { x: e.x + e.w / 2, y: e.y + e.h / 2 } : { x: e.x + e.w / 2, y: e.y + e.h / 2 }; },
+  point(e) { return e.hookAt ? e.hookAt : { x: e.x + e.w / 2, y: e.y + e.h / 2 }; },
   // o alvo: o mais perto dentro do alcance, de preferência à frente; argolas só acima da mão. No ar, a argola ganha da
   // pedra (quem pula quer balançar); no chão, embaixo de uma pedra, a pedra de cima ganha (é ela que se quer puxar)
   pick() {
@@ -258,7 +270,8 @@ const Hook = {
       if (e.dead || !e.hook || (e.hook === 'stone' && (e.row.solved || swing)) || (e.appear != null && e.appear < 1) || (swing && e === this.target)) continue;
       const p = this.point(e), dx = p.x - h.x, dy = p.y - h.y, d = Math.hypot(dx, dy), range = e.hook === 'stone' ? 320 : this.RANGE;
       if (d > range || (e.hook !== 'stone' && dy > 24)) continue;
-      const s = (dx * P.facing < -10 ? d * 1.8 : d) + (air && e.hook === 'stone' ? 600 : 0);
+      // atrás da Nexy só perde se estiver mesmo atrás (uma pedra quase em cima da cabeça não está atrás)
+      const s = (dx * P.facing < -Math.max(24, Math.abs(dy) * 0.5) ? d * 1.8 : d) + (air && e.hook === 'stone' ? 600 : 0);
       if (s < bs) { bs = s; best = e; }
     }
     return best;
@@ -294,6 +307,7 @@ const Hook = {
     if (t.hook === 'stone') { this.state = 'pull'; this.flyT = 0; SFX.clang(); Ents.types.wordstone.pull(t); return; }
     const d = Math.hypot(P.cx - this.ax, P.cy - this.ay);
     this.state = 'swing'; this.L = clamp(d - (P.onGround ? 36 : 0), this.MINL, this.RANGE);
+    if (Ents.types[t.type].onHook) Ents.types[t.type].onHook(t);   // a luminária da galeria balança e solta o que estava nela
     P.onGround = false; P.usedDouble = false; P.spinning = false; P.combo = 0; P.crouch && P.setCrouch(false);
     SFX.clang(); FX.burst(this.ax, this.ay, 14, 'm', 160, { life: 0.4, g: 0 });
     if (!Castle.flags.climbTip && Game.echoBorn) { Castle.flags.climbTip = true; Game.later(0.5, () => Echo.talk(ECHO.lines.hookClimb)); }
@@ -451,6 +465,8 @@ Ents.reg('wordrow', {
     if (e.solved) return;
     if (e.order.join(' ') === e.answer.join(' ')) return this.solve(e);
     e.wrongs++;
+    const tip = (CASTLE[e.id].tips || {})[e.order.join(' ')];
+    if (tip && Game.echoBorn) { if (!e.tipsSeen) e.tipsSeen = {}; if (!e.tipsSeen[tip.en]) { e.tipsSeen[tip.en] = true; Echo.talk([tip]); return; } }
     if (e.wrongs >= 2 && !e.tipped && Game.echoBorn) { e.tipped = true; Echo.talk(ECHO.lines.rowWrong); }
   },
   solve(e) {
@@ -461,7 +477,8 @@ Ents.reg('wordrow', {
     SFX.law(); Game.shake(4); Game.hitstop(3);
     FX.burst(e.x + e.w / 2, e.y + 10, 50, 'c', 300, { life: 0.9, g: 0 }); FX.burst(e.x + e.w / 2, e.y + 10, 24, 'm', 220, { life: 0.7, g: 0 });
     const [c, r] = e.opts.ring; Game.later(0.9, () => { Ents.spawn('ring', { c, r, opts: { q: true } }); SFX.shimmer(); if (Game.echoBorn) Game.later(0.4, () => Echo.talk(ECHO.lines.rowOk)); });
-    for (const w of e.order) { if (WORDS[w] && !Game.wordsSeen.has(w)) { Game.wordsSeen.add(w); Game.learnedOrder.push(w); } Game.grimoireWord(w, e.answer.join(' ') + '?'); }
+    for (const w of e.order.join(' ').split(' ')) { if (WORDS[w] && !Game.wordsSeen.has(w)) { Game.wordsSeen.add(w); Game.learnedOrder.push(w); } Game.grimoireWord(w, e.answer.join(' ') + '?'); }
+    if (e.opts.letter != null) Game.later(1.2, () => { Ents.spawn('letter', { index: e.opts.letter, x: e.x + e.w / 2, y: e.y - 20, magnet: true, seek: true }); SFX.wordAppear(); });
   },
   update(e, dt) { e.glow = Math.max(0, e.glow - dt * 0.5); },
   draw(ctx, e, x, y) {
@@ -760,8 +777,9 @@ BG.drawCastle = function (ctx, camX, camY, time) {
   // DENTRO: a parede do fundo do salão (a fachada cobre a emenda)
   if (facade < CFG.VIEW_W) {
     ctx.save(); ctx.beginPath(); ctx.rect(Math.max(0, facade), 0, CFG.VIEW_W, CFG.VIEW_H); ctx.clip();
-    const hx = -(((camX - 76 * TS) * 0.45) % 1024) - (camX < 76 * TS ? 0 : 0), hy = -40 - (camY - 10 * TS) * 0.2;
+    const hx = -(((camX - 76 * TS) * 0.45) % 1024), hy = -40 - (camY - 10 * TS) * 0.2;
     for (let k = -1; k < 3; k++) ctx.drawImage(this.castleHall.c, hx + k * 1024, hy, 1024, 540);
+    this.drawLibrary(ctx, camX, camY, time);   // a biblioteca: as estantes cobrem os arcos
     if (fl > 0) { ctx.fillStyle = `rgba(196,181,253,${(fl * 0.08).toFixed(3)})`; ctx.fillRect(0, 0, CFG.VIEW_W, CFG.VIEW_H); }
     ctx.restore();
   }
@@ -770,6 +788,7 @@ BG.drawCastle = function (ctx, camX, camY, time) {
 Castle.drawFront = function (ctx, camX, camY) {
   if (!this.active()) return;
   const facade = 76 * TS - camX, t = Game.time, wind = this.gustK;
+  this.drawNoise(ctx, camX, camY);   // os anéis de som da biblioteca
   if (facade > 0) {
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, Math.min(CFG.VIEW_W, facade), CFG.VIEW_H); ctx.clip();
     ctx.strokeStyle = 'rgba(190,200,230,0.22)'; ctx.lineWidth = 1; ctx.beginPath();

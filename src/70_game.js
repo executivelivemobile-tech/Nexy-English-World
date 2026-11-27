@@ -897,6 +897,7 @@ const Game = {
     if (d.kind === 'engine') { Engine.use(d); return; }
     if (d.kind === 'citymap') { CityMap.open(d); return; }
     if (Castle.useDoor(d)) return;   // a porta do castelo que abriu: entra
+    if (Castle.useSpot(d)) return;   // a galeria: procurar a chave (↑ LOOK)
     if (d.kind === 'chest') { this.state = 'chest'; P.vx *= 0.3; Chest.open(d); return; }
     this.state = 'panel'; P.vx *= 0.3; Panel.open(d);
   },

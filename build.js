@@ -41,6 +41,7 @@ const PARTS = [
   '86_fort.js',         // o Forte: as leis, esmagadores, olhos de ferro, ferro derretido, morcegos, FIRE/HAMMER/CLOCK, o fundo
   '88_fort2.js',        // o Forte: o Guardião de Ferro, a cena da lei quebrada e o Selo da Lei (pulo duplo)
   '90_castle.js',       // o Castelo: a 4ª Lei, o Gancho da Pergunta, a ponte levadiça, a frase de pedra, as portas e o mímico
+  '92_castle2.js',      // o Castelo: a Galeria dos Retratos (WHERE IS THE KEY?: escutar) e a Biblioteca do Silêncio (mariposas de papel)
   '99_boot.js',         // API de teste no console e partida
 ];
 

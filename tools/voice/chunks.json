@@ -57,8 +57,53 @@
     "prompt": "[warmly] It is closed... for now."
    },
    {
+    "text": "The door is locked. Ask the portrait!",
+    "prompt": "[warmly] The door is locked. Ask the portrait!"
+   },
+   {
+    "text": "Listen! Where is it?",
+    "prompt": "[warmly] Listen! Where is it?"
+   },
+   {
+    "text": "A key! The door!",
+    "prompt": "[warmly] A key! The door!"
+   }
+  ],
+  "chars": 697,
+  "prompt": "[warmly] You are safe here. [long pause] [warmly] I am with you! [long pause] [warmly] Ask, and it must answer! [long pause] [warmly] I am a hook now! [long pause] [warmly] Up and down! [long pause] [warmly] The wind! Hold on! [long pause] [warmly] A bridge of words! [long pause] [warmly] The verb goes first! [long pause] [warmly] Look! A question mark! [long pause] [warmly] Four doors... which one is true? [long pause] [warmly] A mimic! Look out! [long pause] [warmly] It is a door! Go in! [long pause] [warmly] It is closed... for now. [long pause] [warmly] The door is locked. Ask the portrait! [long pause] [warmly] Listen! Where is it? [long pause] [warmly] A key! The door!"
+ },
+ {
+  "id": "echo-2",
+  "who": "echo",
+  "voice": "Lt0VPfndF8W0Iwvl0bDe",
+  "lines": [
+   {
+    "text": "Not here! Ask again.",
+    "prompt": "[warmly] Not here! Ask again."
+   },
+   {
+    "text": "Happy? And today?",
+    "prompt": "[warmly] Happy? And today?"
+   },
+   {
+    "text": "Shh... walk slowly.",
+    "prompt": "[warmly] Shh... walk slowly."
+   },
+   {
+    "text": "A paper moth! It can hear you!",
+    "prompt": "[warmly] A paper moth! It can hear you!"
+   },
+   {
+    "text": "Where is the book?",
+    "prompt": "[warmly] Where is the book?"
+   },
+   {
     "text": "come in",
     "prompt": "[warmly] come in."
+   },
+   {
+    "text": "Paper moth",
+    "prompt": "[warmly] Paper moth."
    },
    {
     "text": "Is it? Are you? Can I?",
@@ -69,18 +114,13 @@
     "prompt": "[warmly] A question is a hook."
    },
    {
+    "text": "Where... the book is? The verb!",
+    "prompt": "[warmly] Where... the book is? The verb!"
+   },
+   {
     "text": "Question hook",
     "prompt": "[warmly] Question hook."
-   }
-  ],
-  "chars": 713,
-  "prompt": "[warmly] You are safe here. [long pause] [warmly] I am with you! [long pause] [warmly] Ask, and it must answer! [long pause] [warmly] I am a hook now! [long pause] [warmly] Up and down! [long pause] [warmly] The wind! Hold on! [long pause] [warmly] A bridge of words! [long pause] [warmly] The verb goes first! [long pause] [warmly] Look! A question mark! [long pause] [warmly] Four doors... which one is true? [long pause] [warmly] A mimic! Look out! [long pause] [warmly] It is a door! Go in! [long pause] [warmly] It is closed... for now. [long pause] [warmly] come in. [long pause] [curious] Is it? Are you? Can I? [long pause] [warmly] A question is a hook. [long pause] [warmly] Question hook."
- },
- {
-  "id": "echo-2",
-  "who": "echo",
-  "voice": "Lt0VPfndF8W0Iwvl0bDe",
-  "lines": [
+   },
    {
     "text": "That is not a question!",
     "prompt": "[warmly] That is not a question!"
@@ -104,6 +144,59 @@
    {
     "text": "Ask the door: are you...?",
     "prompt": "[warmly] Ask the door: are you...?"
+   }
+  ],
+  "chars": 705,
+  "prompt": "[warmly] Not here! Ask again. [long pause] [warmly] Happy? And today? [long pause] [warmly] Shh... walk slowly. [long pause] [warmly] A paper moth! It can hear you! [long pause] [warmly] Where is the book? [long pause] [warmly] come in. [long pause] [warmly] Paper moth. [long pause] [curious] Is it? Are you? Can I? [long pause] [warmly] A question is a hook. [long pause] [warmly] Where... the book is? The verb! [long pause] [warmly] Question hook. [long pause] [warmly] That is not a question! [long pause] [warmly] Is I? No. Can I? [long pause] [warmly] Can I...? [long pause] [warmly] You? Then are! [long pause] [warmly] Are you a door? [long pause] [warmly] Ask the door: are you...?"
+ },
+ {
+  "id": "echo-3",
+  "who": "echo",
+  "voice": "Lt0VPfndF8W0Iwvl0bDe",
+  "lines": [
+   {
+    "text": "Who? A key is not a person!",
+    "prompt": "[warmly] Who? A key is not a person!"
+   },
+   {
+    "text": "Where is it?",
+    "prompt": "[warmly] Where is it?"
+   },
+   {
+    "text": "Who is he?",
+    "prompt": "[warmly] Who is he?"
+   },
+   {
+    "text": "where",
+    "prompt": "[warmly] where."
+   },
+   {
+    "text": "what",
+    "prompt": "[warmly] what."
+   },
+   {
+    "text": "who",
+    "prompt": "[warmly] who."
+   },
+   {
+    "text": "king",
+    "prompt": "[warmly] king."
+   },
+   {
+    "text": "book",
+    "prompt": "[warmly] book."
+   },
+   {
+    "text": "table",
+    "prompt": "[warmly] table."
+   },
+   {
+    "text": "lamp",
+    "prompt": "[warmly] lamp."
+   },
+   {
+    "text": "statues",
+    "prompt": "[warmly] statues."
    },
    {
     "text": "Mimic",
@@ -118,8 +211,8 @@
     "prompt": "[warmly] V."
    }
   ],
-  "chars": 323,
-  "prompt": "[warmly] That is not a question! [long pause] [warmly] Is I? No. Can I? [long pause] [warmly] Can I...? [long pause] [warmly] You? Then are! [long pause] [warmly] Are you a door? [long pause] [warmly] Ask the door: are you...? [long pause] [warmly] Mimic. [long pause] [warmly] Voice. [long pause] [warmly] V."
+  "chars": 429,
+  "prompt": "[warmly] Who? A key is not a person! [long pause] [warmly] Where is it? [long pause] [warmly] Who is he? [long pause] [warmly] where. [long pause] [warmly] what. [long pause] [warmly] who. [long pause] [warmly] king. [long pause] [warmly] book. [long pause] [warmly] table. [long pause] [warmly] lamp. [long pause] [warmly] statues. [long pause] [warmly] Mimic. [long pause] [warmly] Voice. [long pause] [warmly] V."
  },
  {
   "id": "story-1",
@@ -145,10 +238,42 @@
    {
     "text": "come in",
     "prompt": "[warmly] come in."
+   },
+   {
+    "text": "where",
+    "prompt": "[warmly] where."
+   },
+   {
+    "text": "what",
+    "prompt": "[warmly] what."
+   },
+   {
+    "text": "who",
+    "prompt": "[warmly] who."
+   },
+   {
+    "text": "king",
+    "prompt": "[warmly] king."
+   },
+   {
+    "text": "book",
+    "prompt": "[warmly] book."
+   },
+   {
+    "text": "table",
+    "prompt": "[warmly] table."
+   },
+   {
+    "text": "lamp",
+    "prompt": "[warmly] lamp."
+   },
+   {
+    "text": "statues",
+    "prompt": "[warmly] statues."
    }
   ],
-  "chars": 261,
-  "prompt": "[warmly] This is the castle of the Silent King. [long pause] [warmly] Here, nobody speaks. Nobody answers. [long pause] [warmly] But a question needs an answer. [long pause] [warmly] Ask! The verb jumps to the front. [long pause] [warmly] come in."
+  "chars": 489,
+  "prompt": "[warmly] This is the castle of the Silent King. [long pause] [warmly] Here, nobody speaks. Nobody answers. [long pause] [warmly] But a question needs an answer. [long pause] [warmly] Ask! The verb jumps to the front. [long pause] [warmly] come in. [long pause] [warmly] where. [long pause] [warmly] what. [long pause] [warmly] who. [long pause] [warmly] king. [long pause] [warmly] book. [long pause] [warmly] table. [long pause] [warmly] lamp. [long pause] [warmly] statues."
  },
  {
   "id": "door-1",
@@ -166,6 +291,30 @@
    {
     "text": "Yes, I am.",
     "prompt": "[slowly] Yes, I am."
+   },
+   {
+    "text": "It is here! Take it.",
+    "prompt": "[slowly] It is here! Take it."
+   },
+   {
+    "text": "Where is the book?",
+    "prompt": "[slowly] Where is the book?"
+   },
+   {
+    "text": "It is behind the clock.",
+    "prompt": "[slowly] It is behind the clock."
+   },
+   {
+    "text": "It is under the table.",
+    "prompt": "[slowly] It is under the table."
+   },
+   {
+    "text": "It is on the lamp.",
+    "prompt": "[slowly] It is on the lamp."
+   },
+   {
+    "text": "It is between the statues.",
+    "prompt": "[slowly] It is between the statues."
    },
    {
     "text": "Nobody can come in.",
@@ -198,7 +347,16 @@
    {
     "text": "Is can come in?",
     "prompt": "[slowly] Is can come in?"
-   },
+   }
+  ],
+  "chars": 686,
+  "prompt": "[slowly] A question needs an answer. [long pause] [slowly] Is it a bridge? [long pause] [slowly] Yes, I am. [long pause] [slowly] It is here! Take it. [long pause] [slowly] Where is the book? [long pause] [slowly] It is behind the clock. [long pause] [slowly] It is under the table. [long pause] [slowly] It is on the lamp. [long pause] [slowly] It is between the statues. [long pause] [slowly] Nobody can come in. [long pause] [slowly] Yes, you can. [long pause] [slowly] Can I come in? [long pause] [slowly] Can can come in? [long pause] [slowly] I I come in? [long pause] [slowly] I can come in? [long pause] [slowly] Is I come in? [long pause] [slowly] Is can come in?"
+ },
+ {
+  "id": "door-2",
+  "who": "door",
+  "voice": "N8jsIhEtPnj3PWFmH8hZ",
+  "lines": [
    {
     "text": "Am I come in?",
     "prompt": "[slowly] Am I come in?"
@@ -226,16 +384,7 @@
    {
     "text": "Are you a door?",
     "prompt": "[slowly] Are you a door?"
-   }
-  ],
-  "chars": 680,
-  "prompt": "[slowly] A question needs an answer. [long pause] [slowly] Is it a bridge? [long pause] [slowly] Yes, I am. [long pause] [slowly] Nobody can come in. [long pause] [slowly] Yes, you can. [long pause] [slowly] Can I come in? [long pause] [slowly] Can can come in? [long pause] [slowly] I I come in? [long pause] [slowly] I can come in? [long pause] [slowly] Is I come in? [long pause] [slowly] Is can come in? [long pause] [slowly] Am I come in? [long pause] [slowly] Am can come in? [long pause] [slowly] Are I come in? [long pause] [slowly] Are can come in? [long pause] [slowly] come in. [long pause] [slowly] No! You are Nexy! [long pause] [slowly] Are you a door?"
- },
- {
-  "id": "door-2",
-  "who": "door",
-  "voice": "N8jsIhEtPnj3PWFmH8hZ",
-  "lines": [
+   },
    {
     "text": "Are are a door?",
     "prompt": "[slowly] Are are a door?"
@@ -283,7 +432,16 @@
    {
     "text": "Is I a door?",
     "prompt": "[slowly] Is I a door?"
-   },
+   }
+  ],
+  "chars": 702,
+  "prompt": "[slowly] Am I come in? [long pause] [slowly] Am can come in? [long pause] [slowly] Are I come in? [long pause] [slowly] Are can come in? [long pause] [slowly] come in. [long pause] [slowly] No! You are Nexy! [long pause] [slowly] Are you a door? [long pause] [slowly] Are are a door? [long pause] [slowly] Are I a door? [long pause] [slowly] Are am a door? [long pause] [slowly] Are is a door? [long pause] [slowly] You you a door? [long pause] [slowly] You are a door? [long pause] [slowly] You I a door? [long pause] [slowly] You am a door? [long pause] [slowly] You is a door? [long pause] [slowly] Is you a door? [long pause] [slowly] Is are a door? [long pause] [slowly] Is I a door?"
+ },
+ {
+  "id": "door-3",
+  "who": "door",
+  "voice": "N8jsIhEtPnj3PWFmH8hZ",
+  "lines": [
    {
     "text": "Is am a door?",
     "prompt": "[slowly] Is am a door?"
@@ -311,16 +469,7 @@
    {
     "text": "Can is a door?",
     "prompt": "[slowly] Can is a door?"
-   }
-  ],
-  "chars": 701,
-  "prompt": "[slowly] Are are a door? [long pause] [slowly] Are I a door? [long pause] [slowly] Are am a door? [long pause] [slowly] Are is a door? [long pause] [slowly] You you a door? [long pause] [slowly] You are a door? [long pause] [slowly] You I a door? [long pause] [slowly] You am a door? [long pause] [slowly] You is a door? [long pause] [slowly] Is you a door? [long pause] [slowly] Is are a door? [long pause] [slowly] Is I a door? [long pause] [slowly] Is am a door? [long pause] [slowly] Is is a door? [long pause] [slowly] Can you a door? [long pause] [slowly] Can are a door? [long pause] [slowly] Can I a door? [long pause] [slowly] Can am a door? [long pause] [slowly] Can is a door?"
- },
- {
-  "id": "door-3",
-  "who": "door",
-  "voice": "N8jsIhEtPnj3PWFmH8hZ",
-  "lines": [
+   },
    {
     "text": "Am you a door?",
     "prompt": "[slowly] Am you a door?"
@@ -340,9 +489,98 @@
    {
     "text": "Am is a door?",
     "prompt": "[slowly] Am is a door?"
+   },
+   {
+    "text": "The door is locked.",
+    "prompt": "[slowly] The door is locked."
+   },
+   {
+    "text": "It is a key. A gold key!",
+    "prompt": "[slowly] It is a key. A gold key!"
+   },
+   {
+    "text": "Where is the key?",
+    "prompt": "[slowly] Where is the key?"
+   },
+   {
+    "text": "What is the key?",
+    "prompt": "[slowly] What is the key?"
+   },
+   {
+    "text": "Who is the key?",
+    "prompt": "[slowly] Who is the key?"
+   },
+   {
+    "text": "A king?",
+    "prompt": "[slowly] A king?"
    }
   ],
-  "chars": 181,
-  "prompt": "[slowly] Am you a door? [long pause] [slowly] Am are a door? [long pause] [slowly] Am I a door? [long pause] [slowly] Am am a door? [long pause] [slowly] Am is a door?"
+  "chars": 675,
+  "prompt": "[slowly] Is am a door? [long pause] [slowly] Is is a door? [long pause] [slowly] Can you a door? [long pause] [slowly] Can are a door? [long pause] [slowly] Can I a door? [long pause] [slowly] Can am a door? [long pause] [slowly] Can is a door? [long pause] [slowly] Am you a door? [long pause] [slowly] Am are a door? [long pause] [slowly] Am I a door? [long pause] [slowly] Am am a door? [long pause] [slowly] Am is a door? [long pause] [slowly] The door is locked. [long pause] [slowly] It is a key. A gold key! [long pause] [slowly] Where is the key? [long pause] [slowly] What is the key? [long pause] [slowly] Who is the key? [long pause] [slowly] A king?"
+ },
+ {
+  "id": "door-4",
+  "who": "door",
+  "voice": "N8jsIhEtPnj3PWFmH8hZ",
+  "lines": [
+   {
+    "text": "He is the King. Yesterday, he was happy.",
+    "prompt": "[slowly] He is the King. Yesterday, he was happy."
+   },
+   {
+    "text": "He is not a thing!",
+    "prompt": "[slowly] He is not a thing!"
+   },
+   {
+    "text": "He is here, in the picture!",
+    "prompt": "[slowly] He is here, in the picture!"
+   },
+   {
+    "text": "Who is he?",
+    "prompt": "[slowly] Who is he?"
+   },
+   {
+    "text": "What is he?",
+    "prompt": "[slowly] What is he?"
+   },
+   {
+    "text": "Where is he?",
+    "prompt": "[slowly] Where is he?"
+   },
+   {
+    "text": "where",
+    "prompt": "[slowly] where."
+   },
+   {
+    "text": "what",
+    "prompt": "[slowly] what."
+   },
+   {
+    "text": "who",
+    "prompt": "[slowly] who."
+   },
+   {
+    "text": "king",
+    "prompt": "[slowly] king."
+   },
+   {
+    "text": "book",
+    "prompt": "[slowly] book."
+   },
+   {
+    "text": "table",
+    "prompt": "[slowly] table."
+   },
+   {
+    "text": "lamp",
+    "prompt": "[slowly] lamp."
+   },
+   {
+    "text": "statues",
+    "prompt": "[slowly] statues."
+   }
+  ],
+  "chars": 484,
+  "prompt": "[slowly] He is the King. Yesterday, he was happy. [long pause] [slowly] He is not a thing! [long pause] [slowly] He is here, in the picture! [long pause] [slowly] Who is he? [long pause] [slowly] What is he? [long pause] [slowly] Where is he? [long pause] [slowly] where. [long pause] [slowly] what. [long pause] [slowly] who. [long pause] [slowly] king. [long pause] [slowly] book. [long pause] [slowly] table. [long pause] [slowly] lamp. [long pause] [slowly] statues."
  }
 ]

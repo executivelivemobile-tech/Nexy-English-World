@@ -114,8 +114,11 @@ function build() {
   add('echo', CASTLE.hookLine.en);
   add('door', CASTLE.row1.reply.en); add('door', speakable(CASTLE.row1.answer.concat('?')));
   for (const l of ['Yes, I am.', 'No, I am not!']) add('door', l);
+  add('door', CASTLE.row2.reply.en); add('door', speakable(CASTLE.row2.answer.concat('?')));
+  for (const k in CASTLE.row2.tips || {}) add('echo', CASTLE.row2.tips[k].en);
+  for (const k in LEVELS.castle.keySpots) add('door', LEVELS.castle.keySpots[k].en);
   // Grimório → PODERES: o botão de ouvir
-  for (const p of ['Echo pulse', 'Echo shot', 'Voice mode', 'Heart of words', 'To be ring', 'Warp card', 'Gold card', 'Compass of words', 'Seal of the law', 'Question hook']) add('echo', p, alone(p));
+  for (const p of ['Echo pulse', 'Echo shot', 'Voice mode', 'Heart of words', 'To be ring', 'Warp card', 'Gold card', 'Compass of words', 'Seal of the law', 'Question hook', 'Key']) add('echo', p, alone(p));
 
   /* ---------------- portas, altares, baú ---------------- */
   for (const id in LEVELS) {
