@@ -11,7 +11,8 @@ Leia isto antes de mexer. O README é para pessoas; este arquivo é o mapa de tr
   Ele pediu depois uma 1-1 "especial": o Echo nasce nela (abertura nova), sem mudar a física nem os quebra-cabeças.
 - Branch de trabalho: `claude/jolly-faraday-8mbshk` (o castelo está sendo feito na branch da sessão `ccr-61bb2b75-eez5yz`, que saiu dela). Commit e push sim; **PR só se ele pedir**. Mensagens de commit com
   as linhas `Co-Authored-By` e `Claude-Session` que o sistema indicar. Nunca escreva nome de modelo no repositório.
-- Publicação para ele jogar: artifact `https://claude.ai/artifact/Y7vb7ZPz386U3viy46FH38`. Gere a cópia tirando o
+- Publicação para ele jogar: artifact `https://claude.ai/artifact/17b59kXXKSY1Yo4vogCdfB` (o antigo,
+  `Y7vb7ZPz386U3viy46FH38`, não abriu nesta conta na sessão do castelo; se ele voltar a abrir, use o que ele preferir). Gere a cópia tirando o
   esqueleto (`<!DOCTYPE html>`, `<html lang="pt-BR">`, `<head>`, `<meta charset>`, a meta viewport, `</head>`,
   `<body>`, `</body>`, `</html>`) e publique no mesmo URL.
 - Produção: **Vercel**, importando o repositório do GitHub (`vercel.json`: sem install, `node build.js`, serve só
