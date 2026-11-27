@@ -377,3 +377,19 @@ confortáveis = 3 linhas (96 px). Gigante = 44×92 px e quebra `X` (vidro rachad
   com `latencyHint: 'playback'`, reverb de 1,2 s (não 2,6), música com metade dos osciladores, agenda 0,4 s adiantada
   a cada 50 ms, sem `VoiceClips.warm` (decodificar as 600 falas passa de 150 MB) e no máximo 48 falas na memória
   (`VoiceClips.cap/keep`); `AudioSys.wake` retoma o áudio suspenso ao tocar ou voltar para o app.
+
+## 8. Anúncio em vídeo (`promo/`)
+
+- Pedido do dono: o vídeo de maior conversão possível para trazer jogadores. Estratégia, roteiro, ganchos A/B e a
+  narração em PT para o ElevenLabs em `promo/README.md`.
+- Tudo é o jogo de verdade, gravado por `promo/capture/` (Playwright): `vt.js` = relógio virtual (rAF, setTimeout,
+  performance.now, animações CSS e um OfflineAudioContext em passo com os quadros; o contexto finge `state: 'running'`,
+  senão a `Music.tick` não agenda nada); `rec.js` abre o jogo em 3072×1728 (o limite de 2x do `R.resize` é trocado),
+  sem HUD/balões/placas, com o piloto `H.walk`; `scenes.js` = linhas do tempo das cenas (`SFXONLY=1` grava só os
+  efeitos, sem vozes, em 960×540, em segundos; `DRY=1` ensaia sem imagem); `music.js` grava a trilha (sentinel, 150
+  BPM = 1,6 s por compasso); `sfx.js` grava os efeitos um a um. O visual da Nexy por cena segue o estágio que o jogador
+  teria ali (`stage`).
+- `promo/edit/compose.py` (edição: recorte que segue a Nexy, legendas Orbitron/Inter nas cores do jogo, flash,
+  tremor, cartão final, mixagem com sidechain e -14 LUFS) + `edl.py` (os cortes: v30, v15, h30, f30) + `covers.py`.
+  `STILLS=1.0,4.5 python3 promo/edit/compose.py v30` gera só quadros soltos para conferir.
+- `promo/raw/`, `promo/work/` e `promo/out/` ficam fora do git (vídeo pesa).
