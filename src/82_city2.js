@@ -10,7 +10,7 @@
 const CHARGE_T = 0.75;   // segurar o tiro por este tempo carrega o laser
 const Power = {
   bolts: [], cool: 0, hold: 0, charged: false, shotT: 0, aimV: { x: 1, y: 0 },
-  reset() { this.bolts = []; this.cool = 0; this.hold = 0; this.charged = false; this.shotT = 0; this.aimV = { x: 1, y: 0 }; EnemyFire.list = []; FortPower.reset(); },
+  reset() { this.bolts = []; this.cool = 0; this.hold = 0; this.charged = false; this.shotT = 0; this.aimV = { x: 1, y: 0 }; EnemyFire.list = []; FortPower.reset(); MirrorPower.reset(); },
   respawn() { this.reset(); if (Sentinel.ent) Sentinel.sleep(Sentinel.ent); },
   give(kind, e) {
     const D = POWERS[kind]; if (!D) return;
@@ -41,7 +41,8 @@ const Power = {
   /* ---------- o tiro: F / Y / SHOT ---------- */
   press() {
     const k = P.power;
-    return k === 'laser' ? this.shoot(false) : k === 'fire' ? FortPower.fire() : k === 'hammer' ? FortPower.swing() : k === 'clock' ? FortPower.stop() : EchoShot.fire();
+    return k === 'laser' ? this.shoot(false) : k === 'fire' ? FortPower.fire() : k === 'hammer' ? FortPower.swing() : k === 'clock' ? FortPower.stop()
+      : k === 'mirror' ? MirrorPower.raise() : k === 'boomerang' ? Boomer.throw() : EchoShot.fire();
   },
   holding() { return Input.get('shoot') || !!Input.touchHeld.shot; },
   ready() { return Game.state === 'play' && !P.dead && P.power === 'laser' && !P.held; },
@@ -83,6 +84,7 @@ const Power = {
     return World.solidStatic(c, r) || tt === T.RUNE || tt === T.CRACKED || (tt === T.BLOCK && World.blockSolid(World.blockAt(c, r))) || (tt === T.DOOR && World.solidFor(c, r, {}, 'x', 0));
   },
   update(dt) {
+    MirrorPower.update(dt);   // o ESPELHO do castelo devolve os tiros
     if (P.starT > 0) {
       P.starT -= dt;
       if (Math.random() < 0.6) FX.add(P.x + Math.random() * P.w, P.y + Math.random() * P.h, { vx: (Math.random() - 0.5) * 60, vy: -40, life: 0.5, size: 1.6, c: Math.random() < 0.5 ? 'm' : 'c', g: 0 });
@@ -157,7 +159,7 @@ const Power = {
       const blink = P.starT < 2 && Math.floor(P.starT * 8) % 2;
       if (!blink) { R.draw(R.glow('t', 64), px + P.w / 2, py + P.h / 2, 1.2 + 0.1 * Math.sin(t * 20), 0.9, true); R.draw(R.glow(Math.floor(t * 10) % 2 ? 'm' : 'c', 48), px + P.w / 2, py + P.h / 2, 1.3, 0.5, true); }
     }
-    FortPower.drawFront(ctx, camX, camY, a);
+    FortPower.drawFront(ctx, camX, camY, a); MirrorPower.draw(ctx, camX, camY, a);
     if (P.power !== 'laser') return;
     const dir = P.facing, av = this.aimV, ang = Math.atan2(av.y, Math.abs(av.x)), kick = this.shotT > 0 ? -2 : 0;
     const hx = px + P.w / 2 + dir * (11 * Math.max(0.35, Math.abs(av.x)) + kick * Math.abs(av.x)), hy = py + P.h * (P.crouch ? 0.5 : 0.42) + av.y * (6 + kick);
@@ -208,6 +210,15 @@ const EnemyFire = {
       b.trail.push({ x: b.x, y: b.y }); if (b.trail.length > 5) b.trail.shift();
       b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
       if (Power.wall(Math.floor(b.x / TS), Math.floor(b.y / TS))) { b.life = 0; FX.burst(b.x, b.y, 6, 'c', 110, { life: 0.3, g: 0 }); continue; }
+      if (b.friendly) {
+        // devolvido pelo ESPELHO: machuca quem estiver na frente (o Rei cuida do dele)
+        for (const e of Ents.list) {
+          if (e.dead || e.type === 'king' || !overlap({ x: b.x - 5, y: b.y - 5, w: 10, h: 10 }, e)) continue;
+          if (e.shootable) { if (Ents.types[e.type].shot(e, 2, b)) { b.life = 0; break; } continue; }
+          if (e.enemy && e.type !== 'giant' && e.state !== 'dying' && e.state !== 'flat') { Enemy.kill(e, 'pop', sign(b.vx) || 1); b.life = 0; break; }
+        }
+        continue;
+      }
       if (Sentinel.inSafe(b.x, b.y)) { b.life = 0; Sentinel.domeHit = 0.5; FX.burst(b.x, b.y, 10, 'c', 150, { life: 0.4, g: 0 }); SFX.clang(); continue; }   // a cúpula do terminal
       if (!P.dead && overlap({ x: b.x - 4, y: b.y - 4, w: 8, h: 8 }, P)) { b.life = 0; FX.burst(b.x, b.y, 10, 'c', 160, { life: 0.35, g: 0 }); P.hurt(); }
     }
@@ -216,9 +227,10 @@ const EnemyFire = {
   draw(ctx, camX, camY) {
     for (const b of this.list) {
       const x = b.x - camX, y = b.y - camY, a = Math.atan2(b.vy, b.vx);
-      b.trail.forEach((q, i) => R.draw(R.glow('c', 10), q.x - camX, q.y - camY, 0.5 + i * 0.1, 0.12 + i * 0.07, true));
-      R.draw(R.glow('c', 18), x, y, 1, 0.9, true);
-      ctx.save(); ctx.translate(x, y); ctx.rotate(a); capsulePath(ctx, 0, 0, 14, 5); ctx.fillStyle = '#e0fbff'; ctx.fill(); ctx.restore();
+      const gc = b.friendly ? 'm' : 'c';
+      b.trail.forEach((q, i) => R.draw(R.glow(gc, 10), q.x - camX, q.y - camY, 0.5 + i * 0.1, 0.12 + i * 0.07, true));
+      R.draw(R.glow(gc, 18), x, y, 1, 0.9, true);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(a); capsulePath(ctx, 0, 0, 14, 5); ctx.fillStyle = b.friendly ? '#fae8ff' : '#e0fbff'; ctx.fill(); ctx.restore();
     }
   },
 };

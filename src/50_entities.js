@@ -320,7 +320,7 @@ Ents.reg('letter', {
     if (Game.letters[e.index]) { e.dead = true; return; }
     if (e.magnet) {
       const dx = P.cx - (e.x + 14), dy = P.cy - (e.y + 14), d = Math.hypot(dx, dy) || 1;
-      if (d < TS * 3) { const sp = 120 + (TS * 3 - d) * 6; e.x += dx / d * sp * dt; e.y += dy / d * sp * dt; }
+      if (d < TS * 3 || (e.seek && e.t > 0.6)) { const sp = Math.max(e.seek ? 300 : 0, 120 + (TS * 3 - d) * 6); e.x += dx / d * sp * dt; e.y += dy / d * sp * dt; }
     }
     if (overlap(e, P.box())) { e.dead = true; Game.collectLetter(e.index, e); }
   },
@@ -538,6 +538,8 @@ Ents.reg('pedestal', {
     if (e.opts.look === 'terminal') return Sentinel.drawTerminal(ctx, x, y, t);
     if (e.opts.look === 'law') return Fort.drawStone(ctx, x, y, t, e);
     if (e.opts.look === 'tablet') return Warden.drawTablet(ctx, x, y, t);
+    if (e.opts.look === 'ask') return Castle.drawLectern(ctx, x, y, t);
+    if (e.opts.look === 'portrait') return Castle.drawPortrait(ctx, x, y, t, e);
     R.draw(R.glow('c', 40), x + 16, y - 8, 1, 0.4 + 0.15 * Math.sin(t * 2), true);
     rrect(ctx, x + 6, y + 6, 20, 26, [4, 4, 0, 0]); ctx.fillStyle = 'rgba(10,15,18,0.9)'; ctx.fill(); ctx.strokeStyle = wa(0.14); ctx.lineWidth = 1; ctx.stroke();
     rrect(ctx, x + 1, y + 2, 30, 6, 3); ctx.fillStyle = 'rgba(10,15,18,0.95)'; ctx.fill(); ctx.strokeStyle = ca(0.55); ctx.stroke();

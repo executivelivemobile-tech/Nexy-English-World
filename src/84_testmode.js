@@ -26,6 +26,19 @@ const TestMode = {
     { id: 'fortress', name: 'FORT · CAN YOU?', spots: [["Portão · YOU CAN'T JUMP", 3, 27], ['Esgoto (outro caminho)', 22, 33], ['Salão dos esmagadores', 56, 27], ['Poço · THE FLOOR', 97, 27], ['Galeria dos olhos', 125, 27], ['Torre do ferro', 188, 27], ['Muralhas', 222, 12], ['Arena do Guardião', 247, 12]],
       checks: ["Chegada: I CAN · YOU CAN · SHE CAN · THEY CAN e CAN'T", "Portão: I CAN JUMP (ou o esgoto, sem pular)", "Salão: THE STONES CAN'T FALL (ou o ritmo, ou o CLOCK)", 'Poço: THE FLOOR CAN MOVE (ou as plataformas que caem)',
         "Galeria: NO, THEY CAN'T (ou a sombra dos pilares); MARTELO no nicho", "Torre: THE IRON CAN'T RISE (ou subir rápido)", 'Guardião: as 3 leis; e vencer só com as bolas de ferro', 'Selo da Lei: leitura, escalada (COULD) e o pulo duplo'] },
+    { id: 'castle', name: 'CASTLE · ASK!', spots: [['Ponte levadiça (atril)', 3, 29], ['Argolas da ponte (outro caminho)', 14, 29], ['Pátio · a frase de pedra', 41, 29], ['Terraço', 62, 23], ['Salão das Portas', 80, 23], ['Corredor', 132, 23], ['Galeria dos Retratos', 160, 23], ['Biblioteca do Silêncio', 212, 23], ['Biblioteca · a frase do livro', 262, 23], ['Sala das Lembranças', 301, 15], ['Salão do Trono · o Rei', 331, 15], ['O fim · o Rei ajoelhado (HELLO)', 340, 15, 'kneel']],
+      checks: ['Chegada: a tabela (o verbo pula para a frente), a 4ª Lei e o gancho', 'Portão: CAN I COME IN? (I CAN COME IN? fica calado, com dica); a ponte desce', 'Vento: a rajada empurra para trás (a chuva entorta antes)',
+        'Outro caminho da ponte: argolas até o telhado da guarita (letra V)', 'Pátio: puxar IS com o gancho → IS IT A BRIDGE? vira chão e nasce o "?" de argola', 'Outro caminho do pátio: duas argolas sobre o poço (letra O)',
+        'Salão: ARE YOU A DOOR? em cada porta; a de verdade abre (↑ entra), o mímico pula; YOU ARE A DOOR? fica calado', 'Outro caminho do salão: argolas do teto, sacada, janela alta (letra I e vida)',
+        'Galeria: WHERE IS THE KEY? (o lugar muda a cada visita: escute); WHAT dá IT IS A KEY; lugar errado solta morcego', 'Galeria: a luminária (gancho) e o pulso que acha o esconderijo; o retrato do Rei (WHO IS HE?) e a letra C',
+        'Biblioteca: correr ou cair de alto acorda as mariposas; andar não', 'Biblioteca: THE BOOK IS WHERE → WHERE IS THE BOOK? em três puxões (WHERE THE BOOK IS tem dica); letra E; ou as argolas',
+        'Sala das Lembranças: IS IT UNDER THE BED? (o espelho diz YES ou NO; o lugar muda a cada visita); com até 2 perguntas ganha vida; ou o pulso',
+        'MIRROR (F devolve os tiros) e BOOMERANG (vai, acerta e traz o que pegou)',
+        'O Rei: ARE YOU BIG? (ou derrubar a luminária com o gancho) · WHERE ARE YOU? (escute; ou o pulso) · WHO ARE YOU? sem a Echo (ou quebrar a coroa)',
+        'O fim: a Echo dá o HELLO; HELLO! no atril; a cena (a máscara cai, as palavras voltam para a cidade, a voz das portas)',
+        'A história do Rei: leitura, 3 perguntas (errar não pune), a revisão do caderno e a escalada da Chama da Fênix',
+        'A saída atrás do trono; a tela WORLD 1 CLEAR (palavras e caderno); o mapa com o farol e a cidade acesa; a Nexy FÊNIX',
+        'A Chama: numa fase já concluída, morrer faz a Nexy renascer no lugar (uma vez; duas na Chama Viva)'] },
   ],
   KEY: 'nexy-english-world.test',
   load() { try { return JSON.parse(window.localStorage.getItem(this.KEY)) || {}; } catch (e) { return {}; } },
@@ -76,12 +89,12 @@ const TestMode = {
     if (d.check) { const c = this.load(); c[d.check] = b.checked; this.saveChecks(c); return; }
     if (d.lvl) { this.lvl = d.lvl; SFX.select(); return this.render(); }
     if (d.tog) { const k = d.tog; if (k === 'power') this.opts.power = this.opts.power === d.v ? null : d.v; else this.opts[k] = !this.opts[k]; SFX.select(); return this.render(); }
-    if (d.spot != null) { const s = this.LEVELS.find(x => x.id === this.lvl).spots[+d.spot]; return this.go(this.lvl, s[1], s[2], s[0]); }
+    if (d.spot != null) { const s = this.LEVELS.find(x => x.id === this.lvl).spots[+d.spot]; return this.go(this.lvl, s[1], s[2], s[0], s[3]); }
     if (d.act === 'here') { $('testmode').classList.remove('on'); Game.state = 'play'; this.begin(); this.apply(); Game.resume(); return; }
     if (d.act === 'close') return this.close();
   },
   // pula: entra na fase sem as cenas de chegada, põe a Nexy no ponto e faz dele o checkpoint
-  go(id, c, r, label) {
+  go(id, c, r, label, setup) {
     if (!AudioSys.ctx) { AudioSys.init(); Voice.enabled = true; VoiceClips.warm(); }
     $('testmode').classList.remove('on'); $('title').classList.remove('on');
     if (this.run) Save.load(); this.begin();   // cada pulo parte do progresso de verdade
@@ -90,6 +103,8 @@ const TestMode = {
     NEXY.teleport(c, r); Echo.reset(); Echo.hidden = !Game.echoBorn;
     Game.checkpoint = { x: c * TS + TS / 2, y: (r + 1) * TS };
     this.apply(); UI.msg('TESTE · ' + label, 2000);
+    // o fim do castelo: o Rei já vencido, ajoelhado (a Echo dá o HELLO)
+    if (setup === 'kneel' && King.ent) { const e = King.ent; e.cx = 354 * TS; e.cy = King.floorY() - 40; e.crown = KING.crown; Game.registerCreature('KING'); Ents.types.king.kneel(e); }
   },
   // a partida passa a ser de teste: nada é gravado até voltar ao mapa
   begin() {

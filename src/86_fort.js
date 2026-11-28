@@ -54,9 +54,10 @@ const Fort = {
   // morreu: o ferro volta para o fundo; as leis ficam
   respawn() { for (const e of Ents.list) if (e.type === 'molten') Ents.types.molten.calm(e); Warden.respawn(); this.freezeT = 0; },
   update(dt) {
+    // o CLOCK conta em qualquer fase (o poder agora vai junto com a Nexy: arsenal)
+    if (this.freezeT > 0) { this.freezeT -= dt; if (this.freezeT <= 0) { this.freezeT = 0; SFX.unfreeze(); } }
     if (!this.active()) return;
     for (const id in this.laws) { const L = this.laws[id]; L.shake = Math.max(0, L.shake - dt * 1.4); L.glow = Math.max(0, L.glow - dt * 0.5); L.write = Math.max(0, L.write - dt * 0.7); }
-    if (this.freezeT > 0) { this.freezeT -= dt; if (this.freezeT <= 0) { this.freezeT = 0; SFX.unfreeze(); } }
     // A: a primeira lei cai sobre a Nexy (o pulo fica curtinho)
     const J = this.laws.jump;
     if (J && !J.can && !this.flags.boom && this.inZone('jump', P.cx) && !P.dead) {
@@ -634,7 +635,7 @@ Ents.reg('molten', {
     }
     e.y = e.surf - 10; e.h = World.pxH - e.y;
     // encostou no ferro: queimou (até com poder)
-    if (!P.dead && P.cx > e.x && P.cx < e.x + e.w && P.y + P.h > e.surf + 6 && e.cool < 0.6) { FX.burst(P.cx, e.surf, 40, 'w', 300, { life: 0.8, g: 500 }); P.die(); }
+    if (!P.dead && P.cx > e.x && P.cx < e.x + e.w && P.y + P.h > e.surf + 6 && e.cool < 0.6) { FX.burst(P.cx, e.surf, 40, 'w', 300, { life: 0.8, g: 500 }); P.die(false, e.surf); }
     if (e.cool < 0.6 && Math.random() < 0.5) FX.add(e.x + Math.random() * e.w, e.surf - 2, { vx: (Math.random() - 0.5) * 30, vy: -40 - Math.random() * 90, life: 0.9, size: 1.4, c: 'w', g: -10 });
   },
   draw(ctx, e, x, y) {

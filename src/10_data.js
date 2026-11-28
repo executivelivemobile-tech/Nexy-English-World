@@ -157,6 +157,24 @@ const WORDS = {
   FIRE:    { cls: 'noun', pt: 'fogo', say: 'fire', lore: 'Bolas de fogo que quicam pelo chão. Os morcegos têm medo delas.' },
   HAMMER:  { cls: 'noun', pt: 'martelo', say: 'hammer', lore: 'Golpe de perto. Quebra o ferro rachado e derruba quem estiver na frente.' },
   CLOCK:   { cls: 'noun', pt: 'relógio', say: 'clock', lore: 'Para o tempo por alguns segundos: tudo fica parado, menos a Nexy.' },
+  // O CASTELO DO REI DO SILÊNCIO (o castelo do Mundo 1): a Nexy pergunta, e o castelo é obrigado a responder
+  'COME IN': { cls: 'verb', pt: 'entrar', say: 'come in', lore: 'CAN I COME IN? = posso entrar? Quem pede licença com a pergunta certa nunca fica do lado de fora.' },
+  WHERE:   { cls: 'question', pt: 'onde', say: 'where', lore: 'A pergunta do lugar. WHERE IS THE KEY? O retrato sabe; basta escutar.' },
+  WHAT:    { cls: 'question', pt: 'o quê / qual', say: 'what', lore: 'A pergunta da coisa. WHAT IS IT? = o que é isso? Para o lugar, é outra: WHERE.' },
+  WHO:     { cls: 'question', pt: 'quem', say: 'who', lore: 'A pergunta da pessoa. A primeira porta da catedral perguntou WHO ARE YOU?; no castelo, quem pergunta é você.' },
+  KING:    { cls: 'noun', pt: 'rei', say: 'king', lore: 'O Rei do Silêncio. Ontem ele era feliz, diz o retrato. Hoje, ninguém sabe a voz dele.' },
+  BOOK:    { cls: 'noun', pt: 'livro', say: 'book', lore: 'Na Biblioteca do Silêncio, os livros perderam as palavras. Um deles ainda responde: WHERE IS THE BOOK?' },
+  TABLE:   { cls: 'noun', pt: 'mesa', say: 'table', lore: 'Na galeria, a mesa esconde o que está embaixo dela: UNDER THE TABLE.' },
+  LAMP:    { cls: 'noun', pt: 'luminária / lâmpada', say: 'lamp', lore: 'Pendurada no teto da galeria. O que está ON THE LAMP só cai com um puxão do gancho.' },
+  STATUES: { cls: 'noun', pt: 'estátuas', say: 'statues', lore: 'Duas estátuas mudas, com a mão sobre a boca. BETWEEN THE STATUES = no meio delas.' },
+  BED:     { cls: 'noun', pt: 'cama', say: 'bed', lore: 'A cama do Rei, na Sala das Lembranças. O que ele guardava UNDER THE BED?' },
+  THRONE:  { cls: 'noun', pt: 'trono', say: 'throne', lore: 'O trono do Rei do Silêncio, no alto do castelo, aberto para a tempestade.' },
+  MIRROR:  { cls: 'noun', pt: 'espelho', say: 'mirror', lore: 'O espelho das lembranças só diz YES ou NO. Como poder, devolve os tiros para quem atirou.' },
+  BOOMERANG: { cls: 'noun', pt: 'bumerangue', say: 'boomerang', lore: 'Vai, acerta o que encontra e volta trazendo o que pegou. Como uma pergunta: vai e volta com a resposta.' },
+  VOICE:   { cls: 'noun', pt: 'voz', say: 'voice', lore: 'O que o Rei do Silêncio perdeu. Fugiu com medo e morou nas portas: era ela que repetia as suas frases.' },
+  SING:    { cls: 'verb', pt: 'cantar', say: 'sing', lore: 'Ontem, o Rei sabia cantar (COULD SING). A caixinha de música da sala das lembranças ainda lembra.' },
+  HAPPY:   { cls: 'adjective', pt: 'feliz', say: 'happy', lore: 'O Rei era feliz (WAS HAPPY) antes do silêncio. Hoje, de novo.' },
+  FLAME:   { cls: 'noun', pt: 'chama', say: 'flame', lore: 'A Chama da Fênix: o acréscimo do castelo ao Coração. Uma vez por fase, a Nexy renasce onde caiu.' },
 };
 const CREATURES = {
   CRAWLER: { pt: 'rastejante', say: 'Crawler', lore: 'Rasteja porque nunca aprendeu a falar.' },
@@ -170,6 +188,9 @@ const CREATURES = {
   BAT:      { pt: 'morcego', say: 'Bat', lore: 'Dorme de cabeça para baixo no teto. Quando a Nexy passa embaixo, mergulha em onda. Pisão, fogo ou martelo derrubam.' },
   EYE:      { pt: 'olho de ferro', say: 'Iron eye', lore: 'Vigia a galeria com um facho de luz. Se te vê, os guardas te põem para fora da sala. O facho não atravessa os pilares.' },
   WARDEN:   { pt: 'guardião de ferro', say: 'Iron Warden', lore: 'Escreve as leis do forte numa tábua de ferro. Reescreva a lei e ele cai; ou jogue nele as bolas de ferro que ele mesmo solta.' },
+  KING:     { pt: 'rei do silêncio', say: 'Silent King', lore: 'Roubou as palavras da cidade e calou o castelo. Não tem voz: quando uma pergunta o obriga a responder, é o castelo que responde por ele.' },
+  MOTH:     { pt: 'mariposa de papel', say: 'Paper moth', lore: 'Mora nas estantes da Biblioteca do Silêncio. Dorme até ouvir barulho (correr, cair de alto); acordada, voa atrás da Nexy. Um pisão rasga o papel.' },
+  MIMIC:    { pt: 'mímico', say: 'Mimic', lore: 'Finge ser uma porta do castelo. Uma pergunta (ARE YOU A DOOR?) o obriga a dizer a verdade. Pisão fecha a boca dele por um instante; com giro, ele se quebra.' },
 };
 // O ECHO, o companheiro da Nexy: se apresenta na primeira partida e fala nas horas certas (frases A1 com legenda)
 const ECHO = {
@@ -231,6 +252,47 @@ const ECHO = {
     wardenDark: [{ en: 'I can not see! The tablet!', pt: 'Está tudo escuro! A minha luz ainda alcança a tábua: leia a lei.' }],
     seal: [{ en: 'Jump, and jump again!', pt: 'O SELO DA LEI: no ar, aperte o pulo de novo. Pulo duplo, do Forte em diante.' }],
     fortWin: [{ en: 'You can! We can!', pt: 'Você pode! Nós podemos! A porta do forte abriu.' }],
+    // O CASTELO: a 4ª Lei (toda pergunta pede uma resposta) e o Gancho da Pergunta
+    castle: [{ en: 'Ask, and it must answer!', pt: 'Aqui nada fala sozinho. Aperte ↑ no atril e faça a pergunta: o castelo é obrigado a responder.' }],
+    hook: [{ en: 'I am a hook now!', pt: 'Aqui eu viro uma pergunta: um gancho. Perto de uma argola, aperte E (RB no controle, HOOK no toque). Pule para soltar.' }],
+    hookClimb: [{ en: 'Up and down!', pt: 'Pendurada: ↑ sobe pela corda, ↓ desce, ← → balançam. Com outra argola por perto, E de novo pula direto para ela. Pule para soltar.' }],
+    wind: [{ en: 'The wind! Hold on!', pt: 'Cuidado: o vento empurra para trás. Espere a rajada passar (a chuva entorta antes).' }],
+    row: [{ en: 'A bridge of words!', pt: 'É uma frase de pedra: IT IS A BRIDGE. Ela não te segura. Puxe o verbo para a frente com o gancho (E) e faça a pergunta.' }],
+    rowWrong: [{ en: 'The verb goes first!', pt: 'Numa pergunta, o verbo vai para a frente: IS IT...? Puxe a palavra certa (cada puxão a troca com a da esquerda).' }],
+    rowOk: [{ en: 'Look! A question mark!', pt: 'Toda pergunta termina num ponto de interrogação. Aqui ele é um gancho: pendure-se nele (E)!' }],
+    doors: [{ en: 'Four doors... which one is true?', pt: 'Quatro portas, mas algumas mentem. Pergunte a cada uma: ela é obrigada a dizer a verdade.' }],
+    mimic: [{ en: 'A mimic! Look out!', pt: 'Um mímico! Ele fingia ser uma porta. O pisão fecha a boca dele; com giro (X), ele quebra.' }],
+    realDoor: [{ en: 'It is a door! Go in!', pt: 'Essa é uma porta de verdade. Aperte ↑ para entrar.' }],
+    soon: [{ en: 'It is closed... for now.', pt: 'Daqui para a frente o castelo ainda está sendo construído: a Torre vem na próxima entrega.' }],
+    gallery: [{ en: 'The door is locked. Ask the portrait!', pt: 'A porta da galeria está trancada. O retrato do guarda sabe onde está a chave: pergunte a ele (↑).' }],
+    listen: [{ en: 'Listen! Where is it?', pt: 'Escute a resposta: ela diz onde a chave está. Depois vá até lá e aperte ↑ (LOOK).' }],
+    keyFound: [{ en: 'A key! The door!', pt: 'A chave! Agora a porta da galeria abre quando você chegar perto dela.' }],
+    notHere: [{ en: 'Not here! Ask again.', pt: 'Não está aqui. Pergunte de novo ao retrato e escute bem onde ela está.' }],
+    kingPortrait: [{ en: 'Happy? And today?', pt: 'Ontem ele era feliz... E hoje? Por que o Rei ficou calado?' }],
+    library: [{ en: 'Shh... walk slowly.', pt: 'A Biblioteca do Silêncio. Correr e cair de alto fazem barulho, e o barulho acorda as mariposas de papel.' }],
+    moth: [{ en: 'A paper moth! It can hear you!', pt: 'Uma mariposa de papel acordou com o barulho! Um pisão rasga o papel. Ande devagar para ela não acordar.' }],
+    row2: [{ en: 'Where is the book?', pt: 'As pedras dizem THE BOOK IS WHERE. Faça a pergunta: a palavra de pergunta vai na frente, depois o verbo.' }],
+    // a Sala das Lembranças e o Rei
+    memory: [{ en: 'The mirror says yes or no.', pt: 'O espelho das lembranças só responde YES ou NO. A caixinha de música do Rei está escondida aqui: pergunte nas coisas da sala (↑).' }],
+    memoryNear: [{ en: 'Close!', pt: 'Quase! O lugar é essa coisa, mas não com essa palavra. Tente outra: UNDER, ON, BEHIND, IN.' }],
+    memoryFar: [{ en: 'Not here. Try another thing.', pt: 'Não está nessa coisa. Pergunte em outra.' }],
+    musicBox: [{ en: 'He could sing!', pt: 'Ontem o Rei podia cantar. A música abriu a porta do trono.' }],
+    mirror: [{ en: 'A mirror! Press F.', pt: 'Um ESPELHO! Aperte F (Y no controle) na hora certa: o tiro que bater nele volta para quem atirou.' }],
+    boomerang: [{ en: 'A boomerang! Press F.', pt: 'Um BUMERANGUE! Aperte F: ele vai, acerta e volta trazendo o que pegou no caminho.' }],
+    kingWake: [{ en: 'The Silent King!', pt: 'O Rei do Silêncio! Ele não fala... mas o castelo responde por ele. Pergunte no atril (↑).' }],
+    kingBig: [{ en: 'He says he is big. Is he?', pt: 'A máscara dele diz I AM BIG. Pergunte se é verdade: o castelo não pode mentir.' }],
+    kingDown: [{ en: 'He is small! Now!', pt: 'Ele encolheu e caiu! Agora: pisão, laser, fogo, martelo, bumerangue!' }],
+    kingWhere: [{ en: 'Where is he?', pt: 'Ele sumiu! Pergunte onde ele está e escute a resposta. Depois vá até lá.' }],
+    kingFound: [{ en: 'There he is!', pt: 'Achou! Ele está aberto: bata nele!' }],
+    kingEcho: [{ en: 'Nexy! Help!', pt: 'O Rei levou a Echo! Sem ela, sem dicas e sem gancho. Você sabe a pergunta: quem é ele?' }],
+    kingCrown: [{ en: 'The crown!', pt: 'A coroa dele brilha: cada palavra roubada pode ser quebrada.' }],
+    kingEnd: [{ en: 'He has no words...', pt: 'Ele não consegue responder. Ele não tem palavras... nem a voz.' }],
+    kingGive: [{ en: 'Give him a word. The first word!', pt: 'Dê a ele uma palavra: a primeira de todas, a que me fez nascer. Ela está na sua barra. Vá até o atril.' }],
+    kingVoice: [{ en: 'That voice! The doors!', pt: 'Essa voz! É a voz das portas! A voz que te guiou desde a primeira fase era a voz do Rei.' }],
+    kingFree: [{ en: 'The road home is open!', pt: 'O caminho de volta abriu, atrás do trono. O Mundo 1 tem voz de novo!' }],
+    flame: [{ en: 'You have a flame now!', pt: 'A CHAMA DA FÊNIX: uma vez por fase, você renasce onde caiu, sem perder vida. Vale do Mundo 2 em diante e nas fases que você já terminou.' }],
+    flameUse: [{ en: 'Rise, Nexy!', pt: 'A Chama da Fênix: você renasceu aqui mesmo, sem perder vida.' }],
+
   },
 };
 // A LEI DAS PALAVRAS: o prólogo da primeira partida (73_echo.js → Prologue). Quem fala é o narrador (a voz antiga);
@@ -345,6 +407,9 @@ const POWERS = {
   fire:   { word: 'FIRE', pt: 'Fogo', say: 'Fire!', info: 'F (Y no controle, SHOT no toque) solta bolas de fogo que quicam pelo chão. Até 2 de cada vez.' },
   hammer: { word: 'HAMMER', pt: 'Martelo', say: 'Hammer!', info: 'F (Y, SHOT) golpeia de perto: derruba quem estiver na frente e quebra o ferro rachado.' },
   clock:  { word: 'CLOCK', pt: 'Relógio', say: 'Clock!', info: 'F (Y, SHOT) para o tempo por 5 segundos: pedras, olhos, ferro e inimigos ficam parados. Depois ele se gasta.', time: 5 },
+  // O CASTELO: mais dois (devolver e trazer)
+  mirror:    { word: 'MIRROR', pt: 'Espelho', say: 'Mirror!', info: 'F (Y, SHOT) levanta o espelho por um instante: o tiro que bater nele volta para quem atirou (e machuca).' },
+  boomerang: { word: 'BOOMERANG', pt: 'Bumerangue', say: 'Boomerang!', info: 'F (Y, SHOT) joga o "?": ele vai, acerta quem encontrar e volta trazendo orbes, letras e palavras que pegou no caminho.' },
 };
 /* ============================== O FORTE DE FERRO · CAN YOU? ==============================
    A chegada (1ª visita) ensina CAN antes da primeira pedra. O GUARDIÃO escreve uma lei por rodada na tábua (rounds):
@@ -392,6 +457,145 @@ const FORT = {
     ],
   },
 };
+/* ============================== O CASTELO DO REI DO SILÊNCIO (o fim do Mundo 1) ==============================
+   No Mundo 1 inteiro o mundo perguntou e a Nexy respondeu. No castelo, ela pergunta: a 4ª LEI DAS PALAVRAS diz que
+   toda pergunta pede uma resposta, e o que responde é obrigado a dizer a verdade (o chão falso cai, o mímico se mostra).
+   A ordem dos desafios segue a ordem natural em que se aprende a perguntar: CAN I...? → IS IT...? → ARE YOU...? →
+   WHERE IS...? → a pergunta dentro da frase (DO YOU KNOW WHERE IT IS?, B1+). Em português a pergunta é a mesma frase
+   com outro tom ("Você pode entrar?"); em inglês o verbo pula para a frente. O castelo mostra esse pulo de verdade. */
+const CASTLE = {
+  intro: [
+    { en: 'This is the castle of the Silent King.', pt: 'Este é o castelo do Rei do Silêncio, no alto da montanha.' },
+    { en: 'Here, nobody speaks. Nobody answers.', pt: 'Aqui, ninguém fala. Ninguém responde.' },
+    { en: 'But a question needs an answer.', pt: 'Mas toda pergunta pede uma resposta. E aqui, a resposta é sempre a verdade.' },
+  ],
+  tableLine: { en: 'Ask! The verb jumps to the front.', pt: 'Para perguntar em inglês, o verbo pula para a frente.' },
+  // a tabela: a frase e a pergunta, com o verbo pulando para a frente (v = a posição do verbo na frase)
+  table: [
+    { s: ['IT', 'IS', 'BIG'], v: 1, pt: 'é grande → é grande?' },
+    { s: ['YOU', 'ARE', 'NEXY'], v: 1, pt: 'você é a Nexy → você é a Nexy?' },
+    { s: ['I', 'CAN', 'FLY'], v: 1, pt: 'eu posso voar → eu posso voar?' },
+  ],
+  contrast: { en: 'Is it? Are you? Can I?', pt: 'Em português, a pergunta é a mesma frase com outro tom. Em inglês, não: o verbo vai para a frente.' },
+  law: { en: 'A QUESTION NEEDS AN ANSWER', pt: 'toda pergunta pede uma resposta' },
+  hookLine: { en: 'A question is a hook.', pt: 'Uma pergunta é um gancho: ela puxa a resposta. Aqui, a Echo vira um.' },
+  // a frase de pedra do pátio: cada puxão do gancho troca a palavra com a da esquerda; na ordem da pergunta ela vira chão
+  row1: { words: ['IT', 'IS', 'A', 'BRIDGE'], answer: ['IS', 'IT', 'A', 'BRIDGE'], reply: { en: 'Yes, it is.', pt: 'Sim, é. (A ponte acreditou e virou chão.)' } },
+  // a frase da biblioteca: três puxões. WHERE THE BOOK IS é a ordem de dentro de outra frase (do you know where the book is?),
+  // ainda não é pergunta: a Echo avisa nessa hora
+  row2: { words: ['THE BOOK', 'IS', 'WHERE'], answer: ['WHERE', 'IS', 'THE BOOK'], reply: { en: 'It is here! Take it.', pt: 'Está aqui! Pegue. (O livro voa até você.)' },
+    tips: { 'WHERE THE BOOK IS': { en: 'Where... the book is? The verb!', pt: 'Quase! Numa pergunta, depois do WHERE vem o verbo: WHERE IS...?' } } },
+  // a Sala das Lembranças: a caixinha de música do Rei está numa destas (sorteado): o espelho só diz YES ou NO
+  memory: {
+    things: { BED: ['UNDER', 'ON'], TABLE: ['UNDER', 'ON'], CLOCK: ['BEHIND'], BOX: ['IN'] },
+    yes: { en: 'Yes, it is!', pt: 'Sim, está! (A caixinha de música aparece.)' },
+    no: { en: 'No, it is not.', pt: 'Não, não está.' },
+    song: { en: 'Yesterday, the King could sing.', pt: 'Ontem, o Rei podia cantar.' },
+    quick: 2,   // achou com até 2 perguntas: uma vida
+  },
+};
+/* ============================== O REI DO SILÊNCIO (o chefe do castelo) ==============================
+   Ele não tem voz: quando a pergunta o obriga a responder, quem responde é o castelo (a voz antiga das portas, que era
+   dele). 3 rodadas: a mentira (I AM BIG) → ARE YOU BIG? · o esconderijo → WHERE ARE YOU? (escutar e ir até lá) · ele
+   leva a Echo → WHO ARE YOU? (sem dicas: a pergunta inteira). Sem inglês: a luminária derrubada nele (gancho), o
+   pulso que mostra o esconderijo, os tiros devolvidos pelo ESPELHO e as cápsulas da coroa. */
+const KING = {
+  hp: 6, stun: 6, light: 2,
+  rounds: [
+    { id: 'big', lie: 'I AM BIG.', mold: ['_', 'YOU', 'BIG', '?'], answer: ['ARE'], reply: { en: 'No... I am not.', pt: 'Não... não sou. (A mentira se desfaz e ele encolhe.)' },
+      tips: { IS: { en: 'You? Then are!', pt: 'Com YOU o verbo é ARE: ARE YOU BIG?' }, CAN: { en: 'Can you big? No: are you big?', pt: 'Para o que ele É, use ARE.' }, '*': { en: 'Is it true? Ask him!', pt: 'Pergunte se ele é grande: o verbo na frente, depois YOU.' } } },
+    { id: 'where', lie: '. . .', mold: ['_', 'ARE', 'YOU', '?'], answer: ['WHERE'],
+      tips: { WHO: { en: 'Who? We know who. Where!', pt: 'WHO = quem. Você quer saber ONDE ele está: WHERE.' }, WHAT: { en: 'Where, not what!', pt: 'WHAT = o quê. Para o lugar: WHERE.' }, '*': { en: 'Where is he?', pt: 'Pergunte o LUGAR: WHERE ARE YOU?' } } },
+    { id: 'who', lie: '?', mold: ['_', '_', '_', '?'], answer: ['WHO', 'ARE', 'YOU'], reply: { en: 'I... I am...', pt: 'Eu... eu sou... (ele não consegue terminar)' } },
+  ],
+  // os esconderijos da 2ª rodada (sorteado a cada vez): o castelo diz onde ele está
+  hides: {
+    throne: { en: 'I am behind the throne.', pt: 'Estou atrás do trono.', c: 371 },
+    lamp: { en: 'I am under the lamp.', pt: 'Estou embaixo da luminária.', c: 358 },
+    statues: { en: 'I am between the statues.', pt: 'Estou entre as estátuas.', c: 350 },
+    door: { en: 'I am next to the door.', pt: 'Estou ao lado da porta.', c: 332 },
+  },
+  crown: 5,   // as cápsulas da coroa (o outro caminho da 3ª rodada)
+};
+/* ---------- O FINAL DO MUNDO 1: a primeira palavra, a história do Rei e a CHAMA DA FÊNIX ----------
+   O Rei ajoelhado não consegue dizer quem é: a Nexy dá a ele a primeira palavra do jogo (HELLO, a que fez a Echo nascer)
+   e ele diz "Hello... world." (o nome do Mundo 1). Depois ele fala com a voz das portas: era a voz dele que guiou a Nexy.
+   No painel do Baú: a história dele (WAS/COULD, leitura com karaokê), perguntas de compreensão (errar não pune: a prova
+   acende no texto), a revisão do que foi mais difícil para o jogador no Mundo 1 (o caderno, Notebook) e a escalada
+   (A2+ → B1+) que fortalece a Chama da Fênix. As falas do Rei usam só palavras que a voz das portas já gravou. */
+const FINALE = {
+  give: { lie: 'HE HAS NO WORDS.', mold: ['_', '!'], answer: 'HELLO',
+    tips: { '*': { en: 'The first word! My word!', pt: 'A primeira palavra do jogo, a que fez a Echo nascer na 1-1. Está na sua barra: HELLO.' } } },
+  scene: [
+    { en: 'Hello... world.', pt: 'Olá... mundo.' },
+    { en: 'Nexy. I was the door.', pt: 'Nexy. Eu era a porta. A voz de todas as portas era a minha.' },
+    { en: 'Yesterday, I was afraid. Today, I am not afraid.', pt: 'Ontem, eu tinha medo. Hoje, não tenho mais.' },
+  ],
+  title: { en: 'HELLO WORLD', pt: 'O REI VOLTOU A FALAR · O MUNDO 1 TEM VOZ DE NOVO' },
+  free: { en: 'Hello, friend.', pt: 'Olá, amiga.' },
+  // a história do Rei (o narrador): WAS / COULD, os verbos do passado que a Nexy já conhece e dois novos
+  story: {
+    title: 'THE STORY OF THE SILENT KING',
+    intro: { en: 'Read the story of the King.', pt: 'Leia a história do Rei. Toque numa linha para ouvir de novo. H mostra a tradução.' },
+    lines: [
+      { en: 'A long time ago, the King was happy.', pt: 'Há muito tempo, o Rei era feliz.' },
+      { en: 'He could sing, and the city could sing with him.', pt: 'Ele sabia cantar, e a cidade cantava com ele.' },
+      { en: 'One day, a cruel word hurt him. He was afraid.', pt: 'Um dia, uma palavra cruel o machucou. Ele ficou com medo.', fresh: 'HURT' },
+      { en: 'He took all the words. Nobody could say hello.', pt: 'Ele pegou todas as palavras. Ninguém conseguia dizer olá.', fresh: 'TOOK' },
+      { en: 'His voice was sad. It ran away and lived in the doors.', pt: 'A voz dele ficou triste. Ela fugiu e foi morar nas portas.' },
+      { en: 'The voice of the doors was your friend.', pt: 'A voz das portas era sua amiga.' },
+      { en: 'Today, the King is not afraid. He can say hello.', pt: 'Hoje, o Rei não tem medo. Ele consegue dizer olá.' },
+    ],
+  },
+  // compreensão: sem castigo (a prova acende no texto e dá para tentar de novo)
+  quiz: [
+    { q: 'Was the King happy a long time ago?', options: ['Yes, he was.', 'Yes, he is.', 'No, he wasn\'t.'], answer: 0, line: 0,
+      tip: 'A long time ago = passado: WAS. Resposta curta: YES, HE WAS.' },
+    { q: 'Where was his voice?', options: ['In the doors.', 'In the crown.', 'Under the bed.'], answer: 0, line: 4,
+      tip: 'IT RAN AWAY AND LIVED IN THE DOORS: a voz morava nas portas.' },
+    { q: 'Why was the King silent?', options: ['He was afraid.', 'He was happy.', 'He could sing.'], answer: 0, line: 2,
+      tip: 'A CRUEL WORD HURT HIM. HE WAS AFRAID: ele ficou com medo.' },
+  ],
+  // a revisão: o castelo escolhe o que foi mais difícil para o jogador (o caderno, Notebook)
+  review: {
+    be: [{ q: 'Nexy ___ strong today.', options: ['is', 'are', 'am'], answer: 0, tip: 'Nexy = SHE: SHE IS. (I AM · YOU ARE · SHE IS)' },
+      { q: 'You and Echo ___ friends.', options: ['are', 'is', 'am'], answer: 0, tip: 'Duas pessoas = THEY/WE/YOU: ARE.' }],
+    pron: [{ q: 'The giants are big. ___ are big.', options: ['They', 'It', 'She'], answer: 0, tip: 'Mais de um = THEY.' },
+      { q: 'Nexy is a girl. ___ is brave.', options: ['She', 'He', 'It'], answer: 0, tip: 'A Nexy é ELA: SHE.' }],
+    past: [{ q: 'Yesterday, the bridge ___ here.', options: ['was', 'were', 'is'], answer: 0, tip: 'YESTERDAY = ontem: IT WAS (um só).' },
+      { q: 'Yesterday, the knights ___ small.', options: ['were', 'was', 'are'], answer: 0, tip: 'Ontem e mais de um: THEY WERE.' }],
+    prep: [{ q: 'The key is behind the clock. Where is the key?', options: ['It is behind the clock.', 'It is on the clock.', 'It is in the clock.'], answer: 0, tip: 'BEHIND = atrás.' },
+      { q: 'The cat is ___ the box. (dentro)', options: ['in', 'on', 'under'], answer: 0, tip: 'IN = dentro · ON = em cima · UNDER = embaixo.' }],
+    can: [{ q: 'Birds ___ fly.', options: ['can', "can't", 'are'], answer: 0, tip: 'Pássaros podem voar: CAN.' },
+      { q: "Fish ___ walk.", options: ["can't", 'can', 'is'], answer: 0, tip: "Peixe não anda: CAN'T." }],
+    ask: [{ q: 'It is a door. Ask!', options: ['Is it a door?', 'It is a door?', 'Is a door?'], answer: 0, tip: 'O verbo pula para a frente, e o IT fica: IS IT A DOOR?' },
+      { q: 'You can fly. Ask!', options: ['Can you fly?', 'You can fly?', 'Can fly you?'], answer: 0, tip: 'O CAN vai para a frente: CAN YOU FLY?' }],
+  },
+  // a escalada (cada acerto fortalece a Chama): acima do A2, até a pergunta dentro da frase (B1+)
+  climb: [
+    { level: 'A2+', q: 'The King is 1000 years old.', ask: 'Which one is right?', options: ['He is 1000 years old.', 'He has 1000 years.', 'He have 1000 years old.'], answer: 0,
+      tip: 'Idade em inglês usa BE: I AM 12 YEARS OLD. (Em português: eu TENHO 12 anos.)' },
+    { level: 'B1', q: "Yesterday, the King ___ sing. Today, he can.", options: ["couldn't", "can't", "didn't could"], answer: 0,
+      tip: "O CAN de ontem é COULD; o CAN'T de ontem é COULDN'T." },
+    { level: 'B1+', q: 'Do you know ___?', options: ['where the key is', 'where is the key', 'where the key are'], answer: 0,
+      tip: 'Dentro de outra pergunta, a ordem volta ao normal: WHERE THE KEY IS.' },
+  ],
+  tiers: [
+    { name: 'SPARK FLAME', pt: 'Chama Faísca', info: 'Uma vez por fase, a Nexy renasce onde caiu (sem perder vida).' },
+    { name: 'EMBER FLAME', pt: 'Chama Brasa', info: '+ ela volta com o escudo da Echo.' },
+    { name: 'BLAZE FLAME', pt: 'Chama Viva', info: '+ duas vezes por fase.' },
+    { name: 'PHOENIX FLAME', pt: 'Chama da Fênix', info: '+ ela volta numa explosão de fogo que derruba os inimigos perto.' },
+  ],
+  // o caderno: a habilidade de cada fase do Mundo 1 (só conta acertos e erros nas portas; nada muda nas fases)
+  skills: {
+    be: { name: 'TO BE', pt: 'I AM · YOU ARE · IT IS', at: ['1-1'] },
+    pron: { name: 'WHO?', pt: 'os pronomes: I · YOU · IT · THEY · WE', at: ['1-2'] },
+    past: { name: 'WAS · WERE', pt: 'o passado do TO BE', at: ['palace'] },
+    prep: { name: 'WHERE?', pt: 'onde: IN · ON · UNDER · BEHIND…', at: ['1-3'] },
+    can: { name: "CAN · CAN'T", pt: 'poder e não poder', at: ['fortress'] },
+    ask: { name: 'ASK!', pt: 'perguntar: o verbo na frente', at: ['castle'] },
+  },
+};
 // o SENTINELA (o chefe da 1-3): a cada rodada o núcleo fica num lugar diferente perto do escudo.
 // Quem diz no terminal onde ele está (IT IS UNDER THE SHIELD) abre o escudo por 'open' s; sem inglês, ele esquenta
 // a cada 'heat.every' s de luta e fica aberto 'heat.open' s (outro caminho, mais difícil).
@@ -432,6 +636,7 @@ const MASTER_WORDS = {
   TOBE:  { pt: 'ser / estar (to be)', say: 'To be', lore: 'Quatro letras, um verbo inteiro: AM, IS, ARE, WAS, WERE. O palácio dele acendeu quando você disse quem era e quem é.' },
   CITY:  { pt: 'cidade', say: 'City', lore: 'Quatro letras espalhadas pelos telhados, na chuva. Quem sabe dizer onde as coisas estão encontra todas.' },
   IRON:  { pt: 'ferro', say: 'Iron', lore: 'Quatro letras no forte: no pilar da ponte velha, sobre o poço, atrás do ferro rachado e na torre que o ferro derretido sobe.' },
+  VOICE: { pt: 'voz', say: 'Voice', lore: 'O que o Rei do Silêncio perdeu. Cinco letras escondidas no castelo, cada uma num lugar que só uma pergunta encontra.' },
 };
 const PHRASES_PT = {
   'HELLO!': 'Olá!', 'HOW ARE YOU?': 'Como você está?', 'WHAT IS THIS?': 'O que é isso?',
@@ -442,6 +647,7 @@ const PHRASES_PT = {
   'HOW WAS NEXY YESTERDAY?': 'Como a Nexy estava ontem?', 'HOW IS NEXY TODAY?': 'Como a Nexy está hoje?',
   'HOW WERE THEY YESTERDAY?': 'Como eles eram ontem?', 'WHO WERE YOU? WHO ARE YOU?': 'Quem você era? Quem você é?',
   'WHERE IS THE BOX?': 'Onde está a caixa?', 'WHERE IS IT?': 'Onde está?', 'WHERE IS THE CORE?': 'Onde está o núcleo?',
+  'NOBODY CAN COME IN.': 'Ninguém pode entrar. (Pergunte ao portão: posso entrar?)',
 };
 
 /* ============================== LEGENDA GLOBAL ============================== */
@@ -564,7 +770,7 @@ const WORLDS = {
       { id: '1-3', label: '1-3', name: 'WHERE IS IT?', x: 560, y: 340, icon: 'tower' },
       { id: 'ghost', label: 'PUSH?', name: 'PUSH OR PULL?', x: 470, y: 180, icon: 'ghost' },
       { id: 'fortress', label: 'FORT', name: 'CAN YOU?', x: 700, y: 250, icon: 'fortress' },
-      { id: 'castle', label: 'CASTLE', name: 'THE CASTLE', x: 840, y: 150, icon: 'castle' },
+      { id: 'castle', label: 'CASTLE', name: 'ASK!', x: 840, y: 150, icon: 'castle' },
     ],
     // pts = pontos intermediários do caminho (curvas); unlock = [fase, saída]
     edges: [
@@ -611,11 +817,13 @@ const Save = {
   defaults() {
     return {
       grimoire: { words: {}, creatures: {}, master: {} },
-      exits: {}, bestFluency: {}, letters: {}, cleared: {}, heart: { best: -1, by: {}, ring: false, compass: 0, seal: 0 }, met: {}, shot: { best: -1 }, goldCard: false,
+      exits: {}, bestFluency: {}, letters: {}, cleared: {}, heart: { best: -1, by: {}, ring: false, compass: 0, seal: 0, flame: 0 }, met: {}, shot: { best: -1 }, goldCard: false,
       map: { at: '1-1', revealed: {} },
       flags: { palaces: { toBe: false } },
       assist: { slow: false, safeFall: false, freeHints: false, subtitles: false, voice: false, classic: false },
       muted: false, voiceURI: null,
+      notes: {},     // o caderno do aluno: acertos e erros nas portas, por habilidade do Mundo 1 ({ be: { r, w } … }, Notebook)
+      equip: null,   // o ARSENAL: a arma com que a Nexy entra nas fases (a que ela tinha no fim da última fase, ou a escolhida no mapa)
       legal: null,   // aceite dos termos: { v: versão (LEGAL.v), at: data ISO }
     };
   },
@@ -632,7 +840,8 @@ const Save = {
           Object.assign(d.exits, s.exits); Object.assign(d.bestFluency, s.bestFluency);
           Object.assign(d.letters, s.letters); Object.assign(d.cleared, s.cleared);
           Object.assign(d.met, s.met);
-          if (s.heart) { d.heart.best = s.heart.best != null ? s.heart.best : -1; Object.assign(d.heart.by, s.heart.by); d.heart.ring = !!s.heart.ring; d.heart.compass = s.heart.compass | 0; d.heart.seal = s.heart.seal | 0; }
+          if (s.notes && typeof s.notes === 'object') for (const k in s.notes) { const n = s.notes[k]; if (n) d.notes[k] = { r: n.r | 0, w: n.w | 0 }; }
+          if (s.heart) { d.heart.best = s.heart.best != null ? s.heart.best : -1; Object.assign(d.heart.by, s.heart.by); d.heart.ring = !!s.heart.ring; d.heart.compass = s.heart.compass | 0; d.heart.seal = s.heart.seal | 0; d.heart.flame = s.heart.flame | 0; }
           if (s.shot && s.shot.best != null) d.shot.best = s.shot.best;
           d.goldCard = !!s.goldCard;
           if (s.map) { if (s.map.at) d.map.at = s.map.at; Object.assign(d.map.revealed, s.map.revealed); }
@@ -640,7 +849,7 @@ const Save = {
           for (const id in d.exits) if (d.exits[id].normal || d.exits[id].secret) d.cleared[id] = true;
           if (s.flags && s.flags.palaces) Object.assign(d.flags.palaces, s.flags.palaces);
           Object.assign(d.assist, s.assist);
-          d.muted = !!s.muted; d.voiceURI = s.voiceURI || null;
+          d.muted = !!s.muted; d.voiceURI = s.voiceURI || null; d.equip = typeof s.equip === 'string' ? s.equip : null;
           if (s.legal && s.legal.v) d.legal = { v: String(s.legal.v), at: String(s.legal.at || '') };
         }
       }

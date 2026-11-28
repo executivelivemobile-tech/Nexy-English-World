@@ -163,6 +163,14 @@ const WorldMap = {
   key(code) {
     if (code === 'Enter' || code === 'NumpadEnter') this.tryEnter();
   },
+  // o arsenal: a próxima arma (ou nenhuma); a Nexy entra nas fases com ela
+  cycleArm() {
+    const list = [null].concat(Game.arsenal()); if (list.length < 2) { SFX.thud(); return; }
+    const i = list.indexOf(Save.data.equip); Save.data.equip = list[(i + 1) % list.length]; Save.write(); SFX.select();
+    UI.msg(Save.data.equip ? 'POWER · ' + POWERS[Save.data.equip].word : 'NO POWER', 1400);
+    if (Save.data.equip) Voice.say(POWERS[Save.data.equip].say, 'echo', { cut: true });
+    this.refreshHud();
+  },
   tryEnter() {
     if (this.walk || this.reveal.length || Transition.active) return;
     const id = this.at;
@@ -179,13 +187,16 @@ const WorldMap = {
   refreshHud(moving) {
     const S = Save.data, n = this.node(this.at), id = this.at;
     $('mhWorld').textContent = 'WORLD ' + this.world + ' · ' + this.W.name;
+    const arms = Game.arsenal(); $('mhArmBox').style.display = arms.length ? '' : 'none';
+    $('mhArm').textContent = S.equip && arms.includes(S.equip) ? POWERS[S.equip].word : '—';
     $('mhLives').textContent = '×' + Game.lives; $('mhOrbs').textContent = String(Game.orbs).padStart(3, '0');
     const hb = S.heart && S.heart.best != null ? S.heart.best : -1, ring = !!(S.heart && S.heart.ring), cp = (S.heart && S.heart.compass) | 0;
-    $('mhHeartBox').style.display = hb >= 0 || ring || cp ? '' : 'none';
+    const fl = (S.heart && S.heart.flame) | 0;
+    $('mhHeartBox').style.display = hb >= 0 || ring || cp || fl ? '' : 'none';
     $('mhHeart').style.background = hb >= 0 ? HEART_LOOK[hb].css : 'transparent';
     // o Anel do TO BE (TO BE PALACE): um aro ciano em volta do Coração
     $('mhHeart').style.boxShadow = (ring ? '0 0 0 2px rgba(122,216,255,.85), ' : '') + '0 0 10px rgba(217,70,239,.6)';
-    $('mhHeartBox').title = [hb >= 0 ? HEART[hb].name : '', ring ? PALACE.ring.name : '', cp ? CITY.compass[cp - 1].name : ''].filter(Boolean).join(' + ');
+    $('mhHeartBox').title = [hb >= 0 ? HEART[hb].name : '', ring ? PALACE.ring.name : '', cp ? CITY.compass[cp - 1].name : '', fl ? FINALE.tiers[fl - 1].name : ''].filter(Boolean).join(' + ');
     // a Bússola (1-3): uma agulha atravessando o Coração
     $('mhNeedle').style.display = cp ? '' : 'none';
     const bf = Object.values(S.bestFluency); $('mhFlu').textContent = (bf.length ? Math.round(bf.reduce((a, b) => a + b, 0) / bf.length) : 0) + '%';
@@ -471,10 +482,20 @@ const WorldMap = {
     if (this.reachable('palace')) this.constellation(ctx, t, [['palace', 'TOBE']], 210, 196, 22, 13);
     if (this.reachable('1-3')) this.constellation(ctx, t, [['1-3', 'CITY']], 840, 452, 22, 13);
     if (this.reachable('fortress')) this.constellation(ctx, t, [['fortress', 'IRON']], 250, 128, 22, 13);
+    const world1 = !!S.cleared.castle;   // o Mundo 1 terminou: o castelo virou farol e a cidade acendeu
+    if (this.reachable('castle')) this.constellation(ctx, t, [['castle', 'VOICE']], 676, 128, 20, 12);
     for (const c of this.clouds) if (!c.front) this.cloud(ctx, c, t, 0.03);
     // raios atrás do castelo, de tempos em tempos
     const lp = t % 9, cn = this.node('castle');
-    if (cn && lp < 0.3) {
+    if (cn && world1) {
+      // o farol: a luz sobe do castelo e as palavras voltam para a cidade
+      const p = 0.75 + 0.25 * Math.sin(t * 1.6);
+      const g = ctx.createLinearGradient(0, cn.y - 70, 0, 0); g.addColorStop(0, `rgba(165,243,252,${(0.28 * p).toFixed(3)})`); g.addColorStop(1, 'rgba(165,243,252,0)');
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.beginPath(); ctx.moveTo(cn.x - 6, cn.y - 66); ctx.lineTo(cn.x - 30, 0); ctx.lineTo(cn.x + 30, 0); ctx.lineTo(cn.x + 6, cn.y - 66); ctx.closePath(); ctx.fillStyle = g; ctx.fill(); ctx.restore();
+      R.draw(R.glow('c', 40), cn.x, cn.y - 66, 1.2, 0.5 * p, true);
+      for (let i = 0; i < 6; i++) { const k = (t * 0.12 + i / 6) % 1, wx = lerp(cn.x, 600 - i * 40, k), wy = lerp(cn.y - 60, 330 + (i % 3) * 20, k) - Math.sin(k * Math.PI) * 60;
+        R.draw(R.glow(i % 2 ? 'm' : 'c', 6), wx, wy, 0.8, 0.8 * Math.sin(k * Math.PI), true); }
+    } else if (cn && lp < 0.3) {
       const a = 1 - lp / 0.3; R.draw(R.glow('c', 64), cn.x, cn.y - 60, 3, 0.4 * a, true);
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.beginPath(); let bx = cn.x + 30; ctx.moveTo(bx, 56);
       for (let yy = 70; yy < cn.y - 40; yy += 16) { bx += Math.sin(yy * 3.1 + Math.floor(t / 9)) * 12; ctx.lineTo(bx, yy); }
@@ -503,7 +524,7 @@ const WorldMap = {
       for (let i = 0; i < 3; i++) { R.draw(R.glow('c', 8), tx - i * 7, ty + i * 2.1, 0.8, 0.8, true); ctx.fillStyle = '#a5f3fc'; ctx.fillRect(tx - i * 7 - 2, ty + i * 2.1 - 1.5, 4, 2.5); }
     }
     // janelas que piscam
-    for (const l of A.lights) { const s = Math.sin(t * 1.3 + l.p * 3); if (s > 0.92) R.draw(R.glow(l.m ? 'm' : 'c', 8), l.x, l.y, 0.8, (s - 0.92) * 10, true); }
+    for (const l of A.lights) { const s = Math.sin(t * 1.3 + l.p * 3); if (world1) R.draw(R.glow(l.m ? 'm' : 'c', 8), l.x, l.y, 0.8, 0.45 + 0.2 * s, true); else if (s > 0.92) R.draw(R.glow(l.m ? 'm' : 'c', 8), l.x, l.y, 0.8, (s - 0.92) * 10, true); }
     // estradas: leito escuro, pontos de luz, uma faísca que passa; pontes sobre o rio
     for (const e of W.edges) {
       const revealing = this.reveal[0] === e, vis = this.visible(e);

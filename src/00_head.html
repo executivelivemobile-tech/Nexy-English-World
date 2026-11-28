@@ -62,6 +62,10 @@ button { font: inherit; color: inherit; }
   background: radial-gradient(circle at 40% 40%, var(--mag-hi) 0 18%, var(--mag) 46%, rgba(217,70,239,0) 74%);
   box-shadow: 0 0 8px rgba(217,70,239,.75); }
 #lives b { font: 500 10px var(--f-mono); letter-spacing: .18em; color: var(--txt-2); margin-left: 3px; }
+/* a Chama da Fênix (do castelo em diante): uma gota de fogo por renascer que ainda resta na fase */
+#flames { display: flex; gap: 4px; align-items: center; }
+#flames i { width: 8px; height: 12px; display: block; border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%; background: rgba(255,255,255,.12); }
+#flames i.on { background: linear-gradient(180deg, #fff1c4 0%, #fb923c 45%, #d946ef 100%); box-shadow: 0 0 8px rgba(251,146,60,.8); }
 .mono { font-family: var(--f-mono); font-size: 11px; letter-spacing: .2em; color: var(--txt); font-variant-numeric: tabular-nums; }
 #letters { display: flex; gap: 6px; }
 #letters span { font: 700 12px var(--f-display); width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
@@ -514,6 +518,20 @@ body.touch.titling #touch { display: none; }   /* no título, os botões de toqu
 #chest .c-opts.tight .copt { padding: 7px 24px; font-size: 16px; }
 #chest .cm-line b { color: var(--mag-hi); font-weight: 700; }
 #chest .cm-line.say { border-color: var(--mag-glow); box-shadow: var(--neon-mag); }
+/* WORLD 1 CLEAR: as palavras do jogador e o caderno */
+#chest.world { gap: 9px; padding-top: 62px; }
+#chest.world > * { flex-shrink: 0; }
+#chest .wc-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 860px; max-height: 84px; overflow-y: auto; padding: 2px; flex-shrink: 0; }
+#chest .wc-w { min-width: 0; padding: 3px 9px; font: 700 9px var(--f-display); letter-spacing: .1em; border-radius: 12px; }
+#chest .wc-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 26px; width: 820px; max-width: 100%; }
+#chest .wc-row { display: grid; grid-template-columns: 104px 1fr 70px 62px; align-items: center; column-gap: 8px; }
+#chest .wc-row .c { font: 500 10px var(--f-mono); letter-spacing: .1em; color: var(--txt-3); text-align: right; }
+#chest .wc-row .n { font: 700 11px var(--f-display); letter-spacing: .14em; color: #fff; }
+#chest .wc-row .bar { height: 5px; border-radius: 3px; background: var(--line-2); overflow: hidden; }
+#chest .wc-row .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--cy), var(--mag)); box-shadow: 0 0 8px rgba(217,70,239,.6); }
+#chest .wc-row .v { font: 700 9px var(--f-display); letter-spacing: .2em; color: var(--txt-3); text-align: right; }
+#chest .wc-row.strong .v { color: var(--cy); } #chest .wc-row.review .v { color: var(--mag-hi); }
+@media (max-width: 700px) { #chest .wc-rows { grid-template-columns: 1fr; } }
 #cardicon { display: block; width: 18px; height: 12px; border-radius: 3px; border: 1px solid #f0abfc; background: linear-gradient(180deg, #12091a 40%, #22d3ee 40%, #22d3ee 58%, #12091a 58%); box-shadow: 0 0 10px rgba(217,70,239,.6); }
 #cineskip { position: absolute; right: 22px; bottom: 18px; font: 500 9px var(--f-display); letter-spacing: .3em; color: var(--txt-3); opacity: 0; transition: opacity .4s; pointer-events: none; z-index: 6; }
 #cineskip.on { opacity: 1; }
@@ -542,6 +560,7 @@ body.touch.titling #touch { display: none; }   /* no título, os botões de toqu
         </button>
       </div>
       <div class="hg" id="cardbox" style="display:none"><span class="hl">Card</span><i id="cardicon"></i></div>
+      <div class="hg" id="flamebox" style="display:none"><span class="hl">Flame</span><div id="flames"></div></div>
       <div class="hg" id="powerbox" style="display:none"><span class="hl">Power</span><span class="mono" id="powername" style="color:#f0abfc;text-shadow:0 0 8px rgba(217,70,239,.8)"></span></div>
       <div class="hg"><span class="hl">Time</span><span class="mono" id="time">00:00</span></div>
       <div class="hg"><button id="mutebtn" aria-label="Sound">SND</button><button id="pausebtn" aria-label="Pause"><i></i></button></div>
@@ -553,6 +572,7 @@ body.touch.titling #touch { display: none; }   /* no título, os botões de toqu
         <div class="hg"><span class="hl">Lives</span><span class="mono" id="mhLives">×5</span></div>
         <div class="hg"><span class="hl">Orbs</span><span class="mono" id="mhOrbs">000</span></div>
         <div class="hg"><span class="hl">Fluency</span><span class="mono" id="mhFlu">0%</span></div>
+        <div class="hg" id="mhArmBox" style="display:none" title="Q · SELECT · toque: troca a arma"><span class="hl">Power</span><button class="mbtn" id="mhArm" aria-label="Power" style="width:auto;padding:0 8px;font:600 9px var(--f-display);letter-spacing:.14em">—</button></div>
         <div class="hg" id="mhHeartBox" style="display:none"><span class="hl">Heart</span><span style="position:relative;display:block;width:12px;height:12px"><i id="mhHeart" style="width:12px;height:12px;transform:rotate(45deg);display:block;box-shadow:0 0 10px rgba(217,70,239,.6)"></i><i id="mhNeedle" style="display:none;position:absolute;left:-5px;top:5px;width:22px;height:2px;border-radius:1px;background:linear-gradient(90deg,#22d3ee,#fff,#f0abfc);box-shadow:0 0 6px #d946ef;transform:rotate(-12deg)"></i></span></div>
         <div class="hg"><button class="mbtn" id="mhMute" aria-label="Sound">SND</button><button class="mbtn" id="mhPause" aria-label="Pause"><i></i></button></div>
       </div>
@@ -630,8 +650,9 @@ body.touch.titling #touch { display: none; }   /* no título, os botões de toqu
         <div><b>SHIFT</b>run · carry</div><div><b>↓</b>crouch</div><div><b>↑</b>open door · aim</div>
         <div><b>Q</b>drop item</div><div><b>H</b>hint</div><div><b>C</b>echo pulse</div>
         <div><b>F</b>shot · hold: laser</div><div><b>V</b>say it out loud</div><div><b>M</b>sound · <b>P</b>pause</div>
+        <div><b>E</b>hook (castle) · <b>↑↓</b>rope</div>
       </div>
-      <div id="padline">GAMEPAD · A JUMP · B SPIN · X RUN · Y RUN (SHOT, IF YOU HAVE IT · HOLD = LASER CHARGE) · LB ECHO · START PAUSE</div>
+      <div id="padline">GAMEPAD · A JUMP · B SPIN · X RUN · Y RUN (SHOT, IF YOU HAVE IT · HOLD = LASER CHARGE) · LB ECHO · RB HOOK (CASTLE) · START PAUSE</div>
       <div class="touchline">TOUCH · DRAG ON THE PAD TO MOVE AND AIM IN 8 DIRECTIONS · DOUBLE-TAP A SIDE TO RUN</div>
       <button class="btn small" data-act="back">BACK</button>
     </div>
@@ -679,7 +700,7 @@ body.touch.titling #touch { display: none; }   /* no título, os botões de toqu
   </div>
   <div class="tc" id="tcr">
     <div class="tb wide" data-k="run">RUN</div>
-    <div class="col"><div class="tb wide" data-k="shot" id="tbshot" style="display:none">SHOT</div><div class="tb wide" data-k="ping" id="tbping" style="display:none">ECHO</div><div class="tb wide" data-k="spin">SPIN</div><div class="tb wide" data-k="jump">JUMP</div></div>
+    <div class="col"><div class="tb wide" data-k="hook" id="tbhook" style="display:none">HOOK</div><div class="tb wide" data-k="shot" id="tbshot" style="display:none">SHOT</div><div class="tb wide" data-k="ping" id="tbping" style="display:none">ECHO</div><div class="tb wide" data-k="spin">SPIN</div><div class="tb wide" data-k="jump">JUMP</div></div>
   </div>
   <div class="tb wide" id="tbopen" data-k="up">OPEN</div>
 </div>

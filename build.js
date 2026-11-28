@@ -19,6 +19,7 @@ const PARTS = [
   '14_level_palace.js', // TO BE PALACE (a saída secreta da 1-1)
   '16_level_1-3.js',    // fase 1-3 · WHERE IS IT? (os telhados da cidade)
   '18_level_fort.js',   // O FORTE DE FERRO · CAN YOU? (as pedras da lei)
+  '19_level_castle.js', // O CASTELO DO REI DO SILÊNCIO · ASK! (a 4ª Lei: toda pergunta pede uma resposta)
   '20_audio.js',        // efeitos, música em camadas, voz e reconhecimento de fala
   '30_input_render.js', // teclado, toque, escala e cache de brilhos
   '40_world.js',        // tiles, blocos, colisão, fundo em parallax e partículas
@@ -39,6 +40,10 @@ const PARTS = [
   '84_testmode.js',     // o modo teste escondido (T ou 5 toques no título): pular para qualquer fase e trecho
   '86_fort.js',         // o Forte: as leis, esmagadores, olhos de ferro, ferro derretido, morcegos, FIRE/HAMMER/CLOCK, o fundo
   '88_fort2.js',        // o Forte: o Guardião de Ferro, a cena da lei quebrada e o Selo da Lei (pulo duplo)
+  '90_castle.js',       // o Castelo: a 4ª Lei, o Gancho da Pergunta, a ponte levadiça, a frase de pedra, as portas e o mímico
+  '92_castle2.js',      // o Castelo: a Galeria dos Retratos (WHERE IS THE KEY?: escutar) e a Biblioteca do Silêncio (mariposas de papel)
+  '94_castle3.js',
+  '96_castle4.js',      // o Castelo: o fim do Mundo 1 (HELLO, a cena, a história do Rei, a Chama da Fênix, o caderno, WORLD 1 CLEAR)      // o Castelo: a Sala das Lembranças (YES/NO), o ESPELHO, o BUMERANGUE e o REI DO SILÊNCIO
   '99_boot.js',         // API de teste no console e partida
 ];
 

@@ -475,7 +475,8 @@ const SealPanel = {
 /* ---------- o PULO DUPLO do selo (do Forte em diante): no ar, o pulo de novo ---------- */
 const Seal = {
   ok() {
-    return !!(World.level && World.level.seal) && (Save.data.heart.seal | 0) > 0 && !P.usedDouble && !P.onGround && !P.form && !P.held && !P.dead && Fort.jumpK() === 1;
+    // do Forte em diante; e em qualquer fase já concluída (quem volta para uma fase volta com tudo o que conquistou)
+    return !!(World.level && (World.level.seal || Save.data.cleared[World.level.id])) && (Save.data.heart.seal | 0) > 0 && !P.usedDouble && !P.onGround && !P.form && !P.held && !P.dead && Fort.jumpK() === 1;
   },
   jump() {
     const lv = Math.min(FORT.seal.tiers.length, Save.data.heart.seal | 0), k = FORT.seal.tiers[lv - 1].k;
