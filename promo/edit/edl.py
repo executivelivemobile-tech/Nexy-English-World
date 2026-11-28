@@ -38,7 +38,7 @@ def head(lines, t0, t1, anim='pop'):
         z = zones(layout, W, H)
         im = fit(lambda s: text_img(lines, 'head', s), z['headsize'], z['headw'])
         place(c, im, z['head'][0], z['head'][1], t, t0, t1, anim)
-    return dict(t0=t0, t1=t1, draw=draw)
+    return dict(t0=t0, t1=t1, draw=draw, kind='head', what=' / '.join(lines))
 
 
 def sent(tokens, pill, gloss, t0, t1, gloss_at=None, high=None):
@@ -56,7 +56,7 @@ def sent(tokens, pill, gloss, t0, t1, gloss_at=None, high=None):
         if gloss:
             g = fit(lambda s: text_img([gloss], 'body', s, color=(240, 236, 248), hl=MAG_GLOW, shadow=0.9), z['glosssize'], z['sentw'])
             place(c, g, gx, gy, t, gloss_at or t0 + 0.25, t1, 'rise')
-    return dict(t0=t0, t1=t1, draw=draw)
+    return dict(t0=t0, t1=t1, draw=draw, kind='sent', what=' '.join(tokens))
 
 
 def card(lines, t0, t1):
@@ -64,7 +64,7 @@ def card(lines, t0, t1):
         z = zones(layout, W, H)
         im = fit(lambda s: text_img(lines, 'head', s, gap=1.12), z['cardsize'], z['cardw'])
         place(c, im, z['card'][0], z['card'][1], t, t0, t1, 'slam')
-    return dict(t0=t0, t1=t1, draw=draw)
+    return dict(t0=t0, t1=t1, draw=draw, kind='card', what=' / '.join(lines))
 
 
 def end(t0, t1):

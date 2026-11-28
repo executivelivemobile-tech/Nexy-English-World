@@ -19,8 +19,8 @@ def big(txt, t0, t1, color=CY):
     """Número da contagem, enorme, no meio da janela do jogo."""
     def draw(c, t, W, H, layout):
         z = zones(layout, W, H)
-        im = text_img([txt], 'en', 300, color=WHITE, glow=color, shadow=0.8)
-        place(c, im, W / 2, z['card'][1] + 40, t, t0, t1, 'slam')
+        im = text_img([txt], 'en', 230, color=WHITE, glow=color, shadow=0.8)
+        place(c, im, W / 2, z['sent'][1] + 70, t, t0, t1, 'slam')     # no chão da cena: a pergunta fica à vista
     return dict(t0=t0, t1=t1, draw=draw)
 
 
@@ -45,9 +45,10 @@ def video(hook, quiz, reveal, beats, comment, voices=(), hook_voice=None):
     tx.append(head(hook['text'], 0.0, 1.55, 'none'))
     fx.flash(0.12, 0.2, WHITE, 0.45); fx.shake(0.12, 0.45, 30)
     # 2. desafio: congela, conta, e a resposta real no painel
-    sh.append(Shot(1.6, 3.6, quiz['clip'], quiz['freeze'], keys=P0(3.6), speed=0.0))
+    qcam = quiz.get('cam') or dict(keys=P0(3.6))       # congela a cena ANTES do painel (sem entregar a resposta)
+    sh.append(Shot(1.6, 3.6, quiz['clip'], quiz['freeze'], speed=0.0, **qcam))
     tx.append(head(quiz['text'], 1.6, 5.15))
-    tx.append(head(['RESPONDA *ANTES DELA*...'], 5.2, 6.35, 'slam'))
+    tx.append(head(['A RESPOSTA *DELA*:'], 5.2, 6.35, 'slam'))
     for i, n in enumerate('321'):
         tx.append(big(n, 2.8 + i * 0.8, 3.55 + i * 0.8, [CY, MAG, WHITE][i]))
     sh.append(Shot(5.2, 1.2, quiz['clip'], quiz['answer'], keys=P0(1.2)))
@@ -106,7 +107,7 @@ PANEL = lambda d=1.6: dict(cam=dict(keys=P0(d)))
 def v_1_1(layout):
     return video(
         hook=dict(clip='hello_birth', src=0.0, cam=dict(cam='follow', zoom=1.35, yoff=-120, lead=150), text=['ESSA PORTA SÓ ABRE', 'COM *UMA PALAVRA*.']),
-        quiz=dict(clip='hello_birth', freeze=1.6, answer=1.9, text=['QUAL É A PALAVRA?', 'PENSA RÁPIDO!']),
+        quiz=dict(clip='hello_birth', freeze=0.9, answer=1.9, cam=dict(cam='follow', zoom=1.35, yoff=-150, lead=180), text=['QUAL É A PALAVRA?', 'PENSA RÁPIDO!']),
         reveal=dict(clip='hello_birth', src=6.2, cam=J(0, 1.3, yoff=-100), text=['HELLO!', '*E NASCEU UMA AMIGA.*'], sent=(['HELLO!'], 'HELLO!', 'HELLO = *OLÁ*')),
         beats=[
             dict(clip='one_key', src=2.3, **PANEL(), text=['WHAT IS THIS?', 'O QUE É ISSO?']),
@@ -130,7 +131,7 @@ def v_1_1(layout):
 def v_1_2(layout):
     return video(
         hook=dict(clip='two_door1', src=0.0, cam=dict(cam='follow', zoom=1.3, yoff=-140, lead=200), text=['A PORTA PERGUNTOU:', '*WHO ARE YOU?*']),
-                quiz=dict(clip='two_door1', freeze=1.3, answer=1.4, text=['VOCÊ SABERIA', '*RESPONDER?*'], voice='WHO ARE YOU?'),
+                quiz=dict(clip='two_door1', freeze=0.9, answer=1.4, cam=dict(cam='follow', zoom=1.35, yoff=-150, lead=150), text=['VOCÊ SABERIA', '*RESPONDER?*'], voice='WHO ARE YOU?'),
         reveal=dict(clip='two_door1', src=3.6, cam=J(300, 1.15), text=['ELA DISSE', '*QUEM ELA É.*'], sent=(['I', 'AM', 'NEXY.'], 'NEXY.', 'I AM = *EU SOU*')),
         beats=[
             dict(clip='two_giants', src=2.3, **PANEL(), text=['GIGANTES', '*NO CAMINHO?*']),
@@ -151,7 +152,7 @@ def v_1_2(layout):
 def v_palace(layout):
     return video(
         hook=dict(clip='palace_bridge', src=0.0, cam=dict(cam='follow', zoom=1.0, lead=500, bright=1.35), text=['A PONTE', '*SUMIU.*']),
-                quiz=dict(clip='palace_bridge', freeze=1.3, answer=2.2, text=['O QUE *ERA* AQUI?', 'RESPONDE NO PASSADO!'], voice='WHAT WAS HERE?'),
+                quiz=dict(clip='palace_bridge', freeze=0.9, answer=2.2, cam=dict(cam='follow', zoom=1.3, yoff=-150, lead=200, bright=1.35), text=['O QUE *ERA* AQUI?', 'RESPONDE NO PASSADO!'], voice='WHAT WAS HERE?'),
         reveal=dict(clip='palace_bridge', src=4.6, cam=dict(keys=[(0, 1880, SY / 2, 1.0), (3.2, 1950, SY / 2, 1.1)], bright=1.35), text=['*O PASSADO VOLTOU.*'],
                     sent=(['IT', 'WAS', 'A', 'BRIDGE.'], 'WAS', 'WAS = *ERA*'), high=True),
         beats=[
@@ -177,8 +178,8 @@ def v_1_3(layout):
             dict(clip='city_laser', src=2.4, **PANEL(), text=['UM LASER', '*NO CAMINHO?*']),
             dict(clip='city_laser', src=4.3, dur=3.2, **J(500, 1.0), text=['*BLOQUEIA COM A CAIXA.*'], sent=(['THE', 'BOX', 'IS', 'IN FRONT OF', 'THE', 'LASER.'], 'IN FRONT OF', 'IN FRONT OF = *NA FRENTE*')),
             dict(clip='city_laser', src=6.0, **J(300, 1.1)),
-            dict(clip='sentinel', src=6.6, dur=0.8, **PANEL(0.8), text=['E O CHEFE?'], tdur=0.8),
-            dict(clip='sentinel', src=8.5, dur=0.8, **J(560, 1.0), sent=(['IT', 'IS', 'NEXT TO', 'THE', 'SHIELD.'], 'NEXT TO', 'NEXT TO = *AO LADO*'), sdur=4.8),
+            dict(clip='sentinel', src=6.6, dur=0.8, **PANEL(0.8), text=['E O CHEFE?'], tdur=1.6),
+            dict(clip='sentinel', src=8.5, dur=0.8, **J(560, 1.0), sent=(['IT', 'IS', 'NEXT TO', 'THE', 'SHIELD.'], 'NEXT TO', 'NEXT TO = *AO LADO*'), sdur=4.0),
             dict(clip='sentinel', src=10.0, dur=3.2, **J(260, 1.1), text=['*O INGLÊS É A ARMA.*'], hit=1.2),
             dict(clip='fort_hook', src=1.1, **dict(cam=dict(keys=[(0, 1400, 1080, 1.5), (1.6, 1400, 1060, 1.6)])), text=['PRÓXIMA FASE:', '*AS PEDRAS FAZEM AS LEIS.*'], hit=0.25),
         ],
@@ -190,7 +191,7 @@ def v_1_3(layout):
 def v_fort(layout):
     return video(
         hook=dict(clip='fort_stones', src=0.0, cam=dict(cam='follow', zoom=1.0, lead=600), text=['AQUI, AS PEDRAS', '*FAZEM AS LEIS.*']),
-        quiz=dict(clip='fort_stones', freeze=1.3, answer=1.4, text=['COMO FAZER ELAS', '*PARAREM DE CAIR?*'], voice='THE STONES CAN FALL.'),
+        quiz=dict(clip='fort_stones', freeze=0.9, answer=1.4, cam=dict(cam='follow', zoom=1.35, yoff=-150, lead=150), text=['COMO FAZER ELAS', '*PARAREM DE CAIR?*'], voice='THE STONES CAN FALL.'),
         reveal=dict(clip='fort_stones', src=3.8, cam=J(400, 1.05), text=['*A LEI MUDOU.*'], sent=(['THE', 'STONES', "CAN'T", 'FALL.'], "CAN'T", "CAN'T = *NÃO PODEM*")),
         beats=[
             dict(clip='fort_stones', src=7.0, **J(300, 1.05)),
