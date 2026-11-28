@@ -255,6 +255,7 @@ const UI = {
     $('mutebtn').addEventListener('click', () => Game.toggleMute());
     $('mhPause').addEventListener('click', () => { if (Game.state === 'map') Game.pause(); else if (Game.state === 'pause') Game.resume(); });
     $('mhMute').addEventListener('click', () => Game.toggleMute());
+    $('mhArm').addEventListener('click', e => { e.stopPropagation(); if (Game.state === 'map') WorldMap.cycleArm(); });
     // no mapa, tocar/clicar numa fase anda até ela; tocar na fase atual entra
     $('game').addEventListener('pointerdown', e => {
       if (Prologue.active) { const st = $('stage').getBoundingClientRect(), k = st.width / CFG.VIEW_W; Prologue.tap((e.clientX - st.left) / k, (e.clientY - st.top) / k); return; }
@@ -443,7 +444,7 @@ const UI = {
       // os poderes dos blocos (1-3): o nome em inglês, como pegar e como usar
       for (const k of ['laser', 'wings', 'star']) {
         const D = POWERS[k], got = !!S.met[k];
-        card(D.word, got ? D.pt + (k === 'laser' ? ' · ' + (pad ? 'Y' : 'F') + ' (ou SHOT no toque)' : k === 'wings' ? ' · segure o pulo' : '') : '', got ? 'POWER · FROM A BLOCK · LOST WHEN HIT' : 'LOCKED · WORLD 1-3',
+        card(D.word, got ? D.pt + (k === 'laser' ? ' · ' + (pad ? 'Y' : 'F') + ' (ou SHOT no toque)' : k === 'wings' ? ' · segure o pulo' : '') : '', got ? (k === 'star' ? 'POWER · FROM A BLOCK · 9 SECONDS' : 'POWER · IN THE ARSENAL (MAP: ' + (pad ? 'SELECT' : 'Q') + ') · LOST WHEN HIT') : 'LOCKED · WORLD 1-3',
           got ? D.info : '', D.say.replace('!', ''), !got, false, P0);
       }
       const cp = S.heart.compass | 0, C = CITY.compass[Math.max(0, cp - 1)];
@@ -452,7 +453,7 @@ const UI = {
       // os poderes do Forte e o Selo da Lei (o pulo duplo)
       for (const k of ['fire', 'hammer', 'clock']) {
         const D = POWERS[k], got = !!S.met[k];
-        card(D.word, got ? D.pt + ' · ' + (pad ? 'Y' : 'F') + ' (ou SHOT no toque)' : '', got ? 'POWER · FROM A BLOCK · LOST WHEN HIT' : 'LOCKED · THE FORTRESS', got ? D.info : '', D.say.replace('!', ''), !got, false, P0);
+        card(D.word, got ? D.pt + ' · ' + (pad ? 'Y' : 'F') + ' (ou SHOT no toque)' : '', got ? 'POWER · IN THE ARSENAL (MAP: ' + (pad ? 'SELECT' : 'Q') + ') · LOST WHEN HIT' : 'LOCKED · THE FORTRESS', got ? D.info : '', D.say.replace('!', ''), !got, false, P0);
       }
       const sl = S.heart.seal | 0, SL = FORT.seal.tiers[Math.max(0, sl - 1)];
       card(SL.name, sl ? SL.pt : '', sl ? 'POWER · LEVEL ' + sl + ' OF ' + FORT.seal.tiers.length : 'LOCKED · THE FORTRESS',
@@ -569,6 +570,16 @@ const Game = {
     if (typeof Castle !== 'undefined') { CastleIntro.active = false; Castle.reset(); }
     this.card = false; this.goldNew = false;
   },
+  /* ---------- o ARSENAL: as armas dos blocos ficam com a Nexy ----------
+     Todo poder de bloco que a Nexy já pegou fica no arsenal (Save.data.met). Ela entra em cada fase com a arma que tinha
+     no fim da última fase (ou a que escolher no mapa, com Q / SELECT / toque no POWER do mapa). Levou um golpe: perde a
+     arma até o fim da tentativa; morreu ou entrou de novo: volta com ela. A STAR não entra (é de alguns segundos). */
+  ARSENAL: ['laser', 'wings', 'fire', 'hammer', 'clock'],
+  arsenal() { return this.ARSENAL.filter(k => Save.data.met[k] && POWERS[k]); },
+  equipPower() {
+    const k = Save.data.equip;
+    if (k && this.arsenal().includes(k) && !P.power) P.power = k;
+  },
   // tamanho da barra de palavras: cresce nas fases com mais vocabulário (LEVELS[id].barMax)
   barMax() { return (World.level && World.level.barMax) || CFG.WORD_BAR_MAX; },
   // cena ativa (Coração, nascimento do Echo, chegada): todas têm a mesma interface
@@ -587,7 +598,7 @@ const Game = {
       Ents.spawn(s.type, o);
     }
     Spawns.reset();
-    P.reset(World.start.x, World.start.y); Echo.reset(); Cam.snap();
+    P.reset(World.start.x, World.start.y); Echo.reset(); Cam.snap(); this.equipPower();   // a arma do arsenal entra junto
     this.echoBorn = !Object.values(LEVELS[id].doors).some(d => d.birth === 'echo'); Echo.hidden = !this.echoBorn;
     UI.setLetters(LEVELS[id].masterWord); UI.renderBar(); UI.last = {};
   },
@@ -674,6 +685,7 @@ const Game = {
     switch (this.state) {
       case 'map':
         if (c === 'Escape' || c === 'KeyP') this.pause();
+        else if (c === 'KeyQ') WorldMap.cycleArm();   // o arsenal: troca a arma com que a Nexy entra nas fases
         else WorldMap.key(c);
         break;
       case 'play':
@@ -913,7 +925,7 @@ const Game = {
       return;
     }
     const cp = this.checkpoint || World.start;
-    P.reset(cp.x, cp.y); Spawns.reset(); Echo.reset(); Echo.hidden = !this.echoBorn; Cam.snap(); Music.normal(); EchoShot.refill(); EchoShot.bolts = []; Power.respawn(); Fort.respawn(); Castle.respawn();
+    P.reset(cp.x, cp.y); Spawns.reset(); Echo.reset(); Echo.hidden = !this.echoBorn; Cam.snap(); Music.normal(); EchoShot.refill(); EchoShot.bolts = []; Power.respawn(); Fort.respawn(); Castle.respawn(); this.equipPower();
   },
   finish(exit, bonus) {
     if (this.state !== 'play') return;
@@ -923,6 +935,7 @@ const Game = {
     const S = Save.data, id = World.level.id, mw = World.level.masterWord, ex = S.exits[id] || (S.exits[id] = {});
     const newPath = !ex[exit];
     ex[exit] = true; S.cleared[id] = true; S.map.at = id;
+    if (P.power && this.ARSENAL.includes(P.power)) S.equip = P.power;   // a arma que ela tinha no fim vai com ela
     const best = S.letters[id] || (S.letters[id] = mw.split('').map(() => false));
     this.letters.forEach((v, i) => { if (v) best[i] = true; });
     const all = this.letters.every(Boolean);

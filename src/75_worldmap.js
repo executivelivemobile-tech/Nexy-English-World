@@ -163,6 +163,14 @@ const WorldMap = {
   key(code) {
     if (code === 'Enter' || code === 'NumpadEnter') this.tryEnter();
   },
+  // o arsenal: a próxima arma (ou nenhuma); a Nexy entra nas fases com ela
+  cycleArm() {
+    const list = [null].concat(Game.arsenal()); if (list.length < 2) { SFX.thud(); return; }
+    const i = list.indexOf(Save.data.equip); Save.data.equip = list[(i + 1) % list.length]; Save.write(); SFX.select();
+    UI.msg(Save.data.equip ? 'POWER · ' + POWERS[Save.data.equip].word : 'NO POWER', 1400);
+    if (Save.data.equip) Voice.say(POWERS[Save.data.equip].say, 'echo', { cut: true });
+    this.refreshHud();
+  },
   tryEnter() {
     if (this.walk || this.reveal.length || Transition.active) return;
     const id = this.at;
@@ -179,6 +187,8 @@ const WorldMap = {
   refreshHud(moving) {
     const S = Save.data, n = this.node(this.at), id = this.at;
     $('mhWorld').textContent = 'WORLD ' + this.world + ' · ' + this.W.name;
+    const arms = Game.arsenal(); $('mhArmBox').style.display = arms.length ? '' : 'none';
+    $('mhArm').textContent = S.equip && arms.includes(S.equip) ? POWERS[S.equip].word : '—';
     $('mhLives').textContent = '×' + Game.lives; $('mhOrbs').textContent = String(Game.orbs).padStart(3, '0');
     const hb = S.heart && S.heart.best != null ? S.heart.best : -1, ring = !!(S.heart && S.heart.ring), cp = (S.heart && S.heart.compass) | 0;
     $('mhHeartBox').style.display = hb >= 0 || ring || cp ? '' : 'none';

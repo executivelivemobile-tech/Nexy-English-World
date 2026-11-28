@@ -77,7 +77,7 @@ const Input = {
     }
     // botões de sistema
     if (pressed('start')) key(Game.state === 'title' ? 'Enter' : 'Escape');
-    if (pressed('select') && Game.state === 'play') key('KeyQ');
+    if (pressed('select') && (Game.state === 'play' || Game.state === 'map')) key('KeyQ');
     if (pressed('lb') && Game.state === 'play') key('KeyC');
     if (pressed('y') && Game.state === 'play' && shotOn) key('KeyF');
     if (pressed('rb') && Game.state === 'play' && hookOn) this.edge('hook');

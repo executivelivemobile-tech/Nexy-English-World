@@ -680,6 +680,7 @@ const Save = {
       flags: { palaces: { toBe: false } },
       assist: { slow: false, safeFall: false, freeHints: false, subtitles: false, voice: false, classic: false },
       muted: false, voiceURI: null,
+      equip: null,   // o ARSENAL: a arma com que a Nexy entra nas fases (a que ela tinha no fim da última fase, ou a escolhida no mapa)
       legal: null,   // aceite dos termos: { v: versão (LEGAL.v), at: data ISO }
     };
   },
@@ -704,7 +705,7 @@ const Save = {
           for (const id in d.exits) if (d.exits[id].normal || d.exits[id].secret) d.cleared[id] = true;
           if (s.flags && s.flags.palaces) Object.assign(d.flags.palaces, s.flags.palaces);
           Object.assign(d.assist, s.assist);
-          d.muted = !!s.muted; d.voiceURI = s.voiceURI || null;
+          d.muted = !!s.muted; d.voiceURI = s.voiceURI || null; d.equip = typeof s.equip === 'string' ? s.equip : null;
           if (s.legal && s.legal.v) d.legal = { v: String(s.legal.v), at: String(s.legal.at || '') };
         }
       }

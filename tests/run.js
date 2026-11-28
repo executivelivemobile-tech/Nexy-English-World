@@ -2870,6 +2870,48 @@ test('Castelo: na 1ª visita a chegada mostra a tabela (o verbo pula para a fren
   expect(!r.after.on && r.after.state === 'play' && r.after.met && !r.again, `termina, guarda e não volta (${JSON.stringify(r)})`);
 }, LC);
 
+test('Arsenal: a arma que a Nexy tinha no fim da fase vai junto para a próxima (e para as já concluídas); no mapa, Q troca a arma (ou nenhuma); levou golpe, perde até o fim da tentativa; morreu, volta com ela; nas fases já concluídas o pulo duplo do Selo também vale', async ({ browser }) => {
+  const { ctx, page, errors } = await openGame(browser, { level: 'fortress' });
+  const r = await page.evaluate(() => {
+    const G = NEXY.Game, S = NEXY.Save.data, out = {};
+    out.none = G.arsenal().length === 0 && !P.power;
+    S.met.laser = true; S.met.hammer = true; S.heart.seal = 1;
+    P.power = 'hammer'; G.finish('normal', 0); out.equip = S.equip;
+    G.enterLevel('castle'); G.echoBorn = true; out.castle = P.power;
+    P.invuln = 0; P.aura = false; P.hurt(); out.hit = P.power; P.invuln = 0; P.die(); for (let i = 0; i < 200 && P.dead; i++) H.step(1); out.respawn = P.power;
+    G.toMap(); out.hud0 = document.getElementById('mhArm').textContent;
+    WorldMap.cycleArm(); out.c1 = S.equip; WorldMap.cycleArm(); out.c2 = S.equip; out.hud = document.getElementById('mhArm').textContent;
+    // uma fase aprovada, já concluída: entra com o LASER e o pulo duplo vale
+    S.cleared['1-1'] = true; G.enterLevel('1-1'); G.echoBorn = true; Echo.hidden = false; out.old = P.power;
+    H.tp(8, 19, 999); H.set(['jump']); H.press('jump'); H.step(18); H.set([]); H.step(2); const v0 = P.vy; H.set(['jump']); H.press('jump'); H.step(1); out.dbl = P.vy < v0 - 200;
+    // a 1-2 ainda não concluída: o pulo duplo não vale (a primeira vez é como a fase foi desenhada)
+    G.enterLevel('1-2'); G.echoBorn = true; H.tp(6, 29, 999); H.set(['jump']); H.press('jump'); H.step(18); H.set([]); H.step(2); const v1 = P.vy; H.set(['jump']); H.press('jump'); H.step(1); out.first = P.vy < v1 - 200;
+    return out;
+  });
+  expect(r.none, 'sem arsenal, nada muda');
+  expect(r.equip === 'hammer' && r.castle === 'hammer', `o martelo do fim do Forte entra no castelo (${JSON.stringify(r)})`);
+  expect(r.hit === null && r.respawn === 'hammer', `golpe perde; morrer volta com ele (${JSON.stringify(r)})`);
+  expect(r.hud0 === 'HAMMER' && r.c1 === null && r.c2 === 'laser' && r.hud === 'LASER', `no mapa Q troca (${JSON.stringify(r)})`);
+  expect(r.old === 'laser' && r.dbl, `fase concluída: a arma e o pulo duplo (${JSON.stringify(r)})`);
+  expect(!r.first, `fase ainda não concluída: sem pulo duplo (${JSON.stringify(r)})`);
+  if (errors.length) throw new Error(errors.join('; '));
+  await ctx.close();
+}, { ownPages: true });
+
+test('Castelo: os poderes dos blocos — WINGS no pátio, LASER no salão, HAMMER na galeria, CLOCK na biblioteca (as mariposas param no ar e o tempo volta) e a STAR escondida', async ({ page }) => {
+  await page.evaluate(HELPC);
+  const r = await page.evaluate(() => {
+    const out = {}, got = (c, r) => { HC.hit(c, r); H.step(80); return P.power; };
+    out.wings = got(44, 26); out.laser = got(91, 20); out.hammer = got(167, 20); out.clock = got(217, 20);
+    const m = Ents.list.find(e => e.type === 'moth'); if (m) { m.state = 'chase'; m.x = P.cx + 60; m.y = P.y; }
+    Power.press(); out.frozen = Fort.freezeT > 0 && (!m || m.frozen > 0); H.step(400); out.back = Fort.freezeT === 0;
+    out.star = NEXY.World.blocks.get(20 * NEXY.World.w + 184).kind === 'invisible';
+    return out;
+  });
+  expect(r.wings === 'wings' && r.laser === 'laser' && r.hammer === 'hammer' && r.clock === 'clock', `os blocos (${JSON.stringify(r)})`);
+  expect(r.frozen && r.back && r.star, `o CLOCK para e volta; a STAR está escondida (${JSON.stringify(r)})`);
+}, LC);
+
 test('index.html está em dia com src/', async () => {
   execFileSync(process.execPath, [path.join(__dirname, '..', 'build.js'), '--check'], { stdio: 'pipe' });
 }, { ownPages: true });

@@ -338,6 +338,8 @@ pula direto para a próxima argola**, o pulo solta (com impulso; o pulo duplo do
 - **As coisas têm etiqueta com o nome** (CLOCK, TABLE, LAMP, STATUES): imagem e palavra juntas antes de a resposta vir.
 - **Erro com retorno, sem castigo**: YOU ARE A DOOR? deixa a porta calada e a Echo lembra que em inglês o verbo vai
   para a frente; IS YOU A DOOR? ("com YOU, ARE"); ARE I A DOOR? faz a porta responder **NO! YOU ARE NEXY!**
+- **Poderes no castelo**: WINGS no pátio, LASER no salão das portas, HAMMER na galeria, CLOCK na biblioteca (as
+  mariposas param no ar) e a STAR escondida na galeria (bloco invisível: o pulso mostra).
 - **O vento** da ponte levadiça: a cada 7 s uma rajada empurra para trás (a chuva entorta antes, com um assobio).
 - **Criatura nova: o MÍMICO**, a porta que mentia. Pula atrás da Nexy de boca aberta; o pisão fecha a boca dele por um
   instante, o segundo pisão (ou um giro) o quebra. Quem presta atenção percebe: os mímicos respiram de leve, e no clarão
@@ -349,6 +351,17 @@ pula direto para a próxima argola**, o pulo solta (com impulso; o pulo duplo do
 - **O que vem nas próximas entregas**: a Torre e a Sala das Lembranças (um jogo de dedução só com YES/NO), o **Rei do Silêncio** (três rodadas:
   ARE YOU BIG? · WHERE ARE YOU? · WHO ARE YOU?), a leitura da história do Rei, a **Chama da Fênix** no Coração e o fim do
   Mundo 1 (a cidade acende).
+
+## O arsenal: a Nexy volta para as fases com tudo o que conquistou
+
+- **As armas dos blocos ficam com ela.** Todo poder que a Nexy já pegou num bloco (LASER, WINGS, FIRE, HAMMER, CLOCK)
+  entra no **arsenal**. Ela entra em cada fase com a arma que tinha **no fim da última fase**; no mapa, **Q** (SELECT no
+  controle, ou um toque no POWER do mapa) troca a arma, ou deixa sem nenhuma. Levou um golpe: perde a arma até o fim da
+  tentativa (como sempre). Morreu ou entrou de novo: volta com ela. A STAR não entra (são só alguns segundos).
+- **As melhorias valem nas fases já concluídas.** A primeira vez em cada fase é como ela foi desenhada; depois de
+  concluída, a Nexy volta com tudo: o pulo duplo do Selo da Lei passa a valer também na 1-1, na 1-2, no palácio e na
+  1-3 (o Coração, a Bússola e o tiro da Echo já valiam em todo lugar).
+- Rejogar uma fase é **revisão espaçada**: as palavras dela voltam, agora com outras ferramentas.
 
 ## A Echo: a primeira ferramenta (nasce na 1-1)
 

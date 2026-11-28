@@ -38,6 +38,12 @@ Leia isto antes de mexer. O README é para pessoas; este arquivo é o mapa de tr
   aponta a prova no texto, errar sem punição no básico, produção em 1ª pessoa (personalização), tradução só sob
   pedido (tecla H).
 - Paleta: preto, vidro, **só magenta (jogador/recompensa) e ciano (sistema/ambiente)**; brilhos pré-renderizados.
+- **Arsenal (pedido do dono)**: a Nexy volta para as fases com o que conquistou. Armas dos blocos (`Game.ARSENAL`:
+  laser, wings, fire, hammer, clock; a STAR não) ficam no arsenal quando pegas (`Save.data.met[k]`); `Save.data.equip` é a
+  arma com que ela entra (`Game.equipPower` em `loadLevel` e `respawn`; `finish` grava a que ela tinha no fim); no mapa,
+  Q / SELECT / toque em `#mhArm` (`WorldMap.cycleArm`) troca. Golpe perde a arma até a próxima tentativa. As melhorias
+  valem nas fases já concluídas (`Seal.ok` aceita `Save.data.cleared[id]`): a primeira vez é como a fase foi desenhada.
+  O `Fort.freezeT` (CLOCK) agora conta em qualquer fase.
 - Futuro: depois do jogo inteiro, app Android (Google Play). Mantenha tudo pensado para toque e offline.
 - Preferências já dadas: sem voz em combos e nomes de criaturas; correr com toque duplo na seta (janela medida da
   soltura); quique alto com janela antes/depois (só no ar); blocos-fantasma dependem da barra, não do Grimório.
@@ -318,6 +324,8 @@ confortáveis = 3 linhas (96 px). Gigante = 44×92 px e quebra `X` (vidro rachad
   WHERE THE BOOK IS; resolvida dá a letra E (`letter: 4`) e o "?" de argola em c276 L12); borda direita c275-299 (topo
   L16), checkpoint c278, a porta da torre fechada (c291). Outro caminho: argolas c266 L11 e c272 L10.
 - Letras: V O I estão no mapa; C e E saem durante a fase (`extraLetters: 2`; a letra com `seek` voa até a Nexy).
+- Poderes no castelo: WINGS `%` c44 L26, LASER `&` c91 L20, HAMMER `$` c167 L20, CLOCK `(` c217 L20, STAR `)` (invisível,
+  segredo `castle-star`) c184 L20. Os dois poderes NOVOS do castelo vêm na entrega 3 (MIRROR e BOOMERANG).
 - Vozes: as falas novas (74) já estão em `tools/voice/lines.json`/`chunks.json`; o conector ElevenLabs não estava nesta
   sessão, então elas saem na voz do aparelho (o que só usa palavras gravadas sai na voz das portas, palavra por palavra:
   YES, YOU CAN · YES, I AM · NO, I AM NOT · IS IT A BRIDGE).

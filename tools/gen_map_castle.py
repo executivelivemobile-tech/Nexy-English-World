@@ -33,6 +33,7 @@ orbs(28, [6, 9, 12]); orbs(10, [33, 34, 35, 36])
 # ---------------- O PÁTIO (38-60): a escada de palavras IT IS A BRIDGE → IS IT A BRIDGE? ----------------
 fill(38, 60, 30, 35, '#')
 put(40, 29, 'F')
+put(44, 26, '%')                          # WINGS (planar: ajuda nas argolas do outro caminho)
 # a frase de pedra: 4 pedras de 3 colunas (c49-60) em escada (linhas 27, 26, 25, 24) até o terraço (linha 24).
 # Na ordem da frase são fantasmas; a Nexy anda embaixo delas e puxa (gancho) a pedra que está sobre a cabeça.
 put(49, 27, 'w')
@@ -50,6 +51,7 @@ fill(76, 77, 10, 19, '#')                 # a parede da fachada (a entrada: linh
 orbs(23, [65, 67, 69, 71])
 put(79, 23, 'F')
 put(82, 20, 'd'); put(85, 20, 'e'); put(88, 20, 'f')  # ARE, YOU, DOOR
+put(91, 20, '&')                          # LASER (contra os mímicos)
 for x, ch in [(93, '6'), (100, '7'), (107, '8'), (114, '9')]: put(x, 23, ch)   # as quatro portas (uma é de verdade)
 put(104, 11, 'v')                         # morcego
 # outro caminho: argolas no teto até a sacada e a janela alta da parede
@@ -68,6 +70,8 @@ orbs(22, [136, 138, 140, 146, 148])
 put(152, 20, 'g'); put(155, 20, 'h'); put(158, 20, 'j')   # WHERE, WHAT, WHO
 put(162, 23, 'Y')                         # o RETRATO DO GUARDA (ele sabe onde está a chave; o lugar é sorteado a cada visita)
 put(166, 23, 'F')
+put(167, 20, '$')                         # HAMMER (contra os morcegos dos esconderijos errados)
+put(184, 20, ')')                         # a STAR escondida (bloco invisível: o pulso mostra)
 put(171, 23, 'K')                         # o relógio (BEHIND THE CLOCK)
 put(179, 23, 'T')                         # a mesa (UNDER THE TABLE)
 put(187, 14, 'L')                         # a luminária, presa no teto (ON THE LAMP: o gancho a sacode)
@@ -78,6 +82,7 @@ orbs(22, [168, 175, 183, 191, 198]); orbs(12, [185, 186, 188, 189])
 
 # ---------------- D · A BIBLIOTECA DO SILÊNCIO (210-299): WHERE IS THE BOOK? (três puxões) ----------------
 put(212, 23, 'F')
+put(217, 20, '(')                         # CLOCK (o tempo para: as mariposas ficam paradas no ar)
 # estantes (plataformas) até a borda da esquerda (linha 16); as mariposas de papel dormem nelas
 fill(232, 236, 21, 21, '='); fill(240, 244, 18, 18, '='); fill(248, 252, 21, 21, '=')
 fill(254, 262, 16, 23, '#')               # a borda da esquerda (topo na linha 16)

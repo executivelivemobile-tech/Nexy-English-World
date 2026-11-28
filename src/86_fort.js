@@ -54,9 +54,10 @@ const Fort = {
   // morreu: o ferro volta para o fundo; as leis ficam
   respawn() { for (const e of Ents.list) if (e.type === 'molten') Ents.types.molten.calm(e); Warden.respawn(); this.freezeT = 0; },
   update(dt) {
+    // o CLOCK conta em qualquer fase (o poder agora vai junto com a Nexy: arsenal)
+    if (this.freezeT > 0) { this.freezeT -= dt; if (this.freezeT <= 0) { this.freezeT = 0; SFX.unfreeze(); } }
     if (!this.active()) return;
     for (const id in this.laws) { const L = this.laws[id]; L.shake = Math.max(0, L.shake - dt * 1.4); L.glow = Math.max(0, L.glow - dt * 0.5); L.write = Math.max(0, L.write - dt * 0.7); }
-    if (this.freezeT > 0) { this.freezeT -= dt; if (this.freezeT <= 0) { this.freezeT = 0; SFX.unfreeze(); } }
     // A: a primeira lei cai sobre a Nexy (o pulo fica curtinho)
     const J = this.laws.jump;
     if (J && !J.can && !this.flags.boom && this.inZone('jump', P.cx) && !P.dead) {

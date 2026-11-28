@@ -555,6 +555,7 @@ body.touch.titling #touch { display: none; }   /* no título, os botões de toqu
         <div class="hg"><span class="hl">Lives</span><span class="mono" id="mhLives">×5</span></div>
         <div class="hg"><span class="hl">Orbs</span><span class="mono" id="mhOrbs">000</span></div>
         <div class="hg"><span class="hl">Fluency</span><span class="mono" id="mhFlu">0%</span></div>
+        <div class="hg" id="mhArmBox" style="display:none" title="Q · SELECT · toque: troca a arma"><span class="hl">Power</span><button class="mbtn" id="mhArm" aria-label="Power" style="width:auto;padding:0 8px;font:600 9px var(--f-display);letter-spacing:.14em">—</button></div>
         <div class="hg" id="mhHeartBox" style="display:none"><span class="hl">Heart</span><span style="position:relative;display:block;width:12px;height:12px"><i id="mhHeart" style="width:12px;height:12px;transform:rotate(45deg);display:block;box-shadow:0 0 10px rgba(217,70,239,.6)"></i><i id="mhNeedle" style="display:none;position:absolute;left:-5px;top:5px;width:22px;height:2px;border-radius:1px;background:linear-gradient(90deg,#22d3ee,#fff,#f0abfc);box-shadow:0 0 6px #d946ef;transform:rotate(-12deg)"></i></span></div>
         <div class="hg"><button class="mbtn" id="mhMute" aria-label="Sound">SND</button><button class="mbtn" id="mhPause" aria-label="Pause"><i></i></button></div>
       </div>
@@ -1420,6 +1421,7 @@ const Save = {
       flags: { palaces: { toBe: false } },
       assist: { slow: false, safeFall: false, freeHints: false, subtitles: false, voice: false, classic: false },
       muted: false, voiceURI: null,
+      equip: null,   // o ARSENAL: a arma com que a Nexy entra nas fases (a que ela tinha no fim da última fase, ou a escolhida no mapa)
       legal: null,   // aceite dos termos: { v: versão (LEGAL.v), at: data ISO }
     };
   },
@@ -1444,7 +1446,7 @@ const Save = {
           for (const id in d.exits) if (d.exits[id].normal || d.exits[id].secret) d.cleared[id] = true;
           if (s.flags && s.flags.palaces) Object.assign(d.flags.palaces, s.flags.palaces);
           Object.assign(d.assist, s.assist);
-          d.muted = !!s.muted; d.voiceURI = s.voiceURI || null;
+          d.muted = !!s.muted; d.voiceURI = s.voiceURI || null; d.equip = typeof s.equip === 'string' ? s.equip : null;
           if (s.legal && s.legal.v) d.legal = { v: String(s.legal.v), at: String(s.legal.at || '') };
         }
       }
@@ -2397,6 +2399,7 @@ LEVELS.fortress = {
      g h j     blocos WHERE, WHAT, WHO          Y  o retrato do guarda (WHERE IS THE KEY?)   Z  o retrato do Rei jovem (WHO IS HE?)
      K T S     os lugares da chave: o relógio, a mesa, as estátuas (↑ LOOK)      L  a luminária (o gancho a sacode)
      r         a frase de pedra da biblioteca (CASTLE.row2)
+     % & $ (   poderes WINGS, LASER, HAMMER, CLOCK (o bloco volta a encher)      )  a STAR (invisível, segredo)
    As portas usam o mesmo painel (doors.hall); a de verdade é sorteada a cada visita (Castle.realDoor). */
 LEVELS.castle = {
   id: 'castle', world: 1, tag: 'WORLD 1 · CASTLE', name: 'ASK!', masterWord: 'VOICE', music: 'castle', bg: 'castle', barMax: 12, seal: true, hook: true,
@@ -2422,13 +2425,13 @@ LEVELS.castle = {
       '..........................0.....######...................2..................##..............................................####.............................................................................##...................................n...........#########............#########################', // 17
       '........................1.......######....................0.................##..............................................####................................................................................................................=====.........#########............#########################', // 18
       '................................######......................................##....o..o..o...................................####..............................................................................................................................#########............#########################', // 19
-      '................................######............................................d..e..f...................................####........................g..h..j...........................................................................n...................#########............#########################', // 20
+      '................................######............................................d..e..f..&................................####........................g..h..j........$................)................................(................n...................#########............#########################', // 20
       '......................0.........######................0.....................................................................####........................................................................................................=====...........=====.#########............#########################', // 21
       '................................######..........................................................o......o......o......o......####........o.o.o.....o.o...................o......o.......o.......o......o.......................................................#########............#########################', // 22
       '................................######...........................o.o.o.o.......F.............6......7......8......9.........####....F.............................Y...F....K.......T...............S.....Z..........F...o.o.o.o....n..........o.......o.......#########............#########################', // 23
       '..................0.............######.......................###############################################################################################################################################################################################################################################', // 24
       '.............................................................###############################################################################################################################################################################################################################################', // 25
-      '....a..b..c..................................................###############################################################################################################################################################################################################################################', // 26
+      '....a..b..c.................................%................###############################################################################################################################################################################################################################################', // 26
       '.................................................w...........###############################################################################################################################################################################################################################################', // 27
       '......o..o..o................................................###############################################################################################################################################################################################################################################', // 28
       '..P..........!..........................F.o.o.o..............###############################################################################################################################################################################################################################################', // 29
@@ -2463,6 +2466,12 @@ LEVELS.castle = {
     'g': { block: 'question', content: { word: 'WHERE' } },
     'h': { block: 'question', content: { word: 'WHAT' } },
     'j': { block: 'question', content: { word: 'WHO' } },
+    // os poderes do castelo (os blocos voltam a encher); a STAR fica escondida na galeria
+    '%': { block: 'question', content: { power: 'wings', refill: 6 } },
+    '&': { block: 'question', content: { power: 'laser', refill: 6 } },
+    '$': { block: 'question', content: { power: 'hammer', refill: 6 } },
+    '(': { block: 'question', content: { power: 'clock', refill: 6 } },
+    ')': { block: 'invisible', content: { power: 'star' }, secret: 'castle-star' },
   },
   entities: {
     '1': { entity: 'letter', index: 0 }, '2': { entity: 'letter', index: 1 }, '3': { entity: 'letter', index: 2 },
@@ -3353,7 +3362,7 @@ const Input = {
     }
     // botões de sistema
     if (pressed('start')) key(Game.state === 'title' ? 'Enter' : 'Escape');
-    if (pressed('select') && Game.state === 'play') key('KeyQ');
+    if (pressed('select') && (Game.state === 'play' || Game.state === 'map')) key('KeyQ');
     if (pressed('lb') && Game.state === 'play') key('KeyC');
     if (pressed('y') && Game.state === 'play' && shotOn) key('KeyF');
     if (pressed('rb') && Game.state === 'play' && hookOn) this.edge('hook');
@@ -7070,6 +7079,7 @@ const UI = {
     $('mutebtn').addEventListener('click', () => Game.toggleMute());
     $('mhPause').addEventListener('click', () => { if (Game.state === 'map') Game.pause(); else if (Game.state === 'pause') Game.resume(); });
     $('mhMute').addEventListener('click', () => Game.toggleMute());
+    $('mhArm').addEventListener('click', e => { e.stopPropagation(); if (Game.state === 'map') WorldMap.cycleArm(); });
     // no mapa, tocar/clicar numa fase anda até ela; tocar na fase atual entra
     $('game').addEventListener('pointerdown', e => {
       if (Prologue.active) { const st = $('stage').getBoundingClientRect(), k = st.width / CFG.VIEW_W; Prologue.tap((e.clientX - st.left) / k, (e.clientY - st.top) / k); return; }
@@ -7258,7 +7268,7 @@ const UI = {
       // os poderes dos blocos (1-3): o nome em inglês, como pegar e como usar
       for (const k of ['laser', 'wings', 'star']) {
         const D = POWERS[k], got = !!S.met[k];
-        card(D.word, got ? D.pt + (k === 'laser' ? ' · ' + (pad ? 'Y' : 'F') + ' (ou SHOT no toque)' : k === 'wings' ? ' · segure o pulo' : '') : '', got ? 'POWER · FROM A BLOCK · LOST WHEN HIT' : 'LOCKED · WORLD 1-3',
+        card(D.word, got ? D.pt + (k === 'laser' ? ' · ' + (pad ? 'Y' : 'F') + ' (ou SHOT no toque)' : k === 'wings' ? ' · segure o pulo' : '') : '', got ? (k === 'star' ? 'POWER · FROM A BLOCK · 9 SECONDS' : 'POWER · IN THE ARSENAL (MAP: ' + (pad ? 'SELECT' : 'Q') + ') · LOST WHEN HIT') : 'LOCKED · WORLD 1-3',
           got ? D.info : '', D.say.replace('!', ''), !got, false, P0);
       }
       const cp = S.heart.compass | 0, C = CITY.compass[Math.max(0, cp - 1)];
@@ -7267,7 +7277,7 @@ const UI = {
       // os poderes do Forte e o Selo da Lei (o pulo duplo)
       for (const k of ['fire', 'hammer', 'clock']) {
         const D = POWERS[k], got = !!S.met[k];
-        card(D.word, got ? D.pt + ' · ' + (pad ? 'Y' : 'F') + ' (ou SHOT no toque)' : '', got ? 'POWER · FROM A BLOCK · LOST WHEN HIT' : 'LOCKED · THE FORTRESS', got ? D.info : '', D.say.replace('!', ''), !got, false, P0);
+        card(D.word, got ? D.pt + ' · ' + (pad ? 'Y' : 'F') + ' (ou SHOT no toque)' : '', got ? 'POWER · IN THE ARSENAL (MAP: ' + (pad ? 'SELECT' : 'Q') + ') · LOST WHEN HIT' : 'LOCKED · THE FORTRESS', got ? D.info : '', D.say.replace('!', ''), !got, false, P0);
       }
       const sl = S.heart.seal | 0, SL = FORT.seal.tiers[Math.max(0, sl - 1)];
       card(SL.name, sl ? SL.pt : '', sl ? 'POWER · LEVEL ' + sl + ' OF ' + FORT.seal.tiers.length : 'LOCKED · THE FORTRESS',
@@ -7384,6 +7394,16 @@ const Game = {
     if (typeof Castle !== 'undefined') { CastleIntro.active = false; Castle.reset(); }
     this.card = false; this.goldNew = false;
   },
+  /* ---------- o ARSENAL: as armas dos blocos ficam com a Nexy ----------
+     Todo poder de bloco que a Nexy já pegou fica no arsenal (Save.data.met). Ela entra em cada fase com a arma que tinha
+     no fim da última fase (ou a que escolher no mapa, com Q / SELECT / toque no POWER do mapa). Levou um golpe: perde a
+     arma até o fim da tentativa; morreu ou entrou de novo: volta com ela. A STAR não entra (é de alguns segundos). */
+  ARSENAL: ['laser', 'wings', 'fire', 'hammer', 'clock'],
+  arsenal() { return this.ARSENAL.filter(k => Save.data.met[k] && POWERS[k]); },
+  equipPower() {
+    const k = Save.data.equip;
+    if (k && this.arsenal().includes(k) && !P.power) P.power = k;
+  },
   // tamanho da barra de palavras: cresce nas fases com mais vocabulário (LEVELS[id].barMax)
   barMax() { return (World.level && World.level.barMax) || CFG.WORD_BAR_MAX; },
   // cena ativa (Coração, nascimento do Echo, chegada): todas têm a mesma interface
@@ -7402,7 +7422,7 @@ const Game = {
       Ents.spawn(s.type, o);
     }
     Spawns.reset();
-    P.reset(World.start.x, World.start.y); Echo.reset(); Cam.snap();
+    P.reset(World.start.x, World.start.y); Echo.reset(); Cam.snap(); this.equipPower();   // a arma do arsenal entra junto
     this.echoBorn = !Object.values(LEVELS[id].doors).some(d => d.birth === 'echo'); Echo.hidden = !this.echoBorn;
     UI.setLetters(LEVELS[id].masterWord); UI.renderBar(); UI.last = {};
   },
@@ -7489,6 +7509,7 @@ const Game = {
     switch (this.state) {
       case 'map':
         if (c === 'Escape' || c === 'KeyP') this.pause();
+        else if (c === 'KeyQ') WorldMap.cycleArm();   // o arsenal: troca a arma com que a Nexy entra nas fases
         else WorldMap.key(c);
         break;
       case 'play':
@@ -7728,7 +7749,7 @@ const Game = {
       return;
     }
     const cp = this.checkpoint || World.start;
-    P.reset(cp.x, cp.y); Spawns.reset(); Echo.reset(); Echo.hidden = !this.echoBorn; Cam.snap(); Music.normal(); EchoShot.refill(); EchoShot.bolts = []; Power.respawn(); Fort.respawn(); Castle.respawn();
+    P.reset(cp.x, cp.y); Spawns.reset(); Echo.reset(); Echo.hidden = !this.echoBorn; Cam.snap(); Music.normal(); EchoShot.refill(); EchoShot.bolts = []; Power.respawn(); Fort.respawn(); Castle.respawn(); this.equipPower();
   },
   finish(exit, bonus) {
     if (this.state !== 'play') return;
@@ -7738,6 +7759,7 @@ const Game = {
     const S = Save.data, id = World.level.id, mw = World.level.masterWord, ex = S.exits[id] || (S.exits[id] = {});
     const newPath = !ex[exit];
     ex[exit] = true; S.cleared[id] = true; S.map.at = id;
+    if (P.power && this.ARSENAL.includes(P.power)) S.equip = P.power;   // a arma que ela tinha no fim vai com ela
     const best = S.letters[id] || (S.letters[id] = mw.split('').map(() => false));
     this.letters.forEach((v, i) => { if (v) best[i] = true; });
     const all = this.letters.every(Boolean);
@@ -8930,6 +8952,14 @@ const WorldMap = {
   key(code) {
     if (code === 'Enter' || code === 'NumpadEnter') this.tryEnter();
   },
+  // o arsenal: a próxima arma (ou nenhuma); a Nexy entra nas fases com ela
+  cycleArm() {
+    const list = [null].concat(Game.arsenal()); if (list.length < 2) { SFX.thud(); return; }
+    const i = list.indexOf(Save.data.equip); Save.data.equip = list[(i + 1) % list.length]; Save.write(); SFX.select();
+    UI.msg(Save.data.equip ? 'POWER · ' + POWERS[Save.data.equip].word : 'NO POWER', 1400);
+    if (Save.data.equip) Voice.say(POWERS[Save.data.equip].say, 'echo', { cut: true });
+    this.refreshHud();
+  },
   tryEnter() {
     if (this.walk || this.reveal.length || Transition.active) return;
     const id = this.at;
@@ -8946,6 +8976,8 @@ const WorldMap = {
   refreshHud(moving) {
     const S = Save.data, n = this.node(this.at), id = this.at;
     $('mhWorld').textContent = 'WORLD ' + this.world + ' · ' + this.W.name;
+    const arms = Game.arsenal(); $('mhArmBox').style.display = arms.length ? '' : 'none';
+    $('mhArm').textContent = S.equip && arms.includes(S.equip) ? POWERS[S.equip].word : '—';
     $('mhLives').textContent = '×' + Game.lives; $('mhOrbs').textContent = String(Game.orbs).padStart(3, '0');
     const hb = S.heart && S.heart.best != null ? S.heart.best : -1, ring = !!(S.heart && S.heart.ring), cp = (S.heart && S.heart.compass) | 0;
     $('mhHeartBox').style.display = hb >= 0 || ring || cp ? '' : 'none';
@@ -12293,9 +12325,10 @@ const Fort = {
   // morreu: o ferro volta para o fundo; as leis ficam
   respawn() { for (const e of Ents.list) if (e.type === 'molten') Ents.types.molten.calm(e); Warden.respawn(); this.freezeT = 0; },
   update(dt) {
+    // o CLOCK conta em qualquer fase (o poder agora vai junto com a Nexy: arsenal)
+    if (this.freezeT > 0) { this.freezeT -= dt; if (this.freezeT <= 0) { this.freezeT = 0; SFX.unfreeze(); } }
     if (!this.active()) return;
     for (const id in this.laws) { const L = this.laws[id]; L.shake = Math.max(0, L.shake - dt * 1.4); L.glow = Math.max(0, L.glow - dt * 0.5); L.write = Math.max(0, L.write - dt * 0.7); }
-    if (this.freezeT > 0) { this.freezeT -= dt; if (this.freezeT <= 0) { this.freezeT = 0; SFX.unfreeze(); } }
     // A: a primeira lei cai sobre a Nexy (o pulo fica curtinho)
     const J = this.laws.jump;
     if (J && !J.can && !this.flags.boom && this.inZone('jump', P.cx) && !P.dead) {
@@ -13633,7 +13666,8 @@ const SealPanel = {
 /* ---------- o PULO DUPLO do selo (do Forte em diante): no ar, o pulo de novo ---------- */
 const Seal = {
   ok() {
-    return !!(World.level && World.level.seal) && (Save.data.heart.seal | 0) > 0 && !P.usedDouble && !P.onGround && !P.form && !P.held && !P.dead && Fort.jumpK() === 1;
+    // do Forte em diante; e em qualquer fase já concluída (quem volta para uma fase volta com tudo o que conquistou)
+    return !!(World.level && (World.level.seal || Save.data.cleared[World.level.id])) && (Save.data.heart.seal | 0) > 0 && !P.usedDouble && !P.onGround && !P.form && !P.held && !P.dead && Fort.jumpK() === 1;
   },
   jump() {
     const lv = Math.min(FORT.seal.tiers.length, Save.data.heart.seal | 0), k = FORT.seal.tiers[lv - 1].k;

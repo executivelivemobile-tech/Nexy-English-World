@@ -18,6 +18,7 @@
      g h j     blocos WHERE, WHAT, WHO          Y  o retrato do guarda (WHERE IS THE KEY?)   Z  o retrato do Rei jovem (WHO IS HE?)
      K T S     os lugares da chave: o relógio, a mesa, as estátuas (↑ LOOK)      L  a luminária (o gancho a sacode)
      r         a frase de pedra da biblioteca (CASTLE.row2)
+     % & $ (   poderes WINGS, LASER, HAMMER, CLOCK (o bloco volta a encher)      )  a STAR (invisível, segredo)
    As portas usam o mesmo painel (doors.hall); a de verdade é sorteada a cada visita (Castle.realDoor). */
 LEVELS.castle = {
   id: 'castle', world: 1, tag: 'WORLD 1 · CASTLE', name: 'ASK!', masterWord: 'VOICE', music: 'castle', bg: 'castle', barMax: 12, seal: true, hook: true,
@@ -49,6 +50,12 @@ LEVELS.castle = {
     'g': { block: 'question', content: { word: 'WHERE' } },
     'h': { block: 'question', content: { word: 'WHAT' } },
     'j': { block: 'question', content: { word: 'WHO' } },
+    // os poderes do castelo (os blocos voltam a encher); a STAR fica escondida na galeria
+    '%': { block: 'question', content: { power: 'wings', refill: 6 } },
+    '&': { block: 'question', content: { power: 'laser', refill: 6 } },
+    '$': { block: 'question', content: { power: 'hammer', refill: 6 } },
+    '(': { block: 'question', content: { power: 'clock', refill: 6 } },
+    ')': { block: 'invisible', content: { power: 'star' }, secret: 'castle-star' },
   },
   entities: {
     '1': { entity: 'letter', index: 0 }, '2': { entity: 'letter', index: 1 }, '3': { entity: 'letter', index: 2 },
