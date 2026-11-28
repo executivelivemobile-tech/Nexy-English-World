@@ -182,7 +182,8 @@ const EchoPulse = {
       if (Math.hypot(vx - Echo.x, vy - Echo.y) <= this.R) { v.ping = 3; found++; }
     }
     // no TO BE PALACE o pulso também vê o passado: o contorno do que existia e a Echo dizendo o que era
-    const past = Palace.ping(), box = City.ping(), key = Castle.ping();   // na cidade: a caixa escondida; no castelo: o esconderijo da chave
+    // na cidade: a caixa escondida; no castelo: o esconderijo da chave, a caixinha de música e o Rei escondido
+    const past = Palace.ping(), box = City.ping(), key = Castle.ping() || Castle.ping3() || King.ping();
     if (found && !past && !box && !key) Echo.talk(ECHO.lines.found);
     return true;
   },

@@ -277,6 +277,20 @@ const Music = {
         7: [[0, 79, 6], [6, 77, 2], [8, 76, 8]],
       },
     },
+    // O REI DO SILÊNCIO: Dó menor, 132 BPM, tambores pesados e coro. Começa só com o tambor (o silêncio dele) e cada pergunta
+    // certa devolve um instrumento (King.music: baixo → órgão → tudo)
+    king: {
+      bpm: 132, choir: true, bell: true, rain: true, harp: true, perc: 1.3,
+      chords: [[48, 0], [44, 1], [51, 1], [46, 1], [48, 0], [44, 1], [41, 0], [43, 1]],
+      melody: {
+        0: [[0, 72, 4], [4, 75, 4], [8, 79, 6], [14, 77, 2]],
+        2: [[0, 80, 4], [4, 79, 4], [8, 75, 8]],
+        4: [[0, 84, 6], [6, 82, 2], [8, 80, 4], [12, 79, 4]],
+        5: [[0, 80, 6], [6, 79, 2], [8, 75, 8]],
+        6: [[0, 77, 4], [4, 80, 4], [8, 84, 4], [12, 86, 4]],
+        7: [[0, 83, 6], [6, 84, 2], [8, 79, 8]],
+      },
+    },
     // o SENTINELA (chefe da 1-3): Mi menor, 144 BPM (+6 a cada rodada). Baixo galopando em semicolcheias, tambores de
     // guerra, metais em síncope, coro e o tema do chefe por cima; a chuva continua. Toca em bossPlay.
     sentinel: {

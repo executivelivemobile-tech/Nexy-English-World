@@ -593,10 +593,10 @@ const Cam = {
 /* ============================== PORTAS: desenho das inscrições e moldes ============================== */
 const Doors = {
   // o que o ↑ faz: falar (pedestal), perguntar (o castelo), entrar (a porta que abriu), usar, ler, abrir
-  verb(d) { return d.ent && d.ent.type === 'spot' ? 'LOOK' : d.ent && d.ent.type === 'castledoor' ? (d.ent.state === 'open' ? 'ENTER' : 'ASK') : d.def && (d.def.look === 'ask' || d.def.look === 'portrait') ? 'ASK' : d.kind === 'pedestal' ? 'SPEAK' : d.kind === 'engine' ? 'USE' : d.kind === 'citymap' ? 'READ' : 'OPEN'; },
+  verb(d) { return d.ent && d.ent.type === 'thing' ? 'ASK' : d.ent && d.ent.type === 'spot' ? 'LOOK' : d.ent && d.ent.type === 'castledoor' ? (d.ent.state === 'open' ? 'ENTER' : 'ASK') : d.def && (d.def.look === 'ask' || d.def.look === 'portrait') ? 'ASK' : d.kind === 'pedestal' ? 'SPEAK' : d.kind === 'engine' ? 'USE' : d.kind === 'citymap' ? 'READ' : 'OPEN'; },
   moldSprite(d) {
     const solved = d.solved ? d.solved.join(',') : '';
-    const key = 'moldS:' + d.id + ':' + solved, hit = R.cache.get(key);
+    const key = 'moldS:' + d.id + ':' + d.def.mold.join(' ') + ':' + solved, hit = R.cache.get(key);
     if (hit) return hit;
     {
       const parts = [], m = R.make(1, 1).x;

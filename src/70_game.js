@@ -458,7 +458,11 @@ const UI = {
       const sl = S.heart.seal | 0, SL = FORT.seal.tiers[Math.max(0, sl - 1)];
       card(SL.name, sl ? SL.pt : '', sl ? 'POWER · LEVEL ' + sl + ' OF ' + FORT.seal.tiers.length : 'LOCKED · THE FORTRESS',
         sl ? "Nasceu quando a lei do Guardião se quebrou (o CAN'T virou CAN). " + FORT.seal.tiers.slice(0, sl).map(x => x.info).join(' ') : '', 'Seal of the law', !sl, false, P0);
-      // o castelo: o Gancho da Pergunta (a Echo vira um "?")
+      // o castelo: o ESPELHO e o BUMERANGUE (no arsenal) e o Gancho da Pergunta (a Echo vira um "?")
+      for (const k of ['mirror', 'boomerang']) {
+        const D = POWERS[k], got = !!S.met[k];
+        card(D.word, got ? D.pt + ' · ' + (pad ? 'Y' : 'F') + ' (ou SHOT no toque)' : '', got ? 'POWER · IN THE ARSENAL (MAP: ' + (pad ? 'SELECT' : 'Q') + ') · LOST WHEN HIT' : 'LOCKED · THE CASTLE', got ? D.info : '', D.say.replace('!', ''), !got, false, P0);
+      }
       const hk = !!S.met.hook;
       card('QUESTION HOOK', hk ? 'gancho da pergunta · ' + (pad ? 'RB' : 'E') + ' (ou HOOK no toque)' : '', hk ? 'POWER · THE CASTLE' : 'LOCKED · THE CASTLE',
         hk ? 'No castelo, a Echo vira um "?". Perto de uma argola, prende o gancho: ← → balançam, ↑ ↓ sobem e descem na corda, E de novo pula para a próxima argola, o pulo solta. Embaixo de uma palavra de pedra, puxa a palavra para a frente (o verbo de uma pergunta vai na frente).' : '', 'Question hook', !hk, false, P0);
@@ -574,7 +578,7 @@ const Game = {
      Todo poder de bloco que a Nexy já pegou fica no arsenal (Save.data.met). Ela entra em cada fase com a arma que tinha
      no fim da última fase (ou a que escolher no mapa, com Q / SELECT / toque no POWER do mapa). Levou um golpe: perde a
      arma até o fim da tentativa; morreu ou entrou de novo: volta com ela. A STAR não entra (é de alguns segundos). */
-  ARSENAL: ['laser', 'wings', 'fire', 'hammer', 'clock'],
+  ARSENAL: ['laser', 'wings', 'fire', 'hammer', 'clock', 'mirror', 'boomerang'],
   arsenal() { return this.ARSENAL.filter(k => Save.data.met[k] && POWERS[k]); },
   equipPower() {
     const k = Save.data.equip;
@@ -910,6 +914,7 @@ const Game = {
     if (d.kind === 'citymap') { CityMap.open(d); return; }
     if (Castle.useDoor(d)) return;   // a porta do castelo que abriu: entra
     if (Castle.useSpot(d)) return;   // a galeria: procurar a chave (↑ LOOK)
+    if (Castle.useThing(d)) return;  // a sala das lembranças: o pulso já mostrou onde está (procura sem perguntar)
     if (d.kind === 'chest') { this.state = 'chest'; P.vx *= 0.3; Chest.open(d); return; }
     this.state = 'panel'; P.vx *= 0.3; Panel.open(d);
   },

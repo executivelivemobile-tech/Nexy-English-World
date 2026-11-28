@@ -21,17 +21,18 @@
      % & $ (   poderes WINGS, LASER, HAMMER, CLOCK (o bloco volta a encher)      )  a STAR (invisível, segredo)
    As portas usam o mesmo painel (doors.hall); a de verdade é sorteada a cada visita (Castle.realDoor). */
 LEVELS.castle = {
-  id: 'castle', world: 1, tag: 'WORLD 1 · CASTLE', name: 'ASK!', masterWord: 'VOICE', music: 'castle', bg: 'castle', barMax: 12, seal: true, hook: true,
-  // 300 colunas × 36 linhas (por enquanto: a ponte, o pátio, o salão das portas, a galeria e a biblioteca). O chão de fora fica na linha 30; o de dentro, na 24.
+  id: 'castle', world: 1, tag: 'WORLD 1 · CASTLE', name: 'ASK!', masterWord: 'VOICE', music: 'castle', bg: 'castle', barMax: 14, seal: true, hook: true,
+  // 380 colunas × 36 linhas: a ponte, o pátio, o salão das portas, a galeria, a biblioteca, a sala das lembranças e o
+  // salão do trono. O chão de fora fica na linha 30; o do salão à biblioteca, na 24; o da sala e do trono, na 16.
   map: [
 /*MAP:castle*/
   ],
-  inside: [[76, 299]],                 // colunas com o fundo de dentro do castelo (o resto é a montanha na tempestade)
+  inside: [[76, 327]],                 // colunas com o fundo de dentro do castelo (o resto é a montanha na tempestade)
   library: [210, 299],                 // o fundo de estantes (e o silêncio: correr e cair de alto acordam as mariposas)
-  zones: [{ c0: 210, c1: 299, muffle: true, dark: 0.35 }],
-  extraLetters: 2,                     // C e E não estão no mapa: saem do retrato do Rei e do livro da biblioteca
+  zones: [{ c0: 210, c1: 299, muffle: true, dark: 0.35 }, { c0: 330, c1: 377, boost: true }],
+  extraLetters: 2,
+  extraWords: ['NOBODY', 'BED', 'TABLE', 'CLOCK', 'BOX', 'THRONE'],                     // C e E não estão no mapa: saem do retrato do Rei e do livro da biblioteca
   wind: { c0: 0, c1: 37 },             // as rajadas de vento (empurram para trás) na ponte levadiça
-  extraWords: ['NOBODY'],              // escrita na placa do portão
   extraCreatures: ['MIMIC'],           // sai de uma porta que mentia
   // os lugares onde a chave da galeria pode estar (sorteado a cada visita: Castle.keySpot); o retrato diz onde
   keySpots: {
@@ -56,6 +57,13 @@ LEVELS.castle = {
     '$': { block: 'question', content: { power: 'hammer', refill: 6 } },
     '(': { block: 'question', content: { power: 'clock', refill: 6 } },
     ')': { block: 'invisible', content: { power: 'star' }, secret: 'castle-star' },
+    // E · a sala das lembranças: as preposições (as palavras da 1-3 voltam) e os dois poderes novos
+    'k': { block: 'question', content: { word: 'UNDER' } },
+    'q': { block: 'question', content: { word: 'ON' } },
+    'x': { block: 'question', content: { word: 'BEHIND' } },
+    'y': { block: 'question', content: { word: 'IN' } },
+    '^': { block: 'question', content: { power: 'mirror', refill: 6 } },
+    '~': { block: 'question', content: { power: 'boomerang', refill: 6 } },
   },
   entities: {
     '1': { entity: 'letter', index: 0 }, '2': { entity: 'letter', index: 1 }, '3': { entity: 'letter', index: 2 },
@@ -73,10 +81,19 @@ LEVELS.castle = {
     'K': { entity: 'spot', spot: 'clock', door: 'spot1' }, 'T': { entity: 'spot', spot: 'table', door: 'spot2' }, 'S': { entity: 'spot', spot: 'statues', door: 'spot3' },
     'L': { entity: 'lamp' },
     'r': { entity: 'wordrow', row: 'row2', slot: 4, rise: 0, ring: [276, 12], letter: 4 },
+    // a sala das lembranças: as coisas da sala (↑ pergunta ao espelho: IS IT _ THE BED?)
+    'U': { entity: 'thing', noun: 'BED', door: 'memBED' }, 'V': { entity: 'thing', noun: 'TABLE', door: 'memTABLE' },
+    'G': { entity: 'thing', noun: 'CLOCK', door: 'memCLOCK' }, 'H': { entity: 'thing', noun: 'BOX', door: 'memBOX' },
+    // o salão do trono: o atril das perguntas, o Rei e as luminárias que o gancho derruba
+    '@': { entity: 'pedestal', door: 'throne', look: 'ask' },
+    'Q': { entity: 'king', boss: true },
+    'J': { entity: 'lamp', drop: true },
   },
   targets: {
     // a grade da porta da galeria: sobe quando a Nexy chega com a chave
     gallerygate: { kind: 'rune', c: 205, r: 23, anchor: 'left', state: 'big', big: { w: 2, h: 6 }, small: { w: 0, h: 0 }, hFirst: true, look: 'portcullis' },
+    // a porta do trono: sobe quando a caixinha de música do Rei toca
+    thronegate: { kind: 'rune', c: 328, r: 15, anchor: 'left', state: 'big', big: { w: 2, h: 6 }, small: { w: 0, h: 0 }, hFirst: true, look: 'portcullis' },
   },
   // a porta de verdade leva ao corredor
   warp: { c: 131, r: 23 },
@@ -89,6 +106,8 @@ LEVELS.castle = {
     { c: 168, r: 17, en: 'LISTEN!', pt: 'o retrato responde em inglês: escute onde está a chave e vá até lá (↑ LOOK)', until: 'key' },
     { c: 216, r: 18, en: 'SHH!', pt: 'correr e cair de alto fazem barulho e acordam as mariposas de papel: ande devagar', until: 'row2' },
     { c: 264, r: 21, en: 'WHERE FIRST', pt: 'embaixo das pedras, puxe com o gancho: primeiro a palavra de pergunta, depois o verbo', until: 'row2' },
+    { c: 302, r: 10, en: 'YES OR NO?', pt: 'pare em cada coisa da sala e pergunte ao espelho: IS IT UNDER THE BED?', until: 'music' },
+    { c: 333, r: 9, en: 'ASK THE KING', pt: 'o Rei não fala, mas o castelo responde por ele: pergunte no atril (↑)', until: 'throne' },
   ],
   doors: {
     // o portão: a placa diz NOBODY CAN COME IN (a lei do Rei); a pergunta certa obriga o portão a dizer a verdade
@@ -133,6 +152,13 @@ LEVELS.castle = {
         { words: ['*'], result: { type: 'silent', target: 'king', tip: { en: 'Who is he?', pt: 'Para saber QUEM é: WHO.' } } },
       ],
     },
+    // o salão do trono: o atril troca a pergunta a cada rodada (King.live)
+    throne: {
+      kind: 'pedestal', look: 'ask', title: 'ASK THE KING', inscription: 'I AM BIG.', mold: ['_', 'YOU', 'BIG', '?'], consume: false, reusable: true,
+      live: def => King.live(def),
+      accept: [{ words: ['ARE'], result: { type: 'ask', target: 'king' } }],
+      enact: [],
+    },
     // os lugares da chave (↑ LOOK procura; o painel não abre)
     spot: { kind: 'pedestal', look: 'search', quiet: true, title: 'LOOK', inscription: 'WHERE IS THE KEY?', mold: ['?'], accept: [], enact: [] },
   },
@@ -162,6 +188,29 @@ LEVELS.castle = {
     // D · a biblioteca: as placas de silêncio e a porta da torre (fechada por enquanto)
     { kind: 'carve', c: 214, r: 13, w: 5, text: 'SHH!', sub: 'THE LIBRARY OF SILENCE' },
     { kind: 'tag', c: 263, r: 14, w: 4, text: 'BOOK?' },
-    { kind: 'sealed', c: 291, r: 9, w: 4, h: 7, text: 'THE TOWER' },
+    { kind: 'arch', c: 293, r: 9, w: 3, h: 7 },
+    // E · a sala das lembranças: o espelho grande na parede do fundo e as coisas do Rei, com o nome de cada uma
+    { kind: 'mirrorwall', c: 309, r: 8, w: 4, h: 4 },
+    { kind: 'bed', c: 303, r: 13, w: 4 }, { kind: 'table', c: 309, r: 13, w: 3 }, { kind: 'clock', c: 317, r: 11 }, { kind: 'chest', c: 321, r: 14, w: 3 },
+    { kind: 'tag', c: 304, r: 12, w: 2, text: 'BED' }, { kind: 'tag', c: 310, r: 12, w: 1, text: 'TABLE' }, { kind: 'tag', c: 318, r: 10, w: 1, text: 'CLOCK' }, { kind: 'tag', c: 322, r: 13, w: 1, text: 'BOX' },
+    { kind: 'torch', c: 300, r: 11 }, { kind: 'torch', c: 326, r: 11 },
+    // F · o salão do trono: o trono, as estátuas, a placa da porta e as bandeiras na tempestade
+    { kind: 'throne', c: 368, r: 9, w: 6, h: 7 },
+    { kind: 'statue', c: 348, r: 11 }, { kind: 'statue', c: 352, r: 11 },
+    { kind: 'tag', c: 370, r: 7, w: 2, text: 'THRONE' }, { kind: 'tag', c: 350, r: 9, w: 2, text: 'STATUES' }, { kind: 'tag', c: 357, r: 8, w: 2, text: 'LAMP' }, { kind: 'tag', c: 331, r: 8, w: 2, text: 'DOOR' },
+    { kind: 'banner', c: 340, r: 2, h: 6, rune: '?', wind: true, out: true }, { kind: 'banner', c: 362, r: 2, h: 6, rune: 'WHO', wind: true },
   ],
 };
+// as coisas da sala das lembranças: cada uma tem o seu painel (IS IT _ THE BED?); o espelho responde YES ou NO
+for (const noun of Object.keys(CASTLE.memory.things)) {
+  const preps = ['UNDER', 'ON', 'BEHIND', 'IN'];
+  LEVELS.castle.doors['mem' + noun] = {
+    kind: 'pedestal', look: 'thing', quiet: true, title: 'ASK THE MIRROR', inscription: 'WHERE IS THE MUSIC BOX?', mold: ['_', 'IT', '_', 'THE', noun, '?'], consume: false, reusable: true,
+    accept: preps.map(p => ({ words: ['IS', p], result: { type: 'ask', target: 'memory', noun, prep: p } })),
+    enact: [
+      { words: ['ARE', '*'], result: { type: 'silent', target: 'memory', tip: { en: 'It? Then is!', pt: 'IT pede IS: IS IT...?' } } },
+      { words: ['CAN', '*'], result: { type: 'silent', target: 'memory', tip: { en: 'Is it...?', pt: 'Você quer saber onde algo ESTÁ: IS IT...?' } } },
+      { words: ['*', '*'], result: { type: 'silent', target: 'memory', tip: { en: 'Is it under...? on...?', pt: 'Primeiro IS, depois o lugar: UNDER, ON, BEHIND ou IN.' } } },
+    ],
+  };
+}

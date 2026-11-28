@@ -2554,14 +2554,14 @@ const HELPC = () => {
   };
 };
 
-test('Castelo: carrega com VOICE, 10 palavras, 5 letras, morcego, mímico e mariposa, barra de 12, gancho, música e fundo próprios; no mapa vem depois do Forte', async ({ page }) => {
+test('Castelo: carrega com VOICE, 19 palavras, 5 letras, morcego, mímico, mariposa e o Rei, barra de 14, gancho, música e fundo próprios; no mapa vem depois do Forte', async ({ page }) => {
   const r = await page.evaluate(() => ({ mw: NEXY.World.level.masterWord, T: NEXY.World.totals, bar: NEXY.Game.barMax(), music: Music.variant, bg: NEXY.World.level.bg,
     tag: levelTag(NEXY.World.level), node: WORLDS[1].nodes.find(n => n.id === 'castle').name, edge: WORLDS[1].edges.find(e => e.b === 'castle').unlock.join(' '), hook: Hook.available(),
     rings: Ents.list.filter(e => e.type === 'ring').length, doors: Object.keys(NEXY.World.doors).sort().join(' ') }));
-  expect(r.mw === 'VOICE' && r.T.words === 10 && r.T.letters === 5 && r.T.exits === 0, `VOICE, 10 palavras, 5 letras (${JSON.stringify(r.T)})`);
-  expect(['BAT', 'MIMIC', 'MOTH'].every(c => r.T.creatureList.includes(c)), `criaturas (${r.T.creatureList})`);
-  expect(r.bar === 12 && r.music === 'castle' && r.bg === 'castle' && r.tag === 'WORLD 1 · CASTLE' && r.node === 'ASK!' && r.edge === 'fortress normal', `dados (${JSON.stringify(r)})`);
-  expect(r.hook && r.rings === 11 && r.doors === 'gate guard hall1 hall2 hall3 hall4 king spot1 spot2 spot3', `gancho, argolas e portas (${JSON.stringify(r)})`);
+  expect(r.mw === 'VOICE' && r.T.words === 19 && r.T.letters === 5 && r.T.exits === 0, `VOICE, 19 palavras, 5 letras (${JSON.stringify(r.T)})`);
+  expect(['BAT', 'MIMIC', 'MOTH', 'KING'].every(c => r.T.creatureList.includes(c)), `criaturas (${r.T.creatureList})`);
+  expect(r.bar === 14 && r.music === 'castle' && r.bg === 'castle' && r.tag === 'WORLD 1 · CASTLE' && r.node === 'ASK!' && r.edge === 'fortress normal', `dados (${JSON.stringify(r)})`);
+  expect(r.hook && r.rings === 11 && r.doors === 'gate guard hall1 hall2 hall3 hall4 king memBED memBOX memCLOCK memTABLE spot1 spot2 spot3 throne', `gancho, argolas e portas (${JSON.stringify(r)})`);
 }, LC);
 
 test('Castelo A: o portão — NOBODY CAN COME IN. I CAN COME IN? fica calado (a Echo explica o tom); CAN I COME IN? → YES, YOU CAN, a ponte desce e se atravessa andando', async ({ page }) => {
@@ -2761,12 +2761,12 @@ test('Castelo C: em cima da luminária, a chave só cai com o gancho (pulo de ve
   const r = await page.evaluate(() => {
     const out = {}; Castle.keySpot = 'lamp';
     H.tp(187, 23, 999); H.set([]); H.step(5); H.press('jump'); Input.held.jump = true; H.step(18); Input.held.jump = false;
-    const lamp = Ents.list.find(e => e.type === 'lamp'); out.best = Hook.best === lamp; H.press('hook'); H.step(10); out.st = Hook.state;
+    const lamp = Ents.list.find(e => e.type === 'lamp' && !e.opts.drop); out.best = Hook.best === lamp; H.press('hook'); H.step(10); out.st = Hook.state;
     H.press('jump'); H.step(150); out.key = Castle.hasKey;
     // o pulso: perto da mesa (com a chave lá), o lugar brilha
     NEXY.Game.enterLevel('castle'); NEXY.Game.echoBorn = true; Echo.hidden = false; Castle.keySpot = 'table';
-    H.tp(168, 23, 999); H.step(30); EchoPulse.cool = 0; EchoPulse.fire(); const t = Ents.list.find(e => e.type === 'spot' && e.opts.spot === 'table'); out.far = t.ping > 0;
-    H.tp(177, 23, 999); H.step(30); EchoPulse.cool = 0; EchoPulse.fire(); out.near = t.ping > 0; out.echo = Echo.line && Echo.line.en;
+    H.tp(168, 23, 999); Echo.x = P.cx; Echo.y = P.y; H.step(30); EchoPulse.cool = 0; EchoPulse.fire(); const t = Ents.list.find(e => e.type === 'spot' && e.opts.spot === 'table'); out.far = t.ping > 0;
+    H.tp(177, 23, 999); Echo.x = P.cx; Echo.y = P.y; H.step(30); EchoPulse.cool = 0; EchoPulse.fire(); out.near = t.ping > 0; out.echo = Echo.line && Echo.line.en;
     H.tp(179, 23, 999); H.step(4); H.press('up'); H.step(150); out.key2 = Castle.hasKey;
     return out;
   });
@@ -2829,6 +2829,155 @@ test('Castelo D: THE BOOK IS WHERE — embaixo das pedras, três puxões: WHERE 
     out.end = HC.at(); return out;
   });
   expect(r2.n === 2 && r2.best && r2.first === 'swing' && r2.ok && r2.end.feet === 16 && r2.end.c > 275 && !r2.end.dead, `argolas sobre o vão (${JSON.stringify(r2)})`);
+}, LC);
+
+test('Castelo E: a sala das lembranças — o espelho só diz YES ou NO; a coisa certa com a palavra errada dá "Close!"; ARE IT...? fica calado (dica); achou: a caixinha toca, o espelho diz COULD e a porta do trono sobe; com até 2 perguntas, uma vida', async ({ page }) => {
+  await page.evaluate(HELPC);
+  const r0 = await page.evaluate(() => {
+    NEXY.Save.data.met.echo = true; Castle.memSpot = ['BED', 'UNDER'];
+    HC.hit(303, 12); HC.hit(306, 12); HC.hit(309, 12); HC.hit(312, 12); HC.hit(10, 26); HC.hit(91 - 9, 20);
+    H.tp(305, 15, 999); H.step(5); const out = { bar: NEXY.Game.bar.join(' '), verb: P.interact && Doors.verb(P.interact), gate: NEXY.World.targets.thronegate.state };
+    HC.ask('memBED', ['ARE', 'UNDER']); return out;
+  });
+  expect(r0.verb === 'ASK' && r0.gate === 'big' && ['UNDER', 'ON', 'BEHIND', 'IN', 'IS', 'ARE'].every(w => r0.bar.includes(w)), `palavras e ↑ ASK (${JSON.stringify(r0)})`);
+  await page.evaluate(() => HC.settle());
+  const r1 = await page.evaluate(() => { const out = { tip: Echo.line && Echo.line.en, silent: Castle.bubbles.some(b => b.line.en === '…') }; HC.ask('memBED', ['IS', 'ON']); return out; });
+  expect(r1.tip === 'It? Then is!' && r1.silent, `ARE IT: calado, com dica (${JSON.stringify(r1)})`);
+  await page.evaluate(() => HC.settle());
+  const r2 = await page.evaluate(() => { const out = { no: Castle.bubbles.some(b => b.line.en === 'No, it is not.'), tip: Echo.line && Echo.line.en }; const lives = NEXY.Game.lives; HC.ask('memBED', ['IS', 'UNDER']); out.lives = lives; return out; });
+  expect(r2.no && r2.tip === 'Close!', `coisa certa, palavra errada: Close! (${JSON.stringify(r2)})`);
+  await page.evaluate(() => HC.settle());
+  const r3 = await page.evaluate(() => { H.step(420); return { found: Castle.memFound, gate: NEXY.World.targets.thronegate.state, said: Castle.bubbles.map(b => b.line.en), life: Ents.list.some(e => e.type === 'life' && e.x > 300 * TS) || NEXY.Game.lives }; });
+  expect(r3.found && r3.gate === 'small' && r3.said.includes('Yes, it is!') && r3.said.includes('Yesterday, the King could sing.'), `a caixinha e a porta do trono (${JSON.stringify(r3)})`);
+  expect(r3.life === true || r3.life > r2.lives, `achou com 2 perguntas: uma vida (${JSON.stringify(r3)})`);
+}, LC);
+
+test('Castelo E, outro caminho: sem perguntar, o pulso da Echo faz a coisa certa brilhar (perto dela) e ↑ procura ali: a caixinha toca e a porta do trono sobe', async ({ page }) => {
+  await page.evaluate(HELPC);
+  const r = await page.evaluate(() => {
+    Castle.memSpot = ['BOX', 'IN']; H.tp(320, 15, 999); Echo.x = P.cx; Echo.y = P.y; H.step(30); EchoPulse.cool = 0; EchoPulse.fire();
+    const t = Ents.list.find(e => e.type === 'thing' && e.opts.noun === 'BOX'), out = { ping: t.ping > 0 };
+    H.tp(322, 15, 999); H.step(4); H.press('up'); H.step(420); out.found = Castle.memFound; out.gate = NEXY.World.targets.thronegate.state; out.panel = NEXY.Game.state;
+    return out;
+  });
+  expect(r.ping && r.found && r.gate === 'small' && r.panel === 'play', `o pulso e ↑ (${JSON.stringify(r)})`);
+}, LC);
+
+test('Castelo: os poderes novos — o ESPELHO (F na hora certa) devolve o tiro, que vira magenta e derruba quem atirou; o BUMERANGUE vai, derruba quem encontra e volta trazendo a letra que pegou; os dois ficam no arsenal', async ({ page }) => {
+  await page.evaluate(HELPC);
+  const r = await page.evaluate(() => {
+    const out = {}; H.noEnemies();
+    HC.hit(320, 12); H.step(60); out.mirror = P.power;
+    H.tp(318, 15, 999); H.step(4); P.facing = 1;
+    const m = Ents.spawn('mimic', { x: P.cx + 200, y: P.y }); m.vx = 0; m.hopT = 99;
+    EnemyFire.add(P.cx + 120, P.cy - 4, -200, 0); Power.press(); for (let i = 0; i < 60; i++) { H.step(1); m.hopT = 99; }
+    out.reflected = m.state === 'dying' || m.dead; out.hurt = P.power === 'mirror';
+    H.tp(324, 15, 999); H.step(4); HC.hit(325, 12); H.step(60); out.boom = P.power;
+    H.tp(318, 15, 999); H.step(4); P.facing = 1;
+    const l = Ents.spawn('letter', { index: 4, x: P.cx + 150, y: P.cy }); const b = Ents.spawn('crawler', { x: P.cx + 90, y: P.y + P.h - 24 }); b.dir = 1;
+    Power.press(); for (let i = 0; i < 150; i++) H.step(1);
+    out.bat = b.state === 'dying' || b.dead; out.E = NEXY.Game.letters[4];
+    out.arsenal = NEXY.Game.arsenal().join(' ');
+    return out;
+  });
+  expect(r.mirror === 'mirror' && r.reflected && r.hurt, `o espelho devolve o tiro (${JSON.stringify(r)})`);
+  expect(r.boom === 'boomerang' && r.bat && r.E, `o bumerangue derruba e traz a letra (${JSON.stringify(r)})`);
+  expect(r.arsenal.includes('mirror') && r.arsenal.includes('boomerang'), `no arsenal (${r.arsenal})`);
+}, LC);
+
+test('Castelo F: o Rei, 1ª rodada — acorda quando a Nexy entra; a mentira I AM BIG (gigante, ondas e cacos); ARE YOU BIG? → NO... I AM NOT: ele encolhe e cai já ferido; dois pisões de verdade terminam a rodada; IS YOU BIG? fica calado (dica); a música começa só com o tambor e a pergunta devolve o baixo', async ({ page }) => {
+  await page.evaluate(HELPC);
+  const r0 = await page.evaluate(() => {
+    NEXY.Save.data.met.echo = true; NEXY.World.setTarget('thronegate', 'small'); H.step(60);
+    HC.hit(10, 26); HC.hit(82, 20); HC.hit(85, 20); H.noEnemies();
+    H.tp(337, 15, 999); H.step(200); const e = King.ent;
+    const out = { st: e.state, big: e.scale > 1.8, music: Music.variant, bass0: Music.target.bass };
+    for (let i = 0; i < 300; i++) { H.step(1); P.invuln = 999; } out.waves = King.waves.length > 0 || EnemyFire.list.length > 0;
+    H.tp(334, 15, 999); H.step(4); HC.ask('throne', ['IS']); return out;
+  });
+  expect(r0.st === 'fight' && r0.big && r0.music === 'king' && r0.bass0 === 0 && r0.waves, `acordou gigante, ataca, música só com o tambor (${JSON.stringify(r0)})`);
+  await page.evaluate(() => HC.settle());
+  const r1 = await page.evaluate(() => { const out = { tip: Echo.line && Echo.line.en, st: King.ent.state }; P.invuln = 999; HC.ask('throne', ['ARE']); return out; });
+  expect(r1.tip === 'You? Then are!' && r1.st === 'fight', `IS YOU BIG?: calado, com dica (${JSON.stringify(r1)})`);
+  await page.evaluate(() => HC.settle());
+  const r2 = await page.evaluate(() => {
+    for (let i = 0; i < 160; i++) { H.step(1); P.invuln = 999; }
+    const e = King.ent, out = { st: e.state, hp: e.hp, scale: +e.scale.toFixed(2), said: Castle.bubbles.some(b => b.line.en === 'No... I am not.'), bass: Music.target.bass };
+    // dois pisões de verdade: em cima dele, caindo
+    const stomp = () => { const B = Ents.types.king.body(e); P.x = e.cx - P.w / 2; P.y = B.y - P.h - 60; P.py = P.y; P.vy = 200; P.vx = 0; for (let i = 0; i < 40 && e.iT <= 0; i++) H.step(1); H.step(20); };
+    stomp(); out.hp1 = e.hp; stomp(); out.round = e.round;
+    return out;
+  });
+  expect(r2.st === 'stun' && r2.hp === 4 && r2.scale < 1.2 && r2.said && r2.bass === 1, `encolheu e caiu ferido; o baixo voltou (${JSON.stringify(r2)})`);
+  expect(r2.hp1 === 2 && r2.round === 1, `dois pisões terminam a rodada (${JSON.stringify(r2)})`);
+}, LC);
+
+test('Castelo F: o Rei, 1ª rodada sem inglês — com o Rei embaixo, o gancho derruba a luminária nele e ele encolhe e cai (sem a luz da pergunta)', async ({ page }) => {
+  await page.evaluate(HELPC);
+  const r = await page.evaluate(() => {
+    NEXY.World.setTarget('thronegate', 'small'); H.step(60); H.noEnemies();
+    H.tp(337, 15, 999); H.step(200); const e = King.ent, lamp = Ents.list.find(q => q.type === 'lamp' && q.opts.drop && Math.abs(q.x - 342 * TS) < 80);
+    e.cx = lamp.x + lamp.w / 2; P.invuln = 999;
+    H.tp(340, 15, 999); H.step(2); H.press('jump'); Input.held.jump = true; H.step(16); Input.held.jump = false;
+    const out = { best: Hook.best === lamp }; e.cx = lamp.x + lamp.w / 2; H.press('hook'); for (let i = 0; i < 90; i++) { H.step(1); P.invuln = 999; e.cx = lamp.x + lamp.w / 2; if (e.state !== 'fight') break; }
+    for (let i = 0; i < 70; i++) { H.step(1); P.invuln = 999; }
+    out.st = e.state; out.hp = e.hp; out.scale = +e.scale.toFixed(2);
+    return out;
+  });
+  expect(r.best && r.st === 'stun' && r.hp === 6 && r.scale < 1.3, `a luminária derruba o Rei (${JSON.stringify(r)})`);
+}, LC);
+
+test('Castelo F: o Rei, 2ª rodada — ele some; WHERE ARE YOU? → o castelo diz o esconderijo (para escutar); chegando lá ele aparece e cai ferido; sem inglês, o pulso mostra o brilho dele; 3ª rodada — ele leva a Echo (sem gancho e sem pulso); WHO ARE YOU? → I... I AM... e ele se ajoelha; a Echo volta', async ({ page }) => {
+  await page.evaluate(HELPC);
+  const r0 = await page.evaluate(() => {
+    NEXY.World.setTarget('thronegate', 'small'); H.step(60); HC.hit(10, 26); HC.hit(82, 20); HC.hit(85, 20); HC.hit(152, 20); HC.hit(158, 20); H.noEnemies();
+    H.tp(337, 15, 999); H.step(200); const e = King.ent; King.forceHide = 'statues'; King.roundOver(e); for (let i = 0; i < 150; i++) { H.step(1); P.invuln = 999; }
+    const out = { st: e.state, round: e.round, hide: e.hide };
+    H.tp(334, 15, 999); H.step(4); HC.ask('throne', ['WHERE']); return out;
+  });
+  expect(r0.st === 'hidden' && r0.round === 1 && r0.hide === 'statues', `escondido (${JSON.stringify(r0)})`);
+  await page.evaluate(() => HC.settle());
+  const r1 = await page.evaluate(() => {
+    const e = King.ent, b = Castle.bubbles.find(q => q.line.en === 'I am between the statues.'), out = { said: !!b, listen: b && b.listen > 0, told: e.told };
+    H.set(['right']); for (let i = 0; i < 400 && e.state === 'hidden'; i++) { H.step(1); P.invuln = 999; } H.set([]);
+    out.st = e.state; out.hp = e.hp; out.col = Math.round(P.cx / TS);
+    // sem inglês: na próxima vez ele se esconde de novo; o pulso mostra o brilho
+    e.stateT = 0.01; for (let i = 0; i < 10; i++) H.step(1); out.again = e.state;
+    H.tp(Math.floor(KING.hides[e.hide].c) - 3, 15, 999); H.step(20); EchoPulse.cool = 0; EchoPulse.fire(); out.pinged = e.pinged > 0;
+    return out;
+  });
+  expect(r1.said && r1.listen && r1.told, `o castelo diz onde ele está (${JSON.stringify(r1)})`);
+  expect(r1.st === 'stun' && r1.hp === 4 && r1.col >= 348 && r1.col <= 352, `chegando lá, ele aparece e cai ferido (${JSON.stringify(r1)})`);
+  expect(r1.again === 'hidden' && r1.pinged, `o pulso mostra o brilho (${JSON.stringify(r1)})`);
+  const r2 = await page.evaluate(() => {
+    const e = King.ent; King.roundOver(e); for (let i = 0; i < 120; i++) { H.step(1); P.invuln = 999; }
+    const out = { round: e.round, caged: King.caged, echo: Echo.hidden, hook: Hook.available() };
+    H.tp(334, 15, 999); H.step(4); HC.ask('throne', ['WHO', 'ARE', 'YOU']); return out;
+  });
+  expect(r2.round === 2 && r2.caged && r2.echo && !r2.hook, `ele levou a Echo: sem gancho (${JSON.stringify(r2)})`);
+  await page.evaluate(() => HC.settle());
+  const r3 = await page.evaluate(() => { for (let i = 0; i < 260; i++) { H.step(1); P.invuln = 999; } const e = King.ent; return { st: e.state, said: Castle.bubbles.some(b => b.line.en === 'I... I am...'), echo: Echo.hidden, music: Music.variant }; });
+  expect(r3.st === 'kneel' && r3.said && !r3.echo && r3.music === 'castle', `WHO ARE YOU?: ele se ajoelha e a Echo volta (${JSON.stringify(r3)})`);
+}, LC);
+
+test('Castelo F: o Rei, 3ª rodada sem inglês — os cacos devolvidos pelo espelho (ou tiros) quebram as 5 cápsulas da coroa e ele se ajoelha; morrer na luta faz o Rei voltar ao começo da rodada e a Echo voltar', async ({ page }) => {
+  await page.evaluate(HELPC);
+  const r = await page.evaluate(() => {
+    NEXY.World.setTarget('thronegate', 'small'); H.step(60); H.noEnemies();
+    H.tp(337, 15, 999); H.step(200); const e = King.ent; King.roundOver(e); King.roundOver(e); for (let i = 0; i < 120; i++) { H.step(1); P.invuln = 999; }
+    const out = { round: e.round, caged: King.caged };
+    // morrer: a Echo volta e ele recomeça a rodada (e leva a Echo de novo)
+    P.invuln = 0; P.aura = false; P.die(); for (let i = 0; i < 200 && P.dead; i++) H.step(1); out.back = !Echo.hidden || King.caged;
+    for (let i = 0; i < 120; i++) { H.step(1); P.invuln = 999; } out.again = King.caged && e.round === 2 && e.crown === KING.crown;
+    // os tiros devolvidos quebram a coroa
+    for (let k = 0; k < 5; k++) { const B = Ents.types.king.body(e); EnemyFire.list.push({ x: B.x + B.w / 2, y: B.y + 20, vx: 0, vy: 0, life: 1, trail: [], friendly: true }); for (let i = 0; i < 30; i++) { H.step(1); P.invuln = 999; } }
+    for (let i = 0; i < 200; i++) { H.step(1); P.invuln = 999; }
+    out.st = e.state; out.crown = e.crown; out.echo = Echo.hidden;
+    return out;
+  });
+  expect(r.round === 2 && r.caged, `3ª rodada com a Echo presa (${JSON.stringify(r)})`);
+  expect(r.back && r.again, `morrer: recomeça a rodada (${JSON.stringify(r)})`);
+  expect(r.crown === 0 && r.st === 'kneel' && !r.echo, `a coroa quebrada: ele se ajoelha e a Echo volta (${JSON.stringify(r)})`);
 }, LC);
 
 test('Castelo: o gancho só existe no castelo; pendurada, ↑ sobe e ↓ desce na corda; pular solta com impulso; o golpe solta; o vento da ponte empurra para trás', async ({ browser }) => {

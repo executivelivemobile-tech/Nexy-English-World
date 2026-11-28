@@ -19,12 +19,12 @@ function loadData() {
   const store = {};
   const ctx = { document: { getElementById: () => null }, localStorage: { getItem: () => null, setItem() {} }, window: {}, console };
   vm.createContext(ctx);
-  vm.runInContext(src + '\n;this.__ = { WORDS, CREATURES, ECHO, MASTER_WORDS, LEVELS, PROLOGUE, ENGINE, PALACE, CITY, POWERS, SENTINEL, FORT, CASTLE };', ctx);
+  vm.runInContext(src + '\n;this.__ = { WORDS, CREATURES, ECHO, MASTER_WORDS, LEVELS, PROLOGUE, ENGINE, PALACE, CITY, POWERS, SENTINEL, FORT, CASTLE, KING };', ctx);
   return ctx.__;
 }
 
 function build() {
-  const { WORDS, CREATURES, ECHO, MASTER_WORDS, LEVELS, PROLOGUE, ENGINE, PALACE, CITY, POWERS, SENTINEL, FORT, CASTLE } = loadData();
+  const { WORDS, CREATURES, ECHO, MASTER_WORDS, LEVELS, PROLOGUE, ENGINE, PALACE, CITY, POWERS, SENTINEL, FORT, CASTLE, KING } = loadData();
   const out = [], seen = new Set();
   const add = (who, text, prompt) => {
     if (!text || !/[A-Za-z]/.test(text)) return;
@@ -117,6 +117,11 @@ function build() {
   add('door', CASTLE.row2.reply.en); add('door', speakable(CASTLE.row2.answer.concat('?')));
   for (const k in CASTLE.row2.tips || {}) add('echo', CASTLE.row2.tips[k].en);
   for (const k in LEVELS.castle.keySpots) add('door', LEVELS.castle.keySpots[k].en);
+  // a sala das lembranças (o espelho) e o Rei (o castelo responde por ele; a Echo explica)
+  for (const k of ['yes', 'no', 'song']) add('door', CASTLE.memory[k].en);
+  for (const r of KING.rounds) { add('door', inscription(r.lie)); if (r.reply) add('door', r.reply.en); for (const k in r.tips || {}) add('echo', r.tips[k].en); }
+  for (const k in KING.hides) add('door', KING.hides[k].en);
+  add('door', 'Who are you?'); add('door', 'Are you big?'); add('door', 'Where are you?');
   // Grimório → PODERES: o botão de ouvir
   for (const p of ['Echo pulse', 'Echo shot', 'Voice mode', 'Heart of words', 'To be ring', 'Warp card', 'Gold card', 'Compass of words', 'Seal of the law', 'Question hook', 'Key']) add('echo', p, alone(p));
 

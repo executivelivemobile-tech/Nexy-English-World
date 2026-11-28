@@ -10,12 +10,13 @@
    silêncio, o salão com vitrais que são telas e as palavras roubadas passando nelas. */
 const Castle = {
   flags: {}, bubbles: [], realDoor: 0, forceDoor: null, gustK: 0, flash: 0, boltT: 5, bolt: null, lastPh: 0,
-  reset() { this.flags = {}; this.bubbles = []; this.gustK = 0; this.flash = 0; this.boltT = 5; this.bolt = null; this.hasKey = false; this.noiseT = 0; Hook.reset(); },
+  reset() { this.flags = {}; this.bubbles = []; this.gustK = 0; this.flash = 0; this.boltT = 5; this.bolt = null; this.hasKey = false; this.noiseT = 0; Hook.reset(); King.reset(); },
   active() { return !!(World.level && World.level.bg === 'castle'); },
   // a porta de verdade do salão é sorteada a cada visita (não dá para decorar: é preciso perguntar)
   setup(level) {
     this.flags = {}; this.bubbles = []; this.realDoor = this.forceDoor != null ? this.forceDoor : Math.floor(Math.random() * 4);
     const spots = Object.keys(level.keySpots || {}); this.keySpot = this.forceKey || spots[Math.floor(Math.random() * spots.length)] || null; this.hasKey = false;
+    this.setup3();   // a sala das lembranças: onde está a caixinha de música
   },
   enter(viaTransition) {
     if (Game.noIntro) return;
@@ -26,7 +27,7 @@ const Castle = {
   // o vento da ponte levadiça: ciclo de 7 s no relógio da simulação. 0 calmo · 1 aviso (a chuva entorta) · 2 rajada
   windPhase() { const t = Game.simTime % 7; return t < 4.6 ? 0 : t < 5.4 ? 1 : 2; },
   windAt(x) { const w = World.level.wind; if (!w) return false; const c = x / TS; return c >= w.c0 && c < w.c1 + 1; },
-  respawn() { Hook.reset(); this.bubbles = []; },
+  respawn() { Hook.reset(); this.bubbles = []; King.respawn(); },
   update(dt) {
     if (!this.active()) return;
     // a rajada empurra para trás (para longe do castelo): no ar e na corda bem mais que no chão
@@ -72,7 +73,9 @@ const Castle = {
       Game.later(1.3, () => Ents.types.drawbridge.lower(br));
     } else if (r.target === 'door') this.doorAnswer(d);
     else if (r.target === 'portrait') this.portraitAnswer(d);
-    else if (r.target === 'king') this.kingAnswer(d, r);
+    else if (r.target === 'king' && d.id === 'king') this.kingAnswer(d, r);
+    else if (r.target === 'king') King.answer(d, r);   // o atril do trono: o castelo responde pelo Rei
+    else if (r.target === 'memory') this.memoryAnswer(d, r);   // a sala das lembranças: o espelho diz YES ou NO
   },
   // a frase não é uma pergunta (ou é outra pergunta): a coisa fica calada (…); a Echo explica (Sentence.enact → tip)
   silent(d) {
@@ -84,6 +87,8 @@ const Castle = {
   speaker(d) {
     if (d.ent && d.ent.type === 'castledoor') return { x: d.ent.x + d.ent.w / 2, y: d.ent.y - 10 };
     if (d.ent && d.ent.opts.look === 'portrait') return { x: d.ent.x + 16, y: d.ent.y - 260 };
+    if (d.ent && d.ent.type === 'thing') { const m = this.mirrorPos(); return m; }
+    if (d.id === 'throne' && King.ent) { const e = King.ent; return { x: e.cx, y: e.cy - 70 * e.scale - 20 }; }
     const br = d.id === 'gate' && Ents.list.find(e => e.type === 'drawbridge');
     if (br) { const f = Ents.types.drawbridge.face(br); Cam.focusX = f.x - 2 * TS; Cam.focusT = 2.2; return { x: f.x, y: f.y - 52 }; }
     return { x: d.x + 16, y: d.y - 70 };
@@ -248,7 +253,7 @@ const Castle = {
       for (const s of [1, -1]) { ctx.beginPath(); for (let i = 0; i <= 10; i++) { const px = x + 6 + (w - 12) * i / 10, py = y + h * 0.35 + s * (i - 5) * 9; ctx.moveTo(px + 3, py); ctx.ellipse(px, py, 3, 2, 0, 0, Math.PI * 2); } ctx.stroke(); }
       rrect(ctx, x + w / 2 - 9, y + h * 0.35 - 7, 18, 16, 3); ctx.fillStyle = '#18141f'; ctx.fill(); ctx.strokeStyle = AMBER(0.6); ctx.stroke();
       R.draw(R.text('THE GALLERY', '800 9px Orbitron, Inter, sans-serif', AMBER(0.9), null, 0), x + w / 2, y + h * 0.7, 1, 0.9);
-    } else if (!this.drawDecor2(ctx, e, x, y)) Fort.drawDecor(ctx, e, x, y);
+    } else if (!this.drawDecor2(ctx, e, x, y) && !this.drawDecor3(ctx, e, x, y)) Fort.drawDecor(ctx, e, x, y);
   },
 };
 
@@ -259,7 +264,7 @@ const Hook = {
   state: null, ax: 0, ay: 0, L: 0, target: null, flyT: 0, best: null, cool: 0,
   RANGE: 256, MINL: 40,
   reset() { this.state = null; this.target = null; this.best = null; this.cool = 0; this.flyT = 0; },
-  available() { return !!(World.level && World.level.hook) && Game.echoBorn; },
+  available() { return !!(World.level && World.level.hook) && Game.echoBorn && !Echo.hidden; },   // o Rei levou a Echo: sem gancho
   hand() { return { x: P.cx + P.facing * 6, y: P.y + 14 }; },
   point(e) { return e.hookAt ? e.hookAt : { x: e.x + e.w / 2, y: e.y + e.h / 2 }; },
   // o alvo: o mais perto dentro do alcance, de preferência à frente; argolas só acima da mão. No ar, a argola ganha da
@@ -751,12 +756,21 @@ BG.makeCastleHall = function () {
   }
   return s;
 };
+// os trechos da tela que estão dentro do castelo (level.inside) e os de fora (o resto)
+Castle.spans = function (camX) {
+  const ins = [];
+  for (const [a, b] of World.level.inside || []) { const x0 = Math.max(0, a * TS - camX), x1 = Math.min(CFG.VIEW_W, (b + 1) * TS - camX); if (x1 > x0) ins.push([x0, x1]); }
+  const out = []; let x = 0;
+  for (const [a, b] of ins.sort((p, q) => p[0] - q[0])) { if (a > x) out.push([x, a]); x = Math.max(x, b); }
+  if (x < CFG.VIEW_W) out.push([x, CFG.VIEW_W]);
+  return { ins, out };
+};
 BG.drawCastle = function (ctx, camX, camY, time) {
   if (!this.castleFar) { this.castleFar = this.makeCastleFar(); this.castleKeep = this.makeCastleKeep(); this.castleHall = this.makeCastleHall(); }
-  const facade = 76 * TS - camX, fl = Castle.flash;
+  const fl = Castle.flash, sp = Castle.spans(camX);
   // FORA: o céu, as montanhas, a cidade, o castelo com as antenas
-  if (facade > 0) {
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, Math.min(CFG.VIEW_W, facade + 40), CFG.VIEW_H); ctx.clip();
+  if (sp.out.length) {
+    ctx.save(); ctx.beginPath(); for (const [a, b] of sp.out) ctx.rect(a - (a > 0 ? 40 : 0), 0, b - a + (a > 0 ? 40 : 0), CFG.VIEW_H); ctx.clip();
     const fx = -((camX * 0.08) % 1920), fy = -(camY * 0.04);
     ctx.drawImage(this.castleFar.c, fx, fy, 1920, 540); ctx.drawImage(this.castleFar.c, fx + 1920, fy, 1920, 540);
     if (Castle.bolt && fl > 0.2) {
@@ -774,9 +788,9 @@ BG.drawCastle = function (ctx, camX, camY, time) {
     }
     ctx.restore();
   }
-  // DENTRO: a parede do fundo do salão (a fachada cobre a emenda)
-  if (facade < CFG.VIEW_W) {
-    ctx.save(); ctx.beginPath(); ctx.rect(Math.max(0, facade), 0, CFG.VIEW_W, CFG.VIEW_H); ctx.clip();
+  // DENTRO: a parede do fundo do salão (as paredes cobrem as emendas)
+  if (sp.ins.length) {
+    ctx.save(); ctx.beginPath(); for (const [a, b] of sp.ins) ctx.rect(a, 0, b - a, CFG.VIEW_H); ctx.clip();
     const hx = -(((camX - 76 * TS) * 0.45) % 1024), hy = -40 - (camY - 10 * TS) * 0.2;
     for (let k = -1; k < 3; k++) ctx.drawImage(this.castleHall.c, hx + k * 1024, hy, 1024, 540);
     this.drawLibrary(ctx, camX, camY, time);   // a biblioteca: as estantes cobrem os arcos
@@ -787,10 +801,11 @@ BG.drawCastle = function (ctx, camX, camY, time) {
 // a chuva da tempestade por cima de tudo (só fora); entorta para trás quando vem a rajada. O clarão do raio cobre a tela.
 Castle.drawFront = function (ctx, camX, camY) {
   if (!this.active()) return;
-  const facade = 76 * TS - camX, t = Game.time, wind = this.gustK;
+  const t = Game.time, wind = this.gustK, sp = this.spans(camX);
   this.drawNoise(ctx, camX, camY);   // os anéis de som da biblioteca
-  if (facade > 0) {
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, Math.min(CFG.VIEW_W, facade), CFG.VIEW_H); ctx.clip();
+  King.drawWaves(ctx, camX, camY);   // as ondas do chão do trono
+  if (sp.out.length) {
+    ctx.save(); ctx.beginPath(); for (const [a, b] of sp.out) ctx.rect(a, 0, b - a, CFG.VIEW_H); ctx.clip();
     ctx.strokeStyle = 'rgba(190,200,230,0.22)'; ctx.lineWidth = 1; ctx.beginPath();
     const slant = -4 - wind * 16;
     for (let i = 0; i < 90; i++) {
@@ -799,5 +814,5 @@ Castle.drawFront = function (ctx, camX, camY) {
     }
     ctx.stroke(); ctx.restore();
   }
-  if (this.flash > 0.02) { ctx.fillStyle = `rgba(230,235,255,${(this.flash * (facade > 0 ? 0.22 : 0.08)).toFixed(3)})`; ctx.fillRect(0, 0, CFG.VIEW_W, CFG.VIEW_H); }
+  if (this.flash > 0.02) { ctx.fillStyle = `rgba(230,235,255,${(this.flash * (sp.out.length ? 0.22 : 0.08)).toFixed(3)})`; ctx.fillRect(0, 0, CFG.VIEW_W, CFG.VIEW_H); }
 };

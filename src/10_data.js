@@ -167,6 +167,10 @@ const WORDS = {
   TABLE:   { cls: 'noun', pt: 'mesa', say: 'table', lore: 'Na galeria, a mesa esconde o que está embaixo dela: UNDER THE TABLE.' },
   LAMP:    { cls: 'noun', pt: 'luminária / lâmpada', say: 'lamp', lore: 'Pendurada no teto da galeria. O que está ON THE LAMP só cai com um puxão do gancho.' },
   STATUES: { cls: 'noun', pt: 'estátuas', say: 'statues', lore: 'Duas estátuas mudas, com a mão sobre a boca. BETWEEN THE STATUES = no meio delas.' },
+  BED:     { cls: 'noun', pt: 'cama', say: 'bed', lore: 'A cama do Rei, na Sala das Lembranças. O que ele guardava UNDER THE BED?' },
+  THRONE:  { cls: 'noun', pt: 'trono', say: 'throne', lore: 'O trono do Rei do Silêncio, no alto do castelo, aberto para a tempestade.' },
+  MIRROR:  { cls: 'noun', pt: 'espelho', say: 'mirror', lore: 'O espelho das lembranças só diz YES ou NO. Como poder, devolve os tiros para quem atirou.' },
+  BOOMERANG: { cls: 'noun', pt: 'bumerangue', say: 'boomerang', lore: 'Vai, acerta o que encontra e volta trazendo o que pegou. Como uma pergunta: vai e volta com a resposta.' },
 };
 const CREATURES = {
   CRAWLER: { pt: 'rastejante', say: 'Crawler', lore: 'Rasteja porque nunca aprendeu a falar.' },
@@ -180,6 +184,7 @@ const CREATURES = {
   BAT:      { pt: 'morcego', say: 'Bat', lore: 'Dorme de cabeça para baixo no teto. Quando a Nexy passa embaixo, mergulha em onda. Pisão, fogo ou martelo derrubam.' },
   EYE:      { pt: 'olho de ferro', say: 'Iron eye', lore: 'Vigia a galeria com um facho de luz. Se te vê, os guardas te põem para fora da sala. O facho não atravessa os pilares.' },
   WARDEN:   { pt: 'guardião de ferro', say: 'Iron Warden', lore: 'Escreve as leis do forte numa tábua de ferro. Reescreva a lei e ele cai; ou jogue nele as bolas de ferro que ele mesmo solta.' },
+  KING:     { pt: 'rei do silêncio', say: 'Silent King', lore: 'Roubou as palavras da cidade e calou o castelo. Não tem voz: quando uma pergunta o obriga a responder, é o castelo que responde por ele.' },
   MOTH:     { pt: 'mariposa de papel', say: 'Paper moth', lore: 'Mora nas estantes da Biblioteca do Silêncio. Dorme até ouvir barulho (correr, cair de alto); acordada, voa atrás da Nexy. Um pisão rasga o papel.' },
   MIMIC:    { pt: 'mímico', say: 'Mimic', lore: 'Finge ser uma porta do castelo. Uma pergunta (ARE YOU A DOOR?) o obriga a dizer a verdade. Pisão fecha a boca dele por um instante; com giro, ele se quebra.' },
 };
@@ -263,6 +268,21 @@ const ECHO = {
     library: [{ en: 'Shh... walk slowly.', pt: 'A Biblioteca do Silêncio. Correr e cair de alto fazem barulho, e o barulho acorda as mariposas de papel.' }],
     moth: [{ en: 'A paper moth! It can hear you!', pt: 'Uma mariposa de papel acordou com o barulho! Um pisão rasga o papel. Ande devagar para ela não acordar.' }],
     row2: [{ en: 'Where is the book?', pt: 'As pedras dizem THE BOOK IS WHERE. Faça a pergunta: a palavra de pergunta vai na frente, depois o verbo.' }],
+    // a Sala das Lembranças e o Rei
+    memory: [{ en: 'The mirror says yes or no.', pt: 'O espelho das lembranças só responde YES ou NO. A caixinha de música do Rei está escondida aqui: pergunte nas coisas da sala (↑).' }],
+    memoryNear: [{ en: 'Close!', pt: 'Quase! O lugar é essa coisa, mas não com essa palavra. Tente outra: UNDER, ON, BEHIND, IN.' }],
+    memoryFar: [{ en: 'Not here. Try another thing.', pt: 'Não está nessa coisa. Pergunte em outra.' }],
+    musicBox: [{ en: 'He could sing!', pt: 'Ontem o Rei podia cantar. A música abriu a porta do trono.' }],
+    mirror: [{ en: 'A mirror! Press F.', pt: 'Um ESPELHO! Aperte F (Y no controle) na hora certa: o tiro que bater nele volta para quem atirou.' }],
+    boomerang: [{ en: 'A boomerang! Press F.', pt: 'Um BUMERANGUE! Aperte F: ele vai, acerta e volta trazendo o que pegou no caminho.' }],
+    kingWake: [{ en: 'The Silent King!', pt: 'O Rei do Silêncio! Ele não fala... mas o castelo responde por ele. Pergunte no atril (↑).' }],
+    kingBig: [{ en: 'He says he is big. Is he?', pt: 'A máscara dele diz I AM BIG. Pergunte se é verdade: o castelo não pode mentir.' }],
+    kingDown: [{ en: 'He is small! Now!', pt: 'Ele encolheu e caiu! Agora: pisão, laser, fogo, martelo, bumerangue!' }],
+    kingWhere: [{ en: 'Where is he?', pt: 'Ele sumiu! Pergunte onde ele está e escute a resposta. Depois vá até lá.' }],
+    kingFound: [{ en: 'There he is!', pt: 'Achou! Ele está aberto: bata nele!' }],
+    kingEcho: [{ en: 'Nexy! Help!', pt: 'O Rei levou a Echo! Sem ela, sem dicas e sem gancho. Você sabe a pergunta: quem é ele?' }],
+    kingCrown: [{ en: 'The crown!', pt: 'A coroa dele brilha: cada palavra roubada pode ser quebrada.' }],
+    kingEnd: [{ en: 'He has no words...', pt: 'Ele não consegue responder. Ele não tem palavras... nem a voz.' }],
 
   },
 };
@@ -378,6 +398,9 @@ const POWERS = {
   fire:   { word: 'FIRE', pt: 'Fogo', say: 'Fire!', info: 'F (Y no controle, SHOT no toque) solta bolas de fogo que quicam pelo chão. Até 2 de cada vez.' },
   hammer: { word: 'HAMMER', pt: 'Martelo', say: 'Hammer!', info: 'F (Y, SHOT) golpeia de perto: derruba quem estiver na frente e quebra o ferro rachado.' },
   clock:  { word: 'CLOCK', pt: 'Relógio', say: 'Clock!', info: 'F (Y, SHOT) para o tempo por 5 segundos: pedras, olhos, ferro e inimigos ficam parados. Depois ele se gasta.', time: 5 },
+  // O CASTELO: mais dois (devolver e trazer)
+  mirror:    { word: 'MIRROR', pt: 'Espelho', say: 'Mirror!', info: 'F (Y, SHOT) levanta o espelho por um instante: o tiro que bater nele volta para quem atirou (e machuca).' },
+  boomerang: { word: 'BOOMERANG', pt: 'Bumerangue', say: 'Boomerang!', info: 'F (Y, SHOT) joga o "?": ele vai, acerta quem encontrar e volta trazendo orbes, letras e palavras que pegou no caminho.' },
 };
 /* ============================== O FORTE DE FERRO · CAN YOU? ==============================
    A chegada (1ª visita) ensina CAN antes da primeira pedra. O GUARDIÃO escreve uma lei por rodada na tábua (rounds):
@@ -453,6 +476,37 @@ const CASTLE = {
   // ainda não é pergunta: a Echo avisa nessa hora
   row2: { words: ['THE BOOK', 'IS', 'WHERE'], answer: ['WHERE', 'IS', 'THE BOOK'], reply: { en: 'It is here! Take it.', pt: 'Está aqui! Pegue. (O livro voa até você.)' },
     tips: { 'WHERE THE BOOK IS': { en: 'Where... the book is? The verb!', pt: 'Quase! Numa pergunta, depois do WHERE vem o verbo: WHERE IS...?' } } },
+  // a Sala das Lembranças: a caixinha de música do Rei está numa destas (sorteado): o espelho só diz YES ou NO
+  memory: {
+    things: { BED: ['UNDER', 'ON'], TABLE: ['UNDER', 'ON'], CLOCK: ['BEHIND'], BOX: ['IN'] },
+    yes: { en: 'Yes, it is!', pt: 'Sim, está! (A caixinha de música aparece.)' },
+    no: { en: 'No, it is not.', pt: 'Não, não está.' },
+    song: { en: 'Yesterday, the King could sing.', pt: 'Ontem, o Rei podia cantar.' },
+    quick: 2,   // achou com até 2 perguntas: uma vida
+  },
+};
+/* ============================== O REI DO SILÊNCIO (o chefe do castelo) ==============================
+   Ele não tem voz: quando a pergunta o obriga a responder, quem responde é o castelo (a voz antiga das portas, que era
+   dele). 3 rodadas: a mentira (I AM BIG) → ARE YOU BIG? · o esconderijo → WHERE ARE YOU? (escutar e ir até lá) · ele
+   leva a Echo → WHO ARE YOU? (sem dicas: a pergunta inteira). Sem inglês: a luminária derrubada nele (gancho), o
+   pulso que mostra o esconderijo, os tiros devolvidos pelo ESPELHO e as cápsulas da coroa. */
+const KING = {
+  hp: 6, stun: 6, light: 2,
+  rounds: [
+    { id: 'big', lie: 'I AM BIG.', mold: ['_', 'YOU', 'BIG', '?'], answer: ['ARE'], reply: { en: 'No... I am not.', pt: 'Não... não sou. (A mentira se desfaz e ele encolhe.)' },
+      tips: { IS: { en: 'You? Then are!', pt: 'Com YOU o verbo é ARE: ARE YOU BIG?' }, CAN: { en: 'Can you big? No: are you big?', pt: 'Para o que ele É, use ARE.' }, '*': { en: 'Is it true? Ask him!', pt: 'Pergunte se ele é grande: o verbo na frente, depois YOU.' } } },
+    { id: 'where', lie: '. . .', mold: ['_', 'ARE', 'YOU', '?'], answer: ['WHERE'],
+      tips: { WHO: { en: 'Who? We know who. Where!', pt: 'WHO = quem. Você quer saber ONDE ele está: WHERE.' }, WHAT: { en: 'Where, not what!', pt: 'WHAT = o quê. Para o lugar: WHERE.' }, '*': { en: 'Where is he?', pt: 'Pergunte o LUGAR: WHERE ARE YOU?' } } },
+    { id: 'who', lie: '?', mold: ['_', '_', '_', '?'], answer: ['WHO', 'ARE', 'YOU'], reply: { en: 'I... I am...', pt: 'Eu... eu sou... (ele não consegue terminar)' } },
+  ],
+  // os esconderijos da 2ª rodada (sorteado a cada vez): o castelo diz onde ele está
+  hides: {
+    throne: { en: 'I am behind the throne.', pt: 'Estou atrás do trono.', c: 371 },
+    lamp: { en: 'I am under the lamp.', pt: 'Estou embaixo da luminária.', c: 358 },
+    statues: { en: 'I am between the statues.', pt: 'Estou entre as estátuas.', c: 350 },
+    door: { en: 'I am next to the door.', pt: 'Estou ao lado da porta.', c: 332 },
+  },
+  crown: 5,   // as cápsulas da coroa (o outro caminho da 3ª rodada)
 };
 // o SENTINELA (o chefe da 1-3): a cada rodada o núcleo fica num lugar diferente perto do escudo.
 // Quem diz no terminal onde ele está (IT IS UNDER THE SHIELD) abre o escudo por 'open' s; sem inglês, ele esquenta

@@ -92,6 +92,7 @@ Leia isto antes de mexer. O README é para pessoas; este arquivo é o mapa de tr
 | `88_fort2.js` | `Warden` (rodadas `FORT.warden.rounds`: fly/jump/see; `live`, `answer` (stun), `damage` (fora do stun só bola e fogo), `roundOver`, `ball` (cascos `iron`), ondas do martelo, `drawTablet`, `drawBall`), entidade `warden`, `WardenScene` (CAN'T → CAN), `SealPanel` (estado `seal`, painel do Baú: leitura com COULD + escalada; fechar 1ª vez abre `keepgate`), `Seal` (pulo duplo: `ok`/`jump`, força `FORT.seal.tiers[nível].k`) |
 | `90_castle.js` | O Castelo: `Castle` (`ask`/`silent`/`reply` = a 4ª Lei, `say` + `drawBubbles` = o balão do que responde, `doorAnswer`/`mimicOut`/`useDoor`, vento `windPhase`/`windAt`, raios `flash`/`bolt`, `drawSolid`, `drawLectern`, `drawDecor` (statue, arch, screen, portrait, sealed; o resto vai para `Fort.drawDecor`), `drawFront` = chuva e clarão), `Hook` (o Gancho da Pergunta: `fire`/`pick`/`latch`/`drive`/`after`/`release`; estados fly/swing/pull), entidades `ring` (`q` = o "?" de uma pergunta), `drawbridge` (`face`, `lower`, `wall`), `wordrow` + `wordstone` (a frase de pedra), `castledoor`, `mimic`; `CastleIntro` (`Save.data.met.castle`/`hook`); `BG.drawCastle` (`makeCastleFar`/`makeCastleKeep`/`makeCastleHall`) |
 | `92_castle2.js` | O Castelo, parte 2: `Castle.portraitAnswer`/`kingAnswer` (os retratos), `useSpot`/`search`/`batOut`/`giveKey` (a chave: `Castle.keySpot` sorteado em `setup` (`forceKey` fixa), `hasKey`), `ping` (o pulso acha o esconderijo), `noise`/`inLibrary`/`update2`/`drawNoise` (o barulho da biblioteca), `drawPortrait`, `drawDecor2` (clock, table); entidades `spot`, `lamp` (`onHook`), `key`, `moth`; `BG.makeCastleLibrary`/`drawLibrary` |
+| `94_castle3.js` | O Castelo, parte 3: `Castle.setup3` (`memSpot` sorteado; `forceMemory` fixa), `memoryAnswer`/`musicBox`/`useThing`/`ping3`, `mirrorPos`; entidades `thing` (as coisas da sala: painel `memBED`…, gerados no fim de `19_level_castle.js`), `musicbox`; `MirrorPower` (F levanta 0,75 s; devolve `EnemyFire` → `friendly`) e `Boomer` + entidade `boomer` (vai 0,55 s, volta, `carry` traz itens); `King` (`live` troca o atril por rodada; `answer`/`shrink`/`stun`/`damage`/`roundOver`/`breakMask`/`respawn`/`ping`/`under`+`lampHit`/`music` (camadas por `answered`)/`waves`/`shard`), entidade `king` (estados sleep/wake/fight/shrink/stun/hidden/rise/break/kneel; `hideAgain`, `takeEcho`, `crownHit`, `kneel`), `THRONE`, `Castle.drawDecor3` (mirrorwall, bed, chest, throne) |
 | `84_testmode.js` | `TestMode` (escondido para o dono: T na tela inicial ou na pausa, 5 toques em PAUSE, `#teste`): pula para trechos de cada fase (`LEVELS[].spots`), lista do que testar (localStorage próprio), ajudas; a partida de teste não grava (`Save.sandbox`) e `Game.toMap` chama `TestMode.end()` (volta o progresso, vidas e orbes) |
 | `99_boot.js` | `window.NEXY` (API de teste) e `Game.boot()` |
 
@@ -273,8 +274,8 @@ confortáveis = 3 linhas (96 px). Gigante = 44×92 px e quebra `X` (vidro rachad
 
 - **Em construção, em 4 entregas** (o dono disse "você é o engenheiro responsável": as decisões abaixo foram minhas e
   ele pode mudar). Entrega 1 (feita): a ponte levadiça, o pátio, o salão das portas e o corredor. Entrega 2 (feita): a
-  galeria e a biblioteca (300 colunas). A fase ainda **não tem saída** (a biblioteca termina na porta fechada da torre),
-  então não conta como concluída.
+  galeria e a biblioteca. Entrega 3 (feita): a sala das lembranças, MIRROR e BOOMERANG, e o Rei (380 colunas). A fase
+  ainda **não tem saída** (o Rei termina ajoelhado e aparece o aviso da próxima entrega), então não conta como concluída.
 - **Decisões de história**: o vilão é o **Rei do Silêncio** (máscara de espelho sem boca, manto de estática, coroa de
   cápsulas = as palavras roubadas; as antenas do castelo calam a cidade: "Nobody says hello" do Baú). Nada diabólico.
   A virada: a **voz antiga das portas** (Elder Rowan, o HE da tabela do TO BE) é a voz do Rei, que fugiu quando ele teve
@@ -324,16 +325,30 @@ confortáveis = 3 linhas (96 px). Gigante = 44×92 px e quebra `X` (vidro rachad
   WHERE THE BOOK IS; resolvida dá a letra E (`letter: 4`) e o "?" de argola em c276 L12); borda direita c275-299 (topo
   L16), checkpoint c278, a porta da torre fechada (c291). Outro caminho: argolas c266 L11 e c272 L10.
 - Letras: V O I estão no mapa; C e E saem durante a fase (`extraLetters: 2`; a letra com `seek` voa até a Nexy).
+- A Sala das Lembranças (300-327, chão L16, teto até L7; entra-se pela passagem c296-299 L12-15): checkpoint c301;
+  UNDER `k` c303, ON `q` c306, BEHIND `x` c309, IN `y` c312 (L12); coisas `U` cama c305, `V` mesa c311, `G` relógio
+  c317, `H` baú c322 (entidade `thing`, painel `memNOUN`: `_ IT _ THE NOUN ?`, aceita IS + preposição → `Castle.ask`
+  'memory'; ARE/CAN = calado com dica). O espelho (`decor` mirrorwall c309 L8) responde YES/NO; a coisa certa com a
+  preposição errada = `memoryNear` ("Close!"). `CASTLE.memory.things` = os pares possíveis. Achou: `musicbox` (toca,
+  COULD, `thronegate` c328-329 L10-15 sobe; ≤ 2 perguntas = vida). MIRROR `^` c320 L12, BOOMERANG `~` c325 L12.
+  Barra de 14 no castelo (as preposições chegam aqui).
+- O Salão do Trono (328-379, chão L16, céu aberto, zona `boost`): checkpoint c331, atril `@` c334 (painel `throne`,
+  `live` → `King.live`; a placa troca quando a rodada muda), o Rei `Q` c366 L9 (acorda com a Nexy depois de c336),
+  luminárias `J` c342 e c358 L5 (`lamp` com `drop`: o gancho com o Rei embaixo a derruba → `King.lampHit`; volta em 9 s),
+  estátuas c348/c352, trono c368. `KING` em `10_data.js`: hp 6 por rodada, stun 6 s, a pergunta já fere 2 (`light`).
+  Rodada 1: gigante (`e.big`/`e.scale`), anda até a Nexy (70 px/s), ondas a cada 3,4 s, 3 cacos a cada 2,8 s. Rodada 2:
+  `hidden` num esconderijo (`KING.hides`, `forceHide` fixa): cacos de lá a cada 2,6 s (brilho antes); com a resposta
+  (`told`) ou o pulso (`pinged`), chegar perto (1,8 bloco) o faz aparecer; encostar também. Rodada 3: `takeEcho`
+  (`King.caged`, `Echo.hidden`: sem dicas, sem gancho, sem pulso), anéis de 8 cacos a cada 3 s e ondas; WHO ARE YOU? →
+  `breakMask` → `kneel`; sem inglês: `crownHit` (5 cápsulas). Fora do stun só os cacos devolvidos ferem (1). Morrer:
+  `King.respawn` (a rodada fica, a Echo volta). A câmera enquadra os dois (`Cam.focusX`). Música `king` (camadas por
+  `King.answered`).
 - Poderes no castelo: WINGS `%` c44 L26, LASER `&` c91 L20, HAMMER `$` c167 L20, CLOCK `(` c217 L20, STAR `)` (invisível,
-  segredo `castle-star`) c184 L20. Os dois poderes NOVOS do castelo vêm na entrega 3 (MIRROR e BOOMERANG).
+  segredo `castle-star`) c184 L20. Os dois poderes NOVOS do castelo: MIRROR e BOOMERANG (na Sala das Lembranças).
 - Vozes: as falas novas (74) já estão em `tools/voice/lines.json`/`chunks.json`; o conector ElevenLabs não estava nesta
   sessão, então elas saem na voz do aparelho (o que só usa palavras gravadas sai na voz das portas, palavra por palavra:
   YES, YOU CAN · YES, I AM · NO, I AM NOT · IS IT A BRIDGE).
-- **Próximas entregas**: 3) Torre e Sala das Lembranças (o retrato do Rei
-  jovem só diz YES/NO: IS IT UNDER THE TABLE?, lugar sorteado, menos perguntas = mais pontos) e o Rei (rodadas ARE YOU
-  BIG? · WHERE ARE YOU? (escutar sob pressão) · WHO ARE YOU? (ele leva a Echo: sem dicas); sem inglês: derrubar os
-  lustres com o gancho e quebrar a coroa; a música começa só com o coração e cada pergunta certa devolve um instrumento).
-  4) Leitura da história do Rei (WAS/COULD), escalada (Is it a door? × Is a door?; He is 1000 years old × He has...;
+- **Próxima entrega (4)**: Leitura da história do Rei (WAS/COULD), escalada (Is it a door? × Is a door?; He is 1000 years old × He has...;
   Do you know where the key is?), a frase final "_ !" (HELLO), a cena, a Chama da Fênix, o mapa acendendo, WORLD 1 CLEAR
   com as palavras do jogador, e o caderno do aluno (o que ele acerta e erra no Mundo 1, para o castelo escolher o que
   revisar).

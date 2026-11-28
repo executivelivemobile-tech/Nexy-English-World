@@ -5,7 +5,7 @@
 # Sempre há outro caminho, mais difícil: as argolas da ponte levadiça (A), as argolas sobre o poço (pátio) e as
 # argolas do teto do salão até a janela alta (B).
 import sys
-W, H = 300, 36
+W, H = 380, 36
 m = [['.' for _ in range(W)] for _ in range(H)]
 def put(x, y, c):
     assert m[y][x] == '.', f'overlap at {x},{y}: {m[y][x]} -> {c}'
@@ -92,9 +92,29 @@ put(263, 16, 'r')
 # outro caminho: argolas sobre o vão (com uma mariposa por perto)
 put(266, 11, '0'); put(272, 10, '0'); put(269, 7, 'n')
 fill(275, 299, 16, 23, '#')               # a borda da direita (topo na linha 16) e a saída para a torre
-fill(296, 299, 4, 15, '#')                # a parede do fim (a torre vem na próxima entrega)
+fill(296, 299, 4, 11, '#')                # a parede da biblioteca (a passagem para a sala: linhas 12-15)
 put(278, 15, 'F')
 orbs(23, [216, 218, 220, 222, 238, 246]); orbs(15, [280, 282, 284, 286])
+
+# ---------------- E · A SALA DAS LEMBRANÇAS (300-327): IS IT UNDER THE BED? (o espelho só diz YES ou NO) ----------------
+fill(300, 379, 16, 35, '#')               # o chão da sala e do terraço do trono (linha 16)
+fill(296, 327, 0, 7, '#')                 # o teto da sala (o espelho fica na parede do fundo)
+put(301, 15, 'F')
+put(303, 12, 'k'); put(306, 12, 'q'); put(309, 12, 'x'); put(312, 12, 'y')   # UNDER, ON, BEHIND, IN
+# as coisas da sala (o espelho responde sobre cada uma): a cama, a mesa, o relógio, o baú
+put(305, 15, 'U'); put(311, 15, 'V'); put(317, 15, 'G'); put(322, 15, 'H')
+put(320, 12, '^')                         # MIRROR (o poder novo: devolve os tiros)
+put(325, 12, '~')                         # BOOMERANG (o poder novo: vai, acerta, volta e traz o que pegou)
+orbs(14, [302, 308, 314, 320])
+
+# ---------------- F · O SALÃO DO TRONO (328-379): o REI DO SILÊNCIO (a céu aberto, na tempestade) ----------------
+fill(328, 329, 0, 9, '#')                 # a parede da sala (a porta do trono: o alvo thronegate, c328-329 L10-15)
+fill(378, 379, 0, 15, '#')                # a parede do fim
+put(331, 15, 'F')
+put(334, 15, '@')                         # o ATRIL DO TRONO (as perguntas para o Rei)
+put(366, 9, 'Q')                          # o REI DO SILÊNCIO (dorme no trono)
+put(342, 5, 'J'); put(358, 5, 'J')        # luminárias (o gancho as derruba no Rei)
+orbs(15, [338, 346, 354, 362])
 
 rows = [''.join(r) for r in m]
 out = sys.argv[1] if len(sys.argv) > 1 else 'src/levels/castle.map'

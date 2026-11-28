@@ -184,6 +184,8 @@ Ents.reg('lamp', {
   },
   onHook(e) {
     e.swV += 2.4; SFX.clang();
+    // no salão do trono: com o Rei embaixo, o puxão a derruba nele (o outro caminho da 1ª rodada)
+    if (e.opts.drop) { if (King.under(e) && !e.falling) { e.falling = true; e.vy = 0; e.hook = null; Game.later(0.05, () => Hook.reset()); SFX.lever(); } return; }
     if (e.shook) return;
     e.shook = true;
     if (Castle.keySpot === 'lamp' && !Castle.hasKey) Castle.giveKey(e.x + 30, e.y - 10);
@@ -191,6 +193,15 @@ Ents.reg('lamp', {
   },
   update(e, dt) {
     e.swV += -e.sw * 9 * dt; e.swV *= 1 - 1.2 * dt; e.sw += e.swV * dt; if (e.ping > 0) e.ping -= dt;
+    if (e.falling) {
+      if (e.y0 == null) e.y0 = e.y;
+      e.vy += 1800 * dt; e.y += e.vy * dt;
+      const k = King.ent;
+      if (k && overlap(e, Ents.types.king.body(k))) { e.falling = false; e.gone = 9; e.y = -999; King.lampHit(); SFX.glass(); SFX.slam(); Game.shake(6); FX.burst(k.cx, k.cy - 30, 40, 'c', 280, { life: 0.8, g: 500 }); }
+      else if (e.y > King.floorY()) { e.falling = false; e.gone = 9; e.y = -999; SFX.glass(); FX.burst(e.x + 30, King.floorY() - 10, 30, 'c', 240, { life: 0.7, g: 500 }); }
+    }
+    // a luminária volta (uma nova desce da corrente) depois de alguns segundos
+    if (e.gone > 0) { e.gone -= dt; if (e.gone <= 0) { e.y = e.y0; e.hook = 'ring'; e.hookAt = { x: e.x + 30, y: e.y + 2 }; e.vy = 0; } }
   },
   draw(ctx, e, x, y) {
     const cx = x + 30, t = e.t;
@@ -299,7 +310,8 @@ BG.drawLibrary = function (ctx, camX, camY, time) {
   const L = World.level.library; if (!L) return;
   const x0 = L[0] * TS - camX; if (x0 > CFG.VIEW_W) return;
   if (!this.castleLib) this.castleLib = this.makeCastleLibrary();
-  ctx.save(); ctx.beginPath(); ctx.rect(Math.max(0, x0), 0, CFG.VIEW_W, CFG.VIEW_H); ctx.clip();
+  const x1 = (L[1] + 1) * TS - camX; if (x1 < 0) return;
+  ctx.save(); ctx.beginPath(); ctx.rect(Math.max(0, x0), 0, Math.min(CFG.VIEW_W, x1) - Math.max(0, x0), CFG.VIEW_H); ctx.clip();
   const lx = -(((camX - L[0] * TS) * 0.45) % 1024) + Math.max(0, x0) * 0, ly = -60 - (camY - 4 * TS) * 0.2;
   for (let k = -1; k < 3; k++) ctx.drawImage(this.castleLib.c, lx + k * 1024, ly, 1024, 600);
   // páginas soltas, descendo devagar e girando
