@@ -64,6 +64,10 @@ button { font: inherit; color: inherit; }
   background: radial-gradient(circle at 40% 40%, var(--mag-hi) 0 18%, var(--mag) 46%, rgba(217,70,239,0) 74%);
   box-shadow: 0 0 8px rgba(217,70,239,.75); }
 #lives b { font: 500 10px var(--f-mono); letter-spacing: .18em; color: var(--txt-2); margin-left: 3px; }
+/* a Chama da Fênix (do castelo em diante): uma gota de fogo por renascer que ainda resta na fase */
+#flames { display: flex; gap: 4px; align-items: center; }
+#flames i { width: 8px; height: 12px; display: block; border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%; background: rgba(255,255,255,.12); }
+#flames i.on { background: linear-gradient(180deg, #fff1c4 0%, #fb923c 45%, #d946ef 100%); box-shadow: 0 0 8px rgba(251,146,60,.8); }
 .mono { font-family: var(--f-mono); font-size: 11px; letter-spacing: .2em; color: var(--txt); font-variant-numeric: tabular-nums; }
 #letters { display: flex; gap: 6px; }
 #letters span { font: 700 12px var(--f-display); width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
@@ -516,6 +520,20 @@ body.touch.titling #touch { display: none; }   /* no título, os botões de toqu
 #chest .c-opts.tight .copt { padding: 7px 24px; font-size: 16px; }
 #chest .cm-line b { color: var(--mag-hi); font-weight: 700; }
 #chest .cm-line.say { border-color: var(--mag-glow); box-shadow: var(--neon-mag); }
+/* WORLD 1 CLEAR: as palavras do jogador e o caderno */
+#chest.world { gap: 9px; padding-top: 62px; }
+#chest.world > * { flex-shrink: 0; }
+#chest .wc-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 860px; max-height: 84px; overflow-y: auto; padding: 2px; flex-shrink: 0; }
+#chest .wc-w { min-width: 0; padding: 3px 9px; font: 700 9px var(--f-display); letter-spacing: .1em; border-radius: 12px; }
+#chest .wc-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 26px; width: 820px; max-width: 100%; }
+#chest .wc-row { display: grid; grid-template-columns: 104px 1fr 70px 62px; align-items: center; column-gap: 8px; }
+#chest .wc-row .c { font: 500 10px var(--f-mono); letter-spacing: .1em; color: var(--txt-3); text-align: right; }
+#chest .wc-row .n { font: 700 11px var(--f-display); letter-spacing: .14em; color: #fff; }
+#chest .wc-row .bar { height: 5px; border-radius: 3px; background: var(--line-2); overflow: hidden; }
+#chest .wc-row .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--cy), var(--mag)); box-shadow: 0 0 8px rgba(217,70,239,.6); }
+#chest .wc-row .v { font: 700 9px var(--f-display); letter-spacing: .2em; color: var(--txt-3); text-align: right; }
+#chest .wc-row.strong .v { color: var(--cy); } #chest .wc-row.review .v { color: var(--mag-hi); }
+@media (max-width: 700px) { #chest .wc-rows { grid-template-columns: 1fr; } }
 #cardicon { display: block; width: 18px; height: 12px; border-radius: 3px; border: 1px solid #f0abfc; background: linear-gradient(180deg, #12091a 40%, #22d3ee 40%, #22d3ee 58%, #12091a 58%); box-shadow: 0 0 10px rgba(217,70,239,.6); }
 #cineskip { position: absolute; right: 22px; bottom: 18px; font: 500 9px var(--f-display); letter-spacing: .3em; color: var(--txt-3); opacity: 0; transition: opacity .4s; pointer-events: none; z-index: 6; }
 #cineskip.on { opacity: 1; }
@@ -544,6 +562,7 @@ body.touch.titling #touch { display: none; }   /* no título, os botões de toqu
         </button>
       </div>
       <div class="hg" id="cardbox" style="display:none"><span class="hl">Card</span><i id="cardicon"></i></div>
+      <div class="hg" id="flamebox" style="display:none"><span class="hl">Flame</span><div id="flames"></div></div>
       <div class="hg" id="powerbox" style="display:none"><span class="hl">Power</span><span class="mono" id="powername" style="color:#f0abfc;text-shadow:0 0 8px rgba(217,70,239,.8)"></span></div>
       <div class="hg"><span class="hl">Time</span><span class="mono" id="time">00:00</span></div>
       <div class="hg"><button id="mutebtn" aria-label="Sound">SND</button><button id="pausebtn" aria-label="Pause"><i></i></button></div>
@@ -890,6 +909,10 @@ const WORDS = {
   THRONE:  { cls: 'noun', pt: 'trono', say: 'throne', lore: 'O trono do Rei do Silêncio, no alto do castelo, aberto para a tempestade.' },
   MIRROR:  { cls: 'noun', pt: 'espelho', say: 'mirror', lore: 'O espelho das lembranças só diz YES ou NO. Como poder, devolve os tiros para quem atirou.' },
   BOOMERANG: { cls: 'noun', pt: 'bumerangue', say: 'boomerang', lore: 'Vai, acerta o que encontra e volta trazendo o que pegou. Como uma pergunta: vai e volta com a resposta.' },
+  VOICE:   { cls: 'noun', pt: 'voz', say: 'voice', lore: 'O que o Rei do Silêncio perdeu. Fugiu com medo e morou nas portas: era ela que repetia as suas frases.' },
+  SING:    { cls: 'verb', pt: 'cantar', say: 'sing', lore: 'Ontem, o Rei sabia cantar (COULD SING). A caixinha de música da sala das lembranças ainda lembra.' },
+  HAPPY:   { cls: 'adjective', pt: 'feliz', say: 'happy', lore: 'O Rei era feliz (WAS HAPPY) antes do silêncio. Hoje, de novo.' },
+  FLAME:   { cls: 'noun', pt: 'chama', say: 'flame', lore: 'A Chama da Fênix: o acréscimo do castelo ao Coração. Uma vez por fase, a Nexy renasce onde caiu.' },
 };
 const CREATURES = {
   CRAWLER: { pt: 'rastejante', say: 'Crawler', lore: 'Rasteja porque nunca aprendeu a falar.' },
@@ -1002,6 +1025,11 @@ const ECHO = {
     kingEcho: [{ en: 'Nexy! Help!', pt: 'O Rei levou a Echo! Sem ela, sem dicas e sem gancho. Você sabe a pergunta: quem é ele?' }],
     kingCrown: [{ en: 'The crown!', pt: 'A coroa dele brilha: cada palavra roubada pode ser quebrada.' }],
     kingEnd: [{ en: 'He has no words...', pt: 'Ele não consegue responder. Ele não tem palavras... nem a voz.' }],
+    kingGive: [{ en: 'Give him a word. The first word!', pt: 'Dê a ele uma palavra: a primeira de todas, a que me fez nascer. Ela está na sua barra. Vá até o atril.' }],
+    kingVoice: [{ en: 'That voice! The doors!', pt: 'Essa voz! É a voz das portas! A voz que te guiou desde a primeira fase era a voz do Rei.' }],
+    kingFree: [{ en: 'The road home is open!', pt: 'O caminho de volta abriu, atrás do trono. O Mundo 1 tem voz de novo!' }],
+    flame: [{ en: 'You have a flame now!', pt: 'A CHAMA DA FÊNIX: uma vez por fase, você renasce onde caiu, sem perder vida. Vale do Mundo 2 em diante e nas fases que você já terminou.' }],
+    flameUse: [{ en: 'Rise, Nexy!', pt: 'A Chama da Fênix: você renasceu aqui mesmo, sem perder vida.' }],
 
   },
 };
@@ -1226,6 +1254,85 @@ const KING = {
     door: { en: 'I am next to the door.', pt: 'Estou ao lado da porta.', c: 332 },
   },
   crown: 5,   // as cápsulas da coroa (o outro caminho da 3ª rodada)
+};
+/* ---------- O FINAL DO MUNDO 1: a primeira palavra, a história do Rei e a CHAMA DA FÊNIX ----------
+   O Rei ajoelhado não consegue dizer quem é: a Nexy dá a ele a primeira palavra do jogo (HELLO, a que fez a Echo nascer)
+   e ele diz "Hello... world." (o nome do Mundo 1). Depois ele fala com a voz das portas: era a voz dele que guiou a Nexy.
+   No painel do Baú: a história dele (WAS/COULD, leitura com karaokê), perguntas de compreensão (errar não pune: a prova
+   acende no texto), a revisão do que foi mais difícil para o jogador no Mundo 1 (o caderno, Notebook) e a escalada
+   (A2+ → B1+) que fortalece a Chama da Fênix. As falas do Rei usam só palavras que a voz das portas já gravou. */
+const FINALE = {
+  give: { lie: 'HE HAS NO WORDS.', mold: ['_', '!'], answer: 'HELLO',
+    tips: { '*': { en: 'The first word! My word!', pt: 'A primeira palavra do jogo, a que fez a Echo nascer na 1-1. Está na sua barra: HELLO.' } } },
+  scene: [
+    { en: 'Hello... world.', pt: 'Olá... mundo.' },
+    { en: 'Nexy. I was the door.', pt: 'Nexy. Eu era a porta. A voz de todas as portas era a minha.' },
+    { en: 'Yesterday, I was afraid. Today, I am not afraid.', pt: 'Ontem, eu tinha medo. Hoje, não tenho mais.' },
+  ],
+  title: { en: 'HELLO WORLD', pt: 'O REI VOLTOU A FALAR · O MUNDO 1 TEM VOZ DE NOVO' },
+  free: { en: 'Hello, friend.', pt: 'Olá, amiga.' },
+  // a história do Rei (o narrador): WAS / COULD, os verbos do passado que a Nexy já conhece e dois novos
+  story: {
+    title: 'THE STORY OF THE SILENT KING',
+    intro: { en: 'Read the story of the King.', pt: 'Leia a história do Rei. Toque numa linha para ouvir de novo. H mostra a tradução.' },
+    lines: [
+      { en: 'A long time ago, the King was happy.', pt: 'Há muito tempo, o Rei era feliz.' },
+      { en: 'He could sing, and the city could sing with him.', pt: 'Ele sabia cantar, e a cidade cantava com ele.' },
+      { en: 'One day, a cruel word hurt him. He was afraid.', pt: 'Um dia, uma palavra cruel o machucou. Ele ficou com medo.', fresh: 'HURT' },
+      { en: 'He took all the words. Nobody could say hello.', pt: 'Ele pegou todas as palavras. Ninguém conseguia dizer olá.', fresh: 'TOOK' },
+      { en: 'His voice was sad. It ran away and lived in the doors.', pt: 'A voz dele ficou triste. Ela fugiu e foi morar nas portas.' },
+      { en: 'The voice of the doors was your friend.', pt: 'A voz das portas era sua amiga.' },
+      { en: 'Today, the King is not afraid. He can say hello.', pt: 'Hoje, o Rei não tem medo. Ele consegue dizer olá.' },
+    ],
+  },
+  // compreensão: sem castigo (a prova acende no texto e dá para tentar de novo)
+  quiz: [
+    { q: 'Was the King happy a long time ago?', options: ['Yes, he was.', 'Yes, he is.', 'No, he wasn\'t.'], answer: 0, line: 0,
+      tip: 'A long time ago = passado: WAS. Resposta curta: YES, HE WAS.' },
+    { q: 'Where was his voice?', options: ['In the doors.', 'In the crown.', 'Under the bed.'], answer: 0, line: 4,
+      tip: 'IT RAN AWAY AND LIVED IN THE DOORS: a voz morava nas portas.' },
+    { q: 'Why was the King silent?', options: ['He was afraid.', 'He was happy.', 'He could sing.'], answer: 0, line: 2,
+      tip: 'A CRUEL WORD HURT HIM. HE WAS AFRAID: ele ficou com medo.' },
+  ],
+  // a revisão: o castelo escolhe o que foi mais difícil para o jogador (o caderno, Notebook)
+  review: {
+    be: [{ q: 'Nexy ___ strong today.', options: ['is', 'are', 'am'], answer: 0, tip: 'Nexy = SHE: SHE IS. (I AM · YOU ARE · SHE IS)' },
+      { q: 'You and Echo ___ friends.', options: ['are', 'is', 'am'], answer: 0, tip: 'Duas pessoas = THEY/WE/YOU: ARE.' }],
+    pron: [{ q: 'The giants are big. ___ are big.', options: ['They', 'It', 'She'], answer: 0, tip: 'Mais de um = THEY.' },
+      { q: 'Nexy is a girl. ___ is brave.', options: ['She', 'He', 'It'], answer: 0, tip: 'A Nexy é ELA: SHE.' }],
+    past: [{ q: 'Yesterday, the bridge ___ here.', options: ['was', 'were', 'is'], answer: 0, tip: 'YESTERDAY = ontem: IT WAS (um só).' },
+      { q: 'Yesterday, the knights ___ small.', options: ['were', 'was', 'are'], answer: 0, tip: 'Ontem e mais de um: THEY WERE.' }],
+    prep: [{ q: 'The key is behind the clock. Where is the key?', options: ['It is behind the clock.', 'It is on the clock.', 'It is in the clock.'], answer: 0, tip: 'BEHIND = atrás.' },
+      { q: 'The cat is ___ the box. (dentro)', options: ['in', 'on', 'under'], answer: 0, tip: 'IN = dentro · ON = em cima · UNDER = embaixo.' }],
+    can: [{ q: 'Birds ___ fly.', options: ['can', "can't", 'are'], answer: 0, tip: 'Pássaros podem voar: CAN.' },
+      { q: "Fish ___ walk.", options: ["can't", 'can', 'is'], answer: 0, tip: "Peixe não anda: CAN'T." }],
+    ask: [{ q: 'It is a door. Ask!', options: ['Is it a door?', 'It is a door?', 'Is a door?'], answer: 0, tip: 'O verbo pula para a frente, e o IT fica: IS IT A DOOR?' },
+      { q: 'You can fly. Ask!', options: ['Can you fly?', 'You can fly?', 'Can fly you?'], answer: 0, tip: 'O CAN vai para a frente: CAN YOU FLY?' }],
+  },
+  // a escalada (cada acerto fortalece a Chama): acima do A2, até a pergunta dentro da frase (B1+)
+  climb: [
+    { level: 'A2+', q: 'The King is 1000 years old.', ask: 'Which one is right?', options: ['He is 1000 years old.', 'He has 1000 years.', 'He have 1000 years old.'], answer: 0,
+      tip: 'Idade em inglês usa BE: I AM 12 YEARS OLD. (Em português: eu TENHO 12 anos.)' },
+    { level: 'B1', q: "Yesterday, the King ___ sing. Today, he can.", options: ["couldn't", "can't", "didn't could"], answer: 0,
+      tip: "O CAN de ontem é COULD; o CAN'T de ontem é COULDN'T." },
+    { level: 'B1+', q: 'Do you know ___?', options: ['where the key is', 'where is the key', 'where the key are'], answer: 0,
+      tip: 'Dentro de outra pergunta, a ordem volta ao normal: WHERE THE KEY IS.' },
+  ],
+  tiers: [
+    { name: 'SPARK FLAME', pt: 'Chama Faísca', info: 'Uma vez por fase, a Nexy renasce onde caiu (sem perder vida).' },
+    { name: 'EMBER FLAME', pt: 'Chama Brasa', info: '+ ela volta com o escudo da Echo.' },
+    { name: 'BLAZE FLAME', pt: 'Chama Viva', info: '+ duas vezes por fase.' },
+    { name: 'PHOENIX FLAME', pt: 'Chama da Fênix', info: '+ ela volta numa explosão de fogo que derruba os inimigos perto.' },
+  ],
+  // o caderno: a habilidade de cada fase do Mundo 1 (só conta acertos e erros nas portas; nada muda nas fases)
+  skills: {
+    be: { name: 'TO BE', pt: 'I AM · YOU ARE · IT IS', at: ['1-1'] },
+    pron: { name: 'WHO?', pt: 'os pronomes: I · YOU · IT · THEY · WE', at: ['1-2'] },
+    past: { name: 'WAS · WERE', pt: 'o passado do TO BE', at: ['palace'] },
+    prep: { name: 'WHERE?', pt: 'onde: IN · ON · UNDER · BEHIND…', at: ['1-3'] },
+    can: { name: "CAN · CAN'T", pt: 'poder e não poder', at: ['fortress'] },
+    ask: { name: 'ASK!', pt: 'perguntar: o verbo na frente', at: ['castle'] },
+  },
 };
 // o SENTINELA (o chefe da 1-3): a cada rodada o núcleo fica num lugar diferente perto do escudo.
 // Quem diz no terminal onde ele está (IT IS UNDER THE SHIELD) abre o escudo por 'open' s; sem inglês, ele esquenta
@@ -1470,11 +1577,12 @@ const Save = {
   defaults() {
     return {
       grimoire: { words: {}, creatures: {}, master: {} },
-      exits: {}, bestFluency: {}, letters: {}, cleared: {}, heart: { best: -1, by: {}, ring: false, compass: 0, seal: 0 }, met: {}, shot: { best: -1 }, goldCard: false,
+      exits: {}, bestFluency: {}, letters: {}, cleared: {}, heart: { best: -1, by: {}, ring: false, compass: 0, seal: 0, flame: 0 }, met: {}, shot: { best: -1 }, goldCard: false,
       map: { at: '1-1', revealed: {} },
       flags: { palaces: { toBe: false } },
       assist: { slow: false, safeFall: false, freeHints: false, subtitles: false, voice: false, classic: false },
       muted: false, voiceURI: null,
+      notes: {},     // o caderno do aluno: acertos e erros nas portas, por habilidade do Mundo 1 ({ be: { r, w } … }, Notebook)
       equip: null,   // o ARSENAL: a arma com que a Nexy entra nas fases (a que ela tinha no fim da última fase, ou a escolhida no mapa)
       legal: null,   // aceite dos termos: { v: versão (LEGAL.v), at: data ISO }
     };
@@ -1492,7 +1600,8 @@ const Save = {
           Object.assign(d.exits, s.exits); Object.assign(d.bestFluency, s.bestFluency);
           Object.assign(d.letters, s.letters); Object.assign(d.cleared, s.cleared);
           Object.assign(d.met, s.met);
-          if (s.heart) { d.heart.best = s.heart.best != null ? s.heart.best : -1; Object.assign(d.heart.by, s.heart.by); d.heart.ring = !!s.heart.ring; d.heart.compass = s.heart.compass | 0; d.heart.seal = s.heart.seal | 0; }
+          if (s.notes && typeof s.notes === 'object') for (const k in s.notes) { const n = s.notes[k]; if (n) d.notes[k] = { r: n.r | 0, w: n.w | 0 }; }
+          if (s.heart) { d.heart.best = s.heart.best != null ? s.heart.best : -1; Object.assign(d.heart.by, s.heart.by); d.heart.ring = !!s.heart.ring; d.heart.compass = s.heart.compass | 0; d.heart.seal = s.heart.seal | 0; d.heart.flame = s.heart.flame | 0; }
           if (s.shot && s.shot.best != null) d.shot.best = s.shot.best;
           d.goldCard = !!s.goldCard;
           if (s.map) { if (s.map.at) d.map.at = s.map.at; Object.assign(d.map.revealed, s.map.revealed); }
@@ -2500,8 +2609,8 @@ LEVELS.castle = {
   inside: [[76, 327]],                 // colunas com o fundo de dentro do castelo (o resto é a montanha na tempestade)
   library: [210, 299],                 // o fundo de estantes (e o silêncio: correr e cair de alto acordam as mariposas)
   zones: [{ c0: 210, c1: 299, muffle: true, dark: 0.35 }, { c0: 330, c1: 377, boost: true }],
-  extraLetters: 2,
-  extraWords: ['NOBODY', 'BED', 'TABLE', 'CLOCK', 'BOX', 'THRONE'],                     // C e E não estão no mapa: saem do retrato do Rei e do livro da biblioteca
+  extraLetters: 2, extraExits: 1,
+  extraWords: ['NOBODY', 'BED', 'TABLE', 'CLOCK', 'BOX', 'THRONE', 'HELLO', 'VOICE', 'FLAME', 'SING', 'HAPPY'],   // HELLO e as do fim saem na cena do Rei; C e E não estão no mapa: saem do retrato do Rei e do livro da biblioteca
   wind: { c0: 0, c1: 37 },             // as rajadas de vento (empurram para trás) na ponte levadiça
   extraCreatures: ['MIMIC'],           // sai de uma porta que mentia
   // os lugares onde a chave da galeria pode estar (sorteado a cada visita: Castle.keySpot); o retrato diz onde
@@ -3782,7 +3891,8 @@ const World = {
     }
     for (const w of level.extraWords || []) words.add(w);
     for (const c of level.extraCreatures || []) creatures.add(c);
-    letters += level.extraLetters || 0;   // letras que saem durante a fase (o retrato do Rei, o livro da biblioteca)   // as que só aparecem durante a fase (o mímico sai da porta)
+    // letras que saem durante a fase (o retrato do Rei, o livro da biblioteca) e a saída que só aparece no fim (o castelo)
+    letters += level.extraLetters || 0; exits += level.extraExits || 0;
     this.totals = { words: words.size, wordList: [...words], letters, exits, secrets, creatures: creatures.size, creatureList: [...creatures] };
   },
 
@@ -5831,8 +5941,9 @@ const P = {
       this.dropHeld(); Game.dropReserve(true);
     } else this.die();
   },
-  die(pit) {
+  die(pit, surf) {
     if (this.dead) return;
+    if (Flame.save(pit, surf)) return;   // a Chama da Fênix (do castelo em diante): ela renasce onde caiu
     this.dropHeld(); this.dead = true; this.deathT = 0; this.pitDeath = !!pit; this.vx = 0; this.vy = pit ? 0 : -540;
     this.spinning = false; this.crouch = false; this.aura = false;
     SFX.death(); Game.shake(pit ? 0 : 5); Game.onDeath();
@@ -6144,7 +6255,7 @@ const Cam = {
 /* ============================== PORTAS: desenho das inscrições e moldes ============================== */
 const Doors = {
   // o que o ↑ faz: falar (pedestal), perguntar (o castelo), entrar (a porta que abriu), usar, ler, abrir
-  verb(d) { return d.ent && d.ent.type === 'thing' ? 'ASK' : d.ent && d.ent.type === 'spot' ? 'LOOK' : d.ent && d.ent.type === 'castledoor' ? (d.ent.state === 'open' ? 'ENTER' : 'ASK') : d.def && (d.def.look === 'ask' || d.def.look === 'portrait') ? 'ASK' : d.kind === 'pedestal' ? 'SPEAK' : d.kind === 'engine' ? 'USE' : d.kind === 'citymap' ? 'READ' : 'OPEN'; },
+  verb(d) { return d.id === 'throne' && King.ent && King.ent.state === 'free' ? 'READ' : d.ent && d.ent.type === 'thing' ? 'ASK' : d.ent && d.ent.type === 'spot' ? 'LOOK' : d.ent && d.ent.type === 'castledoor' ? (d.ent.state === 'open' ? 'ENTER' : 'ASK') : d.def && (d.def.look === 'ask' || d.def.look === 'portrait') ? 'ASK' : d.kind === 'pedestal' ? 'SPEAK' : d.kind === 'engine' ? 'USE' : d.kind === 'citymap' ? 'READ' : 'OPEN'; },
   moldSprite(d) {
     const solved = d.solved ? d.solved.join(',') : '';
     const key = 'moldS:' + d.id + ':' + d.def.mold.join(' ') + ':' + solved, hit = R.cache.get(key);
@@ -7100,11 +7211,11 @@ const Panel = {
     Voice.say(j.rule && j.rule.say || Sentence.speakable(tokens), 'door');
     const mold = $('pmold');
     if (j.kind === 'accept') {
-      SFX.right(); mold.classList.add('win');
+      SFX.right(); mold.classList.add('win'); Notebook.note(true);
       FX.burst(d.x + d.w / 2, d.y, 30, 'c', 200, { g: -80, life: 1 });
       setTimeout(() => { this.close(); Sentence.apply(d, j.rule, words); }, 1600);
     } else {
-      SFX.wrong(); Music.layers(0); d.errors++;
+      SFX.wrong(); Music.layers(0); d.errors++; Notebook.note(false);   // o caderno do aluno (só registra)
       mold.classList.remove('shake'); void mold.offsetWidth; mold.classList.add('shake');
       setTimeout(() => {
         mold.classList.remove('shake'); this.slots = this.slots.map(() => null); this.busy = false;
@@ -7208,6 +7319,7 @@ const UI = {
       if (FortIntro.active) return FortIntro.tap();
       if (WardenScene.active) return WardenScene.tap();
       if (CastleIntro.active) return CastleIntro.tap();
+      if (KingScene.active) return KingScene.tap();
       if (Game.state !== 'map') return;
       const st = $('stage').getBoundingClientRect(), k = st.width / CFG.VIEW_W;
       WorldMap.tap((e.clientX - st.left) / k, (e.clientY - st.top) / k);
@@ -7282,6 +7394,9 @@ const UI = {
     const pw = g.where === 'level' ? [P.power ? POWERS[P.power].word : '', P.starT > 0 ? 'STAR ' + Math.ceil(P.starT) : ''].filter(Boolean).join(' + ') : '';
     if (L.power !== pw) { L.power = pw; $('powerbox').style.display = pw ? '' : 'none'; $('powername').textContent = pw; }
     if (L.card !== g.card) { L.card = g.card; $('cardbox').style.display = g.card ? '' : 'none'; }
+    // a Chama da Fênix: quantas vezes ainda dá para renascer nesta fase (só onde ela vale)
+    const fl = g.where === 'level' ? Flame.left() : -1;
+    if (L.flame !== fl) { L.flame = fl; $('flamebox').style.display = fl >= 0 ? '' : 'none'; $('flames').innerHTML = Array.from({ length: Flame.charges() }, (_, i) => `<i class="${i < fl ? 'on' : ''}"></i>`).join(''); }
     const touch = document.body.classList.contains('touch');
     if (L.touch !== touch) { L.touch = touch; $('wordbar').classList.toggle('top', touch); }
   },
@@ -7404,6 +7519,10 @@ const UI = {
         const D = POWERS[k], got = !!S.met[k];
         card(D.word, got ? D.pt + ' · ' + (pad ? 'Y' : 'F') + ' (ou SHOT no toque)' : '', got ? 'POWER · IN THE ARSENAL (MAP: ' + (pad ? 'SELECT' : 'Q') + ') · LOST WHEN HIT' : 'LOCKED · THE CASTLE', got ? D.info : '', D.say.replace('!', ''), !got, false, P0);
       }
+      // o fim do castelo: a Chama da Fênix (renascer onde caiu)
+      const fl = S.heart.flame | 0, FL = FINALE.tiers[Math.max(0, fl - 1)];
+      card(FL.name, fl ? FL.pt : '', fl ? 'POWER · LEVEL ' + fl + ' OF ' + FINALE.tiers.length : 'LOCKED · THE CASTLE',
+        fl ? 'Nasceu quando o Rei do Silêncio disse HELLO de novo. Vale do Mundo 2 em diante e nas fases que você já terminou. ' + FINALE.tiers.slice(0, fl).map(x => x.info).join(' ') : '', 'Phoenix flame', !fl, false, P0);
       const hk = !!S.met.hook;
       card('QUESTION HOOK', hk ? 'gancho da pergunta · ' + (pad ? 'RB' : 'E') + ' (ou HOOK no toque)' : '', hk ? 'POWER · THE CASTLE' : 'LOCKED · THE CASTLE',
         hk ? 'No castelo, a Echo vira um "?". Perto de uma argola, prende o gancho: ← → balançam, ↑ ↓ sobem e descem na corda, E de novo pula para a próxima argola, o pulo solta. Embaixo de uma palavra de pedra, puxa a palavra para a frente (o verbo de uma pergunta vai na frente).' : '', 'Question hook', !hk, false, P0);
@@ -7425,7 +7544,7 @@ const UI = {
   menuKey(e) {
     const c = e.code;
     if (c === 'Escape' || c === 'KeyP') { if (Game.state === 'pause') Game.resume(); else this.back(); return; }
-    const scr = $(Game.state === 'engine' || Game.state === 'citymap' || Game.state === 'seal' ? 'chest' : Game.state); if (!scr) return;
+    const scr = $(['engine', 'citymap', 'seal', 'king', 'world'].includes(Game.state) ? 'chest' : Game.state); if (!scr) return;
     const items = [...scr.querySelectorAll('.btn, .tgl')].filter(b => b.offsetParent !== null && !b.disabled);
     if (!items.length) return;
     let i = items.indexOf(document.activeElement);
@@ -7435,7 +7554,7 @@ const UI = {
   },
   showClear(exit) {
     const g = Game;
-    $('ctitle').textContent = exit === 'secret' ? 'SECRET EXIT' : 'STAGE CLEAR';
+    $('ctitle').textContent = World.level.id === 'castle' ? 'WORLD 1 CLEAR' : exit === 'secret' ? 'SECRET EXIT' : 'STAGE CLEAR';
     $('cOrbs').textContent = g.orbsTotal; $('cTime').textContent = fmtTime(g.timeRun);
     const mw = World.level.masterWord;
     $('cLettersLbl').textContent = 'Letters ' + g.letters.filter(Boolean).length + '/' + mw.length;
@@ -7513,6 +7632,8 @@ const Game = {
     if (typeof City2 !== 'undefined') City2.reset();
     if (typeof Fort !== 'undefined') { FortIntro.active = false; WardenScene.active = false; Fort.reset(); }
     if (typeof Castle !== 'undefined') { CastleIntro.active = false; Castle.reset(); }
+    if (typeof KingScene !== 'undefined') { KingScene.active = false; Flame.reset(); }
+    this.worldShown = false;
     this.card = false; this.goldNew = false;
   },
   /* ---------- o ARSENAL: as armas dos blocos ficam com a Nexy ----------
@@ -7528,7 +7649,7 @@ const Game = {
   // tamanho da barra de palavras: cresce nas fases com mais vocabulário (LEVELS[id].barMax)
   barMax() { return (World.level && World.level.barMax) || CFG.WORD_BAR_MAX; },
   // cena ativa (Coração, nascimento do Echo, chegada): todas têm a mesma interface
-  scene() { return Cine.active ? Cine : Birth.active ? Birth : Prologue.active ? Prologue : Glitch.active ? Glitch : Warp.active ? Warp : PalaceSwitch.active ? PalaceSwitch : PalaceIntro.active ? PalaceIntro : CompassScene.active ? CompassScene : CityIntro.active ? CityIntro : SentinelScene.active ? SentinelScene : FortIntro.active ? FortIntro : WardenScene.active ? WardenScene : CastleIntro.active ? CastleIntro : Arrival.active ? Arrival : null; },
+  scene() { return Cine.active ? Cine : Birth.active ? Birth : Prologue.active ? Prologue : Glitch.active ? Glitch : Warp.active ? Warp : PalaceSwitch.active ? PalaceSwitch : PalaceIntro.active ? PalaceIntro : CompassScene.active ? CompassScene : CityIntro.active ? CityIntro : SentinelScene.active ? SentinelScene : FortIntro.active ? FortIntro : WardenScene.active ? WardenScene : CastleIntro.active ? CastleIntro : KingScene.active ? KingScene : Arrival.active ? Arrival : null; },
   // relógio da simulação (para quebra-cabeças determinísticos, como os sinos)
   later(sec, fn) { this.timers.push({ t: this.simTime + sec, fn }); },
   loadLevel(id) {
@@ -7589,6 +7710,8 @@ const Game = {
   // fim de fase → mapa. Saída secreta fecha numa fechadura.
   continueToMap() {
     if (Transition.active) return;
+    // o fim do castelo: antes do mapa, a tela do Mundo 1 (as palavras do jogador e o caderno)
+    if (World.level.id === 'castle' && !this.worldShown && this.state === 'clear') { this.worldShown = true; UI.hideAll(); WorldClear.open(() => this.continueToMap()); return; }
     UI.hideAll(); this.state = 'leaving';
     const x = clamp(P.cx - Cam.x, 40, 920), y = clamp(P.cy - Cam.y, 40, 500);
     Transition.start({ x, y, shape: this.exit === 'secret' ? 'keyhole' : 'circle', mid: () => this.toMap(), openAt: () => ({ x: WorldMap.x, y: WorldMap.y - 18 }) });
@@ -7647,6 +7770,8 @@ const Game = {
       case 'engine': Engine.key(e); break;
       case 'citymap': CityMap.key(e); break;
       case 'seal': SealPanel.key(e); break;
+      case 'king': KingPanel.key(e); break;
+      case 'world': WorldClear.key(e); break;
       case 'pause': case 'grimoire': case 'assist': case 'controls': UI.menuKey(e); break;
       case 'clear': UI.menuKey(e); break;
     }
@@ -7728,6 +7853,7 @@ const Game = {
     P.draw(ctx, camX, camY, a);
     Power.drawFront(ctx, camX, camY, a);  // o canhão do LASER e o brilho da STAR
     Hook.draw(ctx, camX, camY, a);       // o gancho do castelo (a corda de luz e o "?")
+    Flame.draw(ctx, camX, camY);         // o anel de fogo da Chama da Fênix (renascer)
     Echo.draw(ctx, camX, camY, a);
     EchoShot.draw(ctx, camX, camY);
     Power.drawBolts(ctx, camX, camY);     // os tiros da Nexy e os dos inimigos
@@ -7757,7 +7883,7 @@ const Game = {
     Fort.drawOverlay(ctx);   // o CLOCK parado (o Forte)
     Cine.drawScreen(ctx); Birth.drawScreen(ctx); Arrival.drawScreen(ctx); Prologue.drawScreen(ctx); Glitch.drawScreen(ctx); Warp.drawScreen(ctx);
     PalaceIntro.drawScreen(ctx); PalaceSwitch.drawScreen(ctx); CityIntro.drawScreen(ctx); CompassScene.drawScreen(ctx); SentinelScene.drawScreen(ctx);
-    FortIntro.drawScreen(ctx); WardenScene.drawScreen(ctx); CastleIntro.drawScreen(ctx);
+    FortIntro.drawScreen(ctx); WardenScene.drawScreen(ctx); CastleIntro.drawScreen(ctx); KingScene.drawScreen(ctx);
     Transition.draw(ctx, this.time);
   },
 
@@ -7856,6 +7982,7 @@ const Game = {
     if (Castle.useDoor(d)) return;   // a porta do castelo que abriu: entra
     if (Castle.useSpot(d)) return;   // a galeria: procurar a chave (↑ LOOK)
     if (Castle.useThing(d)) return;  // a sala das lembranças: o pulso já mostrou onde está (procura sem perguntar)
+    if (Castle.useThrone(d)) return; // o fim: o atril do trono abre a história do Rei e a escalada da Chama
     if (d.kind === 'chest') { this.state = 'chest'; P.vx *= 0.3; Chest.open(d); return; }
     this.state = 'panel'; P.vx *= 0.3; Panel.open(d);
   },
@@ -7958,6 +8085,8 @@ function drawHeart(ctx, x, y, s, tier, t, alpha = 1) {
   if (Save.data.heart.ring && !PalaceSwitch.active) Palace.drawRing(ctx, x, y, s, t, alpha);
   // o acréscimo da cidade (1-3): a agulha da Bússola das Palavras atravessando o Coração
   if ((Save.data.heart.compass | 0) > 0 && !CompassScene.active) City.drawNeedle(ctx, x, y, s, Math.sin(t * 0.8) * 0.25, alpha);
+  // o acréscimo do castelo: a Chama da Fênix em cima do Coração
+  if ((Save.data.heart.flame | 0) > 0) Flame.drawOnHeart(ctx, x, y, s, t, alpha);
 }
 
 /* ---------- o baú (entidade) ---------- */
@@ -9103,11 +9232,12 @@ const WorldMap = {
     $('mhArm').textContent = S.equip && arms.includes(S.equip) ? POWERS[S.equip].word : '—';
     $('mhLives').textContent = '×' + Game.lives; $('mhOrbs').textContent = String(Game.orbs).padStart(3, '0');
     const hb = S.heart && S.heart.best != null ? S.heart.best : -1, ring = !!(S.heart && S.heart.ring), cp = (S.heart && S.heart.compass) | 0;
-    $('mhHeartBox').style.display = hb >= 0 || ring || cp ? '' : 'none';
+    const fl = (S.heart && S.heart.flame) | 0;
+    $('mhHeartBox').style.display = hb >= 0 || ring || cp || fl ? '' : 'none';
     $('mhHeart').style.background = hb >= 0 ? HEART_LOOK[hb].css : 'transparent';
     // o Anel do TO BE (TO BE PALACE): um aro ciano em volta do Coração
     $('mhHeart').style.boxShadow = (ring ? '0 0 0 2px rgba(122,216,255,.85), ' : '') + '0 0 10px rgba(217,70,239,.6)';
-    $('mhHeartBox').title = [hb >= 0 ? HEART[hb].name : '', ring ? PALACE.ring.name : '', cp ? CITY.compass[cp - 1].name : ''].filter(Boolean).join(' + ');
+    $('mhHeartBox').title = [hb >= 0 ? HEART[hb].name : '', ring ? PALACE.ring.name : '', cp ? CITY.compass[cp - 1].name : '', fl ? FINALE.tiers[fl - 1].name : ''].filter(Boolean).join(' + ');
     // a Bússola (1-3): uma agulha atravessando o Coração
     $('mhNeedle').style.display = cp ? '' : 'none';
     const bf = Object.values(S.bestFluency); $('mhFlu').textContent = (bf.length ? Math.round(bf.reduce((a, b) => a + b, 0) / bf.length) : 0) + '%';
@@ -9393,10 +9523,20 @@ const WorldMap = {
     if (this.reachable('palace')) this.constellation(ctx, t, [['palace', 'TOBE']], 210, 196, 22, 13);
     if (this.reachable('1-3')) this.constellation(ctx, t, [['1-3', 'CITY']], 840, 452, 22, 13);
     if (this.reachable('fortress')) this.constellation(ctx, t, [['fortress', 'IRON']], 250, 128, 22, 13);
+    const world1 = !!S.cleared.castle;   // o Mundo 1 terminou: o castelo virou farol e a cidade acendeu
+    if (this.reachable('castle')) this.constellation(ctx, t, [['castle', 'VOICE']], 676, 128, 20, 12);
     for (const c of this.clouds) if (!c.front) this.cloud(ctx, c, t, 0.03);
     // raios atrás do castelo, de tempos em tempos
     const lp = t % 9, cn = this.node('castle');
-    if (cn && lp < 0.3) {
+    if (cn && world1) {
+      // o farol: a luz sobe do castelo e as palavras voltam para a cidade
+      const p = 0.75 + 0.25 * Math.sin(t * 1.6);
+      const g = ctx.createLinearGradient(0, cn.y - 70, 0, 0); g.addColorStop(0, `rgba(165,243,252,${(0.28 * p).toFixed(3)})`); g.addColorStop(1, 'rgba(165,243,252,0)');
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.beginPath(); ctx.moveTo(cn.x - 6, cn.y - 66); ctx.lineTo(cn.x - 30, 0); ctx.lineTo(cn.x + 30, 0); ctx.lineTo(cn.x + 6, cn.y - 66); ctx.closePath(); ctx.fillStyle = g; ctx.fill(); ctx.restore();
+      R.draw(R.glow('c', 40), cn.x, cn.y - 66, 1.2, 0.5 * p, true);
+      for (let i = 0; i < 6; i++) { const k = (t * 0.12 + i / 6) % 1, wx = lerp(cn.x, 600 - i * 40, k), wy = lerp(cn.y - 60, 330 + (i % 3) * 20, k) - Math.sin(k * Math.PI) * 60;
+        R.draw(R.glow(i % 2 ? 'm' : 'c', 6), wx, wy, 0.8, 0.8 * Math.sin(k * Math.PI), true); }
+    } else if (cn && lp < 0.3) {
       const a = 1 - lp / 0.3; R.draw(R.glow('c', 64), cn.x, cn.y - 60, 3, 0.4 * a, true);
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.beginPath(); let bx = cn.x + 30; ctx.moveTo(bx, 56);
       for (let yy = 70; yy < cn.y - 40; yy += 16) { bx += Math.sin(yy * 3.1 + Math.floor(t / 9)) * 12; ctx.lineTo(bx, yy); }
@@ -9425,7 +9565,7 @@ const WorldMap = {
       for (let i = 0; i < 3; i++) { R.draw(R.glow('c', 8), tx - i * 7, ty + i * 2.1, 0.8, 0.8, true); ctx.fillStyle = '#a5f3fc'; ctx.fillRect(tx - i * 7 - 2, ty + i * 2.1 - 1.5, 4, 2.5); }
     }
     // janelas que piscam
-    for (const l of A.lights) { const s = Math.sin(t * 1.3 + l.p * 3); if (s > 0.92) R.draw(R.glow(l.m ? 'm' : 'c', 8), l.x, l.y, 0.8, (s - 0.92) * 10, true); }
+    for (const l of A.lights) { const s = Math.sin(t * 1.3 + l.p * 3); if (world1) R.draw(R.glow(l.m ? 'm' : 'c', 8), l.x, l.y, 0.8, 0.45 + 0.2 * s, true); else if (s > 0.92) R.draw(R.glow(l.m ? 'm' : 'c', 8), l.x, l.y, 0.8, (s - 0.92) * 10, true); }
     // estradas: leito escuro, pontos de luz, uma faísca que passa; pontes sobre o rio
     for (const e of W.edges) {
       const revealing = this.reveal[0] === e, vis = this.visible(e);
@@ -12312,7 +12452,7 @@ const TestMode = {
     { id: 'fortress', name: 'FORT · CAN YOU?', spots: [["Portão · YOU CAN'T JUMP", 3, 27], ['Esgoto (outro caminho)', 22, 33], ['Salão dos esmagadores', 56, 27], ['Poço · THE FLOOR', 97, 27], ['Galeria dos olhos', 125, 27], ['Torre do ferro', 188, 27], ['Muralhas', 222, 12], ['Arena do Guardião', 247, 12]],
       checks: ["Chegada: I CAN · YOU CAN · SHE CAN · THEY CAN e CAN'T", "Portão: I CAN JUMP (ou o esgoto, sem pular)", "Salão: THE STONES CAN'T FALL (ou o ritmo, ou o CLOCK)", 'Poço: THE FLOOR CAN MOVE (ou as plataformas que caem)',
         "Galeria: NO, THEY CAN'T (ou a sombra dos pilares); MARTELO no nicho", "Torre: THE IRON CAN'T RISE (ou subir rápido)", 'Guardião: as 3 leis; e vencer só com as bolas de ferro', 'Selo da Lei: leitura, escalada (COULD) e o pulo duplo'] },
-    { id: 'castle', name: 'CASTLE · ASK!', spots: [['Ponte levadiça (atril)', 3, 29], ['Argolas da ponte (outro caminho)', 14, 29], ['Pátio · a frase de pedra', 41, 29], ['Terraço', 62, 23], ['Salão das Portas', 80, 23], ['Corredor', 132, 23], ['Galeria dos Retratos', 160, 23], ['Biblioteca do Silêncio', 212, 23], ['Biblioteca · a frase do livro', 262, 23], ['Sala das Lembranças', 301, 15], ['Salão do Trono · o Rei', 331, 15]],
+    { id: 'castle', name: 'CASTLE · ASK!', spots: [['Ponte levadiça (atril)', 3, 29], ['Argolas da ponte (outro caminho)', 14, 29], ['Pátio · a frase de pedra', 41, 29], ['Terraço', 62, 23], ['Salão das Portas', 80, 23], ['Corredor', 132, 23], ['Galeria dos Retratos', 160, 23], ['Biblioteca do Silêncio', 212, 23], ['Biblioteca · a frase do livro', 262, 23], ['Sala das Lembranças', 301, 15], ['Salão do Trono · o Rei', 331, 15], ['O fim · o Rei ajoelhado (HELLO)', 340, 15, 'kneel']],
       checks: ['Chegada: a tabela (o verbo pula para a frente), a 4ª Lei e o gancho', 'Portão: CAN I COME IN? (I CAN COME IN? fica calado, com dica); a ponte desce', 'Vento: a rajada empurra para trás (a chuva entorta antes)',
         'Outro caminho da ponte: argolas até o telhado da guarita (letra V)', 'Pátio: puxar IS com o gancho → IS IT A BRIDGE? vira chão e nasce o "?" de argola', 'Outro caminho do pátio: duas argolas sobre o poço (letra O)',
         'Salão: ARE YOU A DOOR? em cada porta; a de verdade abre (↑ entra), o mímico pula; YOU ARE A DOOR? fica calado', 'Outro caminho do salão: argolas do teto, sacada, janela alta (letra I e vida)',
@@ -12320,7 +12460,11 @@ const TestMode = {
         'Biblioteca: correr ou cair de alto acorda as mariposas; andar não', 'Biblioteca: THE BOOK IS WHERE → WHERE IS THE BOOK? em três puxões (WHERE THE BOOK IS tem dica); letra E; ou as argolas',
         'Sala das Lembranças: IS IT UNDER THE BED? (o espelho diz YES ou NO; o lugar muda a cada visita); com até 2 perguntas ganha vida; ou o pulso',
         'MIRROR (F devolve os tiros) e BOOMERANG (vai, acerta e traz o que pegou)',
-        'O Rei: ARE YOU BIG? (ou derrubar a luminária com o gancho) · WHERE ARE YOU? (escute; ou o pulso) · WHO ARE YOU? sem a Echo (ou quebrar a coroa)'] },
+        'O Rei: ARE YOU BIG? (ou derrubar a luminária com o gancho) · WHERE ARE YOU? (escute; ou o pulso) · WHO ARE YOU? sem a Echo (ou quebrar a coroa)',
+        'O fim: a Echo dá o HELLO; HELLO! no atril; a cena (a máscara cai, as palavras voltam para a cidade, a voz das portas)',
+        'A história do Rei: leitura, 3 perguntas (errar não pune), a revisão do caderno e a escalada da Chama da Fênix',
+        'A saída atrás do trono; a tela WORLD 1 CLEAR (palavras e caderno); o mapa com o farol e a cidade acesa; a Nexy FÊNIX',
+        'A Chama: numa fase já concluída, morrer faz a Nexy renascer no lugar (uma vez; duas na Chama Viva)'] },
   ],
   KEY: 'nexy-english-world.test',
   load() { try { return JSON.parse(window.localStorage.getItem(this.KEY)) || {}; } catch (e) { return {}; } },
@@ -12371,12 +12515,12 @@ const TestMode = {
     if (d.check) { const c = this.load(); c[d.check] = b.checked; this.saveChecks(c); return; }
     if (d.lvl) { this.lvl = d.lvl; SFX.select(); return this.render(); }
     if (d.tog) { const k = d.tog; if (k === 'power') this.opts.power = this.opts.power === d.v ? null : d.v; else this.opts[k] = !this.opts[k]; SFX.select(); return this.render(); }
-    if (d.spot != null) { const s = this.LEVELS.find(x => x.id === this.lvl).spots[+d.spot]; return this.go(this.lvl, s[1], s[2], s[0]); }
+    if (d.spot != null) { const s = this.LEVELS.find(x => x.id === this.lvl).spots[+d.spot]; return this.go(this.lvl, s[1], s[2], s[0], s[3]); }
     if (d.act === 'here') { $('testmode').classList.remove('on'); Game.state = 'play'; this.begin(); this.apply(); Game.resume(); return; }
     if (d.act === 'close') return this.close();
   },
   // pula: entra na fase sem as cenas de chegada, põe a Nexy no ponto e faz dele o checkpoint
-  go(id, c, r, label) {
+  go(id, c, r, label, setup) {
     if (!AudioSys.ctx) { AudioSys.init(); Voice.enabled = true; VoiceClips.warm(); }
     $('testmode').classList.remove('on'); $('title').classList.remove('on');
     if (this.run) Save.load(); this.begin();   // cada pulo parte do progresso de verdade
@@ -12385,6 +12529,8 @@ const TestMode = {
     NEXY.teleport(c, r); Echo.reset(); Echo.hidden = !Game.echoBorn;
     Game.checkpoint = { x: c * TS + TS / 2, y: (r + 1) * TS };
     this.apply(); UI.msg('TESTE · ' + label, 2000);
+    // o fim do castelo: o Rei já vencido, ajoelhado (a Echo dá o HELLO)
+    if (setup === 'kneel' && King.ent) { const e = King.ent; e.cx = 354 * TS; e.cy = King.floorY() - 40; e.crown = KING.crown; Game.registerCreature('KING'); Ents.types.king.kneel(e); }
   },
   // a partida passa a ser de teste: nada é gravado até voltar ao mapa
   begin() {
@@ -13044,7 +13190,7 @@ Ents.reg('molten', {
     }
     e.y = e.surf - 10; e.h = World.pxH - e.y;
     // encostou no ferro: queimou (até com poder)
-    if (!P.dead && P.cx > e.x && P.cx < e.x + e.w && P.y + P.h > e.surf + 6 && e.cool < 0.6) { FX.burst(P.cx, e.surf, 40, 'w', 300, { life: 0.8, g: 500 }); P.die(); }
+    if (!P.dead && P.cx > e.x && P.cx < e.x + e.w && P.y + P.h > e.surf + 6 && e.cool < 0.6) { FX.burst(P.cx, e.surf, 40, 'w', 300, { life: 0.8, g: 500 }); P.die(false, e.surf); }
     if (e.cool < 0.6 && Math.random() < 0.5) FX.add(e.x + Math.random() * e.w, e.surf - 2, { vx: (Math.random() - 0.5) * 30, vy: -40 - Math.random() * 90, life: 0.9, size: 1.4, c: 'w', g: -10 });
   },
   draw(ctx, e, x, y) {
@@ -15127,6 +15273,7 @@ const King = {
   floorY() { return THRONE.floor * TS; },
   // o atril: a pergunta desta rodada (na 3ª, sem dicas: a Echo foi levada)
   live(def) {
+    if (this.ent && this.ent.round >= 3) return this.liveFinal(def);   // ajoelhado: a primeira palavra (FINALE.give)
     const e = this.ent, i = e ? Math.min(e.round, 2) : 0, r = this.R()[i];
     def.inscription = r.lie; def.mold = r.mold.slice();
     def.accept = [{ words: r.answer.slice(), result: { type: 'ask', target: 'king', round: i } }];
@@ -15144,7 +15291,9 @@ const King = {
   },
   // a pergunta certa no atril: o castelo responde por ele (a verdade)
   answer(d, r) {
-    const e = this.ent; if (!e || r.round !== e.round || e.state === 'kneel' || e.state === 'break') return;
+    const e = this.ent;
+    if (r.round === 3) { if (e && e.state === 'kneel') KingScene.start(e); return; }   // HELLO!: a cena do fim do Mundo 1
+    if (!e || r.round !== e.round || e.state === 'kneel' || e.state === 'break') return;
     if (e.state === 'sleep') this.wake(e, true);
     Hints.mark('throne');
     if (e.round === 0) {
@@ -15208,7 +15357,7 @@ const King = {
   respawn() {
     const e = this.ent; this.waves = []; EnemyFire.list = [];
     if (this.caged) { this.caged = false; Echo.hidden = false; }
-    if (!e || e.state === 'sleep' || e.state === 'kneel' || e.state === 'break') return;
+    if (!e || e.state === 'sleep' || e.state === 'kneel' || e.state === 'break' || e.state === 'free') return;
     e.state = 'rise'; e.stateT = 1; e.cx = e.hx; e.cy = e.hy; e.told = false; e.pinged = 0; e.hp = KING.hp; e.light = false;
     if (e.round === 2) e.crown = KING.crown;
   },
@@ -15250,7 +15399,7 @@ Ents.reg('king', {
       // a câmera enquadra a Nexy e o Rei (sem perder a Nexy)
       if (e.state !== 'hidden' && Math.abs(e.cx - P.cx) < 30 * TS && !(Cam.focusT > 0.15)) { Cam.focusX = (e.cx + P.cx) / 2; Cam.focusT = 0.12; }
     }
-    if (Fort.frozen() && e.state !== 'sleep' && e.state !== 'kneel') { this.box(e); return; }   // o CLOCK para até o Rei
+    if (Fort.frozen() && e.state !== 'sleep' && e.state !== 'kneel' && e.state !== 'free') { this.box(e); return; }   // o CLOCK para até o Rei
     let tx = e.cx, ty = e.cy, k = 3;
     e.big = approach(e.big, e.round === 0 && (e.state === 'fight' || e.state === 'wake') ? 1 : 0, dt * 1.2);
     e.scale = 1 + 1.1 * e.big;
@@ -15307,7 +15456,15 @@ Ents.reg('king', {
     } else if (e.state === 'break') {
       e.stateT -= dt; e.crack = Math.min(1, e.crack + dt * 0.8); tx = e.cx; ty = fy - 46; k = 2;
       if (e.stateT <= 0) this.kneel(e);
-    } else if (e.state === 'kneel') { tx = e.cx; ty = fy - 40; k = 3; }
+    } else if (e.state === 'kneel') {
+      tx = e.cx; ty = fy - 40; k = 3;
+      // ele não tem palavras: a Echo dá o HELLO à Nexy (de novo, se ela morreu ou gastou)
+      e.giveT -= dt; if (e.giveT <= 0) { e.giveT = 4; K.giveHello(); }
+    } else if (e.state === 'free') {
+      // sem máscara e sem coroa: de pé, perto do trono; cumprimenta quando a Nexy chega
+      tx = e.cx; ty = fy - 46 + Math.sin(e.t * 1.2) * 2; k = 3; e.greetT -= dt;
+      if (e.greetT <= 0 && !P.dead && Math.abs(P.cx - e.cx) < 3 * TS && Game.state === 'play') { e.greetT = 14; K.speak(e, FINALE.free, { voice: 'door' }); }
+    }
     const kk = 1 - Math.exp(-dt * k);
     e.cx = lerp(e.cx, tx, kk); e.cy = e.state === 'stun' ? ty : lerp(e.cy, ty, kk);
     this.box(e);
@@ -15350,8 +15507,9 @@ Ents.reg('king', {
     Cam.focusX = (e.cx + P.cx) / 2; Cam.focusT = 5;
     SFX.choir(3); Game.shake(3); Music.fight(null); Music.set({ bass: 0, organ: 0, perc: 0, pad: 0.7 });
     Hints.mark('king');
-    Game.later(1.2, () => Echo.talk(ECHO.lines.kingEnd));
-    Game.later(5, () => UI.msg('THE END OF WORLD 1 · COMING IN THE NEXT DELIVERY', 4200));
+    // a placa do atril vira a última frase: "_ !" (a primeira palavra); a Echo dá o HELLO
+    e.round = 3; e.giveT = 2.6; e.caps = e.crown;   // as cápsulas que sobraram (a cena do fim as quebra)
+    Game.later(1.2, () => Echo.talk(ECHO.lines.kingEnd.concat(ECHO.lines.kingGive)));
   },
   shot(e, dmg, b) {
     if (!King.fighting(e) || !overlap({ x: b.x - 6, y: b.y - 6, w: 12, h: 12 }, this.body(e))) return false;
@@ -15369,21 +15527,27 @@ Ents.reg('king', {
     if (e.hitT > 0) ctx.translate(Math.sin(t * 70) * 3, 0);
     ctx.scale(s, s * sk); ctx.translate(0, kneel ? 8 : 0);
     // o manto de estática (escuro, com riscas que passam)
-    R.draw(R.glow('m', 60), 0, -10, 1.4, 0.15 + (e.state === 'fight' ? 0.1 : 0), true);
+    R.draw(R.glow(e.unmask > 0.5 ? 'c' : 'm', 60), 0, -10, 1.4, 0.15 + (e.state === 'fight' ? 0.1 : 0) + 0.2 * (e.unmask || 0), true);
     ctx.beginPath(); ctx.moveTo(-24, 46); ctx.quadraticCurveTo(-30, -6, -12, -30); ctx.lineTo(12, -30); ctx.quadraticCurveTo(30, -6, 24, 46); ctx.closePath();
     const g = ctx.createLinearGradient(0, -30, 0, 46); g.addColorStop(0, '#15111d'); g.addColorStop(1, '#07060b'); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = VIOLET(0.55); ctx.lineWidth = 1.2; ctx.stroke();
     ctx.save(); ctx.clip(); for (let i = 0; i < 6; i++) { const yy = ((t * 40 + i * 14) % 80) - 30; ctx.fillStyle = 'rgba(167,139,250,0.08)'; ctx.fillRect(-30, yy, 60, 2); } ctx.restore();
     // as mãos de luz
     for (const sd of [-1, 1]) { const hx = sd * 22 + Math.sin(t * 2 + sd) * 2, hy = 4 + Math.cos(t * 2 + sd) * 3; R.draw(R.glow('c', 10), hx, hy, 1, 0.7, true); ctx.beginPath(); ctx.arc(hx, hy, 3, 0, Math.PI * 2); ctx.fillStyle = '#a5f3fc'; ctx.fill(); }
     // a máscara de espelho, sem boca (racha no fim)
+    const um = e.unmask || 0;
+    if (um > 0) King.drawFace(ctx, e, um, t);   // o rosto (de luz, um velho que sorri) debaixo da máscara
+    if (um < 1) {
+    ctx.save(); ctx.globalAlpha *= 1 - um; ctx.translate(0, um * 30);
     ctx.beginPath(); ctx.ellipse(0, -42, 13, 17, 0, 0, Math.PI * 2);
     const mg = ctx.createLinearGradient(-13, -60, 13, -24); mg.addColorStop(0, '#e9e5ff'); mg.addColorStop(0.5, '#8b80b8'); mg.addColorStop(1, '#2b2540');
     ctx.fillStyle = mg; ctx.fill(); ctx.strokeStyle = wa(0.6); ctx.lineWidth = 1; ctx.stroke();
     const eyes = kneel ? 0.25 : 1;
     for (const sd of [-5, 5]) { R.draw(R.glow('m', 8), sd, -46, 1, 0.8 * eyes, true); ctx.beginPath(); ctx.ellipse(sd, -46, 2.6, 1.4, 0, 0, Math.PI * 2); ctx.fillStyle = `rgba(240,171,252,${eyes})`; ctx.fill(); }
-    if (e.crack > 0) { ctx.beginPath(); ctx.moveTo(-2, -59); ctx.lineTo(2, -48); ctx.lineTo(-4, -40); ctx.lineTo(3, -27); ctx.moveTo(2, -48); ctx.lineTo(9, -44); ctx.strokeStyle = `rgba(255,255,255,${e.crack})`; ctx.lineWidth = 1.4; ctx.stroke(); R.draw(R.glow('w', 20), 0, -42, 1, e.crack * 0.8, true); }
+    ctx.restore();
+    }
+    if (e.crack > 0 && um < 1) { ctx.beginPath(); ctx.moveTo(-2, -59); ctx.lineTo(2, -48); ctx.lineTo(-4, -40); ctx.lineTo(3, -27); ctx.moveTo(2, -48); ctx.lineTo(9, -44); ctx.strokeStyle = `rgba(255,255,255,${e.crack})`; ctx.lineWidth = 1.4; ctx.stroke(); R.draw(R.glow('w', 20), 0, -42, 1, e.crack * 0.8, true); }
     // a coroa de cápsulas: as palavras roubadas (na 3ª rodada, as que sobraram giram mais rápido; a Echo presa no meio)
-    const n = e.round === 2 ? e.crown : KING.crown, cols = ['#22d3ee', '#d946ef', '#fbbf24', '#a78bfa', '#34d399'];
+    const n = e.caps != null ? e.caps : e.round === 2 ? e.crown : KING.crown, cols = ['#22d3ee', '#d946ef', '#fbbf24', '#a78bfa', '#34d399'];
     for (let i = 0; i < n; i++) {
       const a = t * (e.round === 2 ? 2.2 : 0.8) + i / n * Math.PI * 2, px = Math.cos(a) * 20, py = -64 + Math.sin(a) * 5;
       capsulePath(ctx, px, py, 11, 6); ctx.fillStyle = cols[i % 5]; ctx.globalAlpha = alpha * (kneel ? 0.4 : 0.95); ctx.fill(); ctx.globalAlpha = alpha;
@@ -15446,6 +15610,472 @@ Castle.drawDecor3 = function (ctx, e, x, y) {
     for (let kk = 0; kk < 3; kk++) { const ph = (time * 0.5 + kk / 3) % 1; ctx.beginPath(); ctx.arc(cx, y - 90, 6 + ph * 90, 0, Math.PI * 2); ctx.strokeStyle = `rgba(34,211,238,${(0.25 * (1 - ph)).toFixed(3)})`; ctx.lineWidth = 1; ctx.stroke(); }
   } else return false;
   return true;
+};
+/* ============================== O CASTELO, PARTE 4: O FIM DO MUNDO 1 ==============================
+   O Rei ajoelhado não tem palavras. A Echo dá à Nexy a primeira palavra do jogo (HELLO, a que a fez nascer) e o atril
+   do trono pede "_ !". HELLO! → a cena (KingScene): a palavra voa até ele, a máscara cai, as cápsulas da coroa se
+   quebram e as palavras roubadas (as que o jogador aprendeu) voltam para a cidade. Ele diz "Hello... world." e depois
+   fala com a voz das portas: era a voz dele. Depois, no painel do Baú (KingPanel): a história dele (WAS/COULD), as
+   perguntas de compreensão (errar não pune), a revisão do que foi mais difícil para o jogador no Mundo 1 (o caderno,
+   Notebook) e a escalada que fortalece a CHAMA DA FÊNIX (Flame: renascer onde caiu, uma vez por fase, do Mundo 2 em
+   diante e nas fases já concluídas). Fechar o painel pela 1ª vez abre a saída atrás do trono. Concluir o castelo
+   mostra a tela do Mundo 1 (WorldClear) com as palavras do jogador e o caderno. */
+
+/* ---------- o Rei ajoelhado: a primeira palavra ---------- */
+King.liveFinal = function (def) {
+  const F = FINALE.give;
+  def.inscription = F.lie; def.mold = F.mold.slice();
+  def.accept = [{ words: [F.answer], result: { type: 'ask', target: 'king', round: 3 } }];
+  def.enact = [{ words: ['*'], result: { type: 'silent', target: 'king', tip: F.tips['*'] } }];
+};
+// a Echo dá o HELLO (se a barra estiver cheia, a palavra mais antiga sai para dar lugar)
+King.giveHello = function () {
+  if (Game.bar.includes('HELLO') || Ents.list.some(o => o.type === 'capsule' && o.word === 'HELLO' && !o.dead) || P.dead || Echo.hidden) return;
+  if (Game.state === 'panel' && Panel.door && Panel.door.id === 'throne') return;
+  if (Game.bar.length >= Game.barMax()) { Game.bar.shift(); UI.renderBar(); }
+  Ents.spawn('capsule', { word: 'HELLO', x: Echo.x, y: Echo.y, baseY: Echo.y, homing: true });
+  FX.burst(Echo.x, Echo.y, 24, 'm', 200, { life: 0.7, g: 0 });
+};
+// o rosto debaixo da máscara: um velho de luz (olhos fechados que se abrem, um sorriso)
+King.drawFace = function (ctx, e, k, t) {
+  ctx.save(); ctx.globalAlpha *= k;
+  R.draw(R.glow('c', 30), 0, -42, 1.2, 0.5, true);
+  ctx.beginPath(); ctx.ellipse(0, -42, 12, 16, 0, 0, Math.PI * 2);
+  const g = ctx.createLinearGradient(0, -58, 0, -26); g.addColorStop(0, '#f5f3ff'); g.addColorStop(1, '#c4b5fd'); ctx.fillStyle = g; ctx.fill();
+  // a barba e o cabelo brancos
+  ctx.beginPath(); ctx.moveTo(-11, -36); ctx.quadraticCurveTo(0, -12, 11, -36); ctx.quadraticCurveTo(0, -28, -11, -36); ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, -55, 12, 5, 0, Math.PI, 0); ctx.fill();
+  const open = e.state === 'free' ? 1 : clamp((e.unmask - 0.6) / 0.4, 0, 1);
+  for (const sd of [-4.5, 4.5]) {
+    ctx.beginPath();
+    if (open > 0.2) { ctx.ellipse(sd, -45, 2.2, 1.6 * open, 0, 0, Math.PI * 2); ctx.fillStyle = '#0e7490'; ctx.fill(); }
+    else { ctx.moveTo(sd - 2.6, -45); ctx.quadraticCurveTo(sd, -43.5, sd + 2.6, -45); ctx.strokeStyle = '#5b4b8a'; ctx.lineWidth = 1; ctx.stroke(); }
+  }
+  // a boca (que ele não tinha): fala quando a voz toca
+  const talk = KingScene.active && KingScene.who === 'door' && Voice.speaking ? 0.5 + 0.5 * Math.sin(t * 22) : 0;
+  ctx.beginPath(); ctx.ellipse(0, -36, 3.4, 0.8 + talk * 2, 0, 0, Math.PI * 2); ctx.fillStyle = '#4c1d95'; ctx.fill();
+  ctx.restore();
+};
+
+/* ---------- a cena do fim do Mundo 1 ---------- */
+const KingScene = {
+  active: false, t: 0, zoom: 1, sat: 0, letter: 0, timeScale: 1, flash: 0, ev: {},
+  start(e) {
+    const mine = Object.keys(Save.data.grimoire.words).filter(w => WORDS[w] && w !== 'HELLO');
+    for (let i = mine.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [mine[i], mine[j]] = [mine[j], mine[i]]; }
+    Object.assign(this, { active: true, t: 0, zoom: 1, sat: 0, letter: 0, flash: 0, ev: {}, e, text: null, textT: 0, who: null, voiceDone: true, holdT: 0,
+      title: 0, shards: [], words: [], pool: mine.slice(0, 26), hello: 0, qi: 0, waitT: 0, caps0: e.caps | 0 });
+    e.state = 'kneel'; e.unmask = 0; King.waves = []; EnemyFire.list = []; Power.bolts = [];
+    Game.state = 'cinematic'; Game.clearInput(); P.vx = 0; Hook.reset();
+    Music.set({ bass: 0, organ: 0, perc: 0, pad: 0.5 }); Music.setDrone(true);
+    // ele vem até a Nexy (a câmera fica com os dois)
+    this.side = e.cx >= P.cx ? 1 : -1;
+    this.q = [
+      { at: 5.4, line: FINALE.scene[0], who: 'door' },
+      { title: true, gap: 0.3 },
+      { line: FINALE.scene[1], who: 'door', gap: 1.4 },
+      { line: ECHO.lines.kingVoice[0], who: 'echo', gap: 0.4 },
+      { line: FINALE.scene[2], who: 'door', gap: 0.5 },
+      { end: true, gap: 1.6 },
+    ];
+    SFX.impact(); Game.shake(4);
+  },
+  once(k, fn) { if (!this.ev[k]) { this.ev[k] = true; fn(); } },
+  say(line, who) {
+    this.text = line; this.textT = 0; this.who = who; this.voiceDone = false;
+    this.holdT = Math.max(1.6, line.en.length * 0.06);   // sem voz (ou voz rápida), o texto fica o tempo de ler
+    if (!Voice.say(line.en, who, { cut: true, onEnd: () => { this.voiceDone = true; } })) this.voiceDone = true;
+  },
+  key(e) {
+    if (e.code === 'Escape') return this.end();
+    if (['Enter', 'NumpadEnter', 'Space', 'KeyZ'].includes(e.code) && this.t > 1) {
+      Voice.stop(); this.voiceDone = true; this.holdT = 0;
+      if (this.t < 5) this.t = 5;   // pula a subida da palavra e as cápsulas
+    }
+  },
+  tap() { this.key({ code: 'Enter' }); },
+  update(dt) {
+    if (!this.active) return;
+    this.t += dt; this.textT += dt; this.holdT -= dt;
+    const t = this.t, e = this.e, fy = King.floorY();
+    this.letter = Math.min(1, t * 2);
+    this.zoom = 1 + 0.18 * Math.min(1, t / 0.8) * (this.qi >= this.q.length - 1 ? Math.max(0, 1 - this.waitT) : 1);
+    this.sat = t < 1.8 ? Math.min(0.7, t * 0.9) : Math.max(0, 0.7 - (t - 1.8) * 0.6);
+    // o Rei chega perto da Nexy (ajoelhado) e a câmera enquadra os dois
+    const gx = clamp(P.cx + this.side * 4 * TS, (THRONE.c0 + 2) * TS, (THRONE.c1 - 2) * TS);
+    e.cx = lerp(e.cx, gx, 1 - Math.exp(-dt * 2.2)); e.cy = lerp(e.cy, fy - 40, 1 - Math.exp(-dt * 3)); Ents.types.king.box(e);
+    const camT = clamp((P.cx + e.cx) / 2 - CFG.VIEW_W / 2, 0, World.w * TS - CFG.VIEW_W);
+    Cam.x = lerp(Cam.x, camT, 1 - Math.exp(-dt * 3)); Cam.px = Cam.x;
+    // os tambores
+    for (const [k, at] of [['d1', 0.3], ['d2', 0.9], ['d3', 1.45]]) if (t > at) this.once(k, () => { SFX.warDrum(); Game.shake(3); });
+    if (t > 0.5) this.once('beat', () => SFX.heartbeat());
+    // HELLO voa da Nexy até o rosto dele (devagar, pesado)
+    this.hello = clamp((t - 0.5) / 1.3, 0, 1);
+    if (t > 1.8) this.once('hit', () => {
+      SFX.impact(); SFX.shatter(); Game.shake(12); this.flash = 1;
+      const fx = e.cx, fyy = e.cy - 42;
+      for (let i = 0; i < 22; i++) this.shards.push({ x: fx, y: fyy, vx: (Math.random() - 0.5) * 420, vy: -300 + Math.random() * 260, r: Math.random() * 6, vr: (Math.random() - 0.5) * 14, s: 3 + Math.random() * 6 });
+      FX.burst(fx, fyy, 70, 'm', 420, { life: 1.2, g: 200 }); FX.burst(fx, fyy, 40, 'c', 300, { life: 1, g: 0 });
+    });
+    if (t > 1.8) e.unmask = Math.min(1, (e.unmask || 0) + dt / 1.4);
+    // as cápsulas da coroa se quebram, uma por uma: cada uma solta uma palavra
+    for (let i = 0; i < this.caps0; i++) if (t > 2.7 + i * 0.4) this.once('cap' + i, () => {
+      e.caps = Math.max(0, (e.caps | 0) - 1); SFX.glass(); Game.shake(3);
+      FX.burst(e.cx, e.cy - 64, 18, i % 2 ? 'c' : 'm', 240, { life: 0.7, g: 100 });
+      this.release(this.pool.shift() || 'HELLO', e.cx, e.cy - 64);
+    });
+    // e as palavras roubadas voltam para a cidade (as que o jogador aprendeu)
+    if (t > 4.4) {
+      this.once('stream', () => { SFX.choir(2); SFX.riser(1); for (let i = 0; i < 8; i++) Ents.spawn('orb', { x: e.cx, y: e.cy - 40, vx: (i - 3.5) * 70, vy: -360, homing: true, delay: 0.6 + i * 0.05 }); });
+      this.streamT = (this.streamT || 0) - dt;
+      if (this.streamT <= 0 && this.pool.length) { this.streamT = 0.09; this.release(this.pool.shift(), e.cx + (Math.random() - 0.5) * 30, e.cy - 50); }
+    }
+    for (const s of this.shards) { s.vy += 700 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.r += s.vr * dt; }
+    for (const w of this.words) { w.t += dt; w.vy -= 60 * dt; w.x += w.vx * dt; w.y += w.vy * dt; }
+    this.words = this.words.filter(w => w.t < 4);
+    // as falas, uma depois da outra (cada uma espera a voz da anterior)
+    const s = this.q[this.qi], ready = this.voiceDone && this.holdT <= 0;
+    if (s && t >= (s.at || 0) && ready) {
+      this.waitT += dt;
+      if (this.waitT >= (s.gap || 0)) {
+        this.waitT = 0; this.qi++;
+        if (s.line) this.say(s.line, s.who);
+        if (s.title) { SFX.powerup(); Game.shake(4); this.titleOn = true; }
+        if (s.end) return this.end();
+      }
+    }
+    if (this.titleOn) this.title = Math.min(1, this.title + dt * 1.5);
+    if (t > 60) this.end();
+    this.flash = Math.max(0, this.flash - dt * 1.2);
+    FX.update(dt);
+  },
+  release(w, x, y) { this.words.push({ w, x, y, vx: 90 + Math.random() * 260, vy: -140 - Math.random() * 160, t: 0, m: Math.random() < 0.5 }); },
+  end() {
+    if (!this.active) return;
+    const e = this.e;
+    this.active = false; this.letter = 0; this.zoom = 1; this.sat = 0; this.text = null;
+    e.state = 'free'; e.unmask = 1; e.caps = 0; e.greetT = 8; e.crack = 0; Ents.types.king.box(e);
+    const H = Save.data.heart; H.flame = Math.max(1, H.flame | 0); Save.data.met.kingEnd = true; Save.write();
+    Music.setDrone(false); Music.normal();
+    for (const w of ['VOICE', 'FLAME']) { if (!Game.wordsSeen.has(w)) { Game.wordsSeen.add(w); Game.learnedOrder.push(w); } Game.grimoireWord(w, 'THE SILENT KING'); }
+    if (Game.state === 'cinematic') Game.state = 'play';
+    Cam.focusX = (e.cx + P.cx) / 2; Cam.focusT = 2;
+    Game.clearInput();
+    KingPanel.open(true);
+  },
+  // no mundo (com o zoom da cena): a palavra HELLO, os cacos da máscara e as palavras que voltam para a cidade
+  drawWorld(ctx, camX, camY, t) {
+    if (!this.active) return;
+    const e = this.e;
+    Ents.types.king.draw(ctx, e, e.x - camX, e.y - camY);   // em cor, por cima do mundo sem cor
+    if (this.hello > 0 && this.hello < 1) {
+      const k = this.hello, kk = k * k * (3 - 2 * k), sx = P.cx - camX, sy = P.y - 30 - camY, tx = e.cx - camX, ty = e.cy - 42 - camY;
+      const x = lerp(sx, tx, kk), y = lerp(sy, ty, kk) - Math.sin(k * Math.PI) * 70;
+      R.draw(R.glow('m', 60), x, y, 1.4, 0.7, true);
+      R.draw(R.text('HELLO', '900 30px Orbitron, Inter, sans-serif', '#ffffff', 'rgba(217,70,239,1)', 16), x, y, 1.3 - 0.5 * kk, 1);
+    }
+    for (const s of this.shards) { ctx.save(); ctx.translate(s.x - camX, s.y - camY); ctx.rotate(s.r); ctx.beginPath(); ctx.moveTo(-s.s, -s.s * 0.4); ctx.lineTo(s.s, -s.s * 0.7); ctx.lineTo(s.s * 0.3, s.s); ctx.closePath(); ctx.fillStyle = 'rgba(233,229,255,0.9)'; ctx.fill(); ctx.restore(); }
+    for (const w of this.words) {
+      const a = Math.min(1, w.t * 3) * Math.max(0, 1 - w.t / 4);
+      R.draw(R.text(w.w, '800 13px Orbitron, Inter, sans-serif', '#ffffff', w.m ? 'rgba(217,70,239,0.95)' : 'rgba(34,211,238,0.95)', 8), w.x - camX, w.y - camY, 1, a);
+    }
+  },
+  drawScreen(ctx) {
+    if (!this.active) return;
+    const W = CFG.VIEW_W, H = CFG.VIEW_H, bar = 62 * this.letter;
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, bar); ctx.fillRect(0, H - bar, W, bar);
+    if (this.title > 0) {
+      R.draw(R.text(FINALE.title.en, '900 40px Orbitron, Inter, sans-serif', '#ffffff', 'rgba(34,211,238,1)', 20), W / 2, 130, 1 + (1 - this.title) * 0.4, this.title);
+      R.draw(R.text(FINALE.title.pt, '600 11px Orbitron, Inter, sans-serif', wa(0.75), null, 0), W / 2, 166, 1, this.title);
+    }
+    if (this.text) {
+      const kt = Math.min(1, this.textT * 3), king = this.who === 'door';
+      R.draw(R.text(king ? 'THE KING' : 'ECHO', '700 10px Orbitron, Inter, sans-serif', king ? ca(0.9) : 'rgba(240,171,252,0.95)', null, 0), W / 2, H - bar - 78, 1, kt);
+      R.draw(R.text(this.text.en, '700 20px Orbitron, Inter, sans-serif', '#ffffff', king ? 'rgba(34,211,238,0.9)' : 'rgba(217,70,239,0.9)', 12), W / 2, H - bar - 52, 1, kt);
+      if (this.text.pt) R.draw(R.text(this.text.pt, '400 13px Inter, sans-serif', wa(0.78), null, 0), W / 2, H - bar - 26, 1, kt);
+    }
+    if (this.flash > 0) { ctx.fillStyle = `rgba(245,243,255,${this.flash.toFixed(3)})`; ctx.fillRect(0, 0, W, H); }
+  },
+};
+
+/* ---------- o atril depois do fim: ↑ READ abre a história de novo (e a escalada da Chama) ---------- */
+Castle.useThrone = function (d) {
+  if (d.id !== 'throne' || !King.ent || King.ent.state !== 'free') return false;
+  KingPanel.open(false); return true;
+};
+// fechar o painel pela 1ª vez: a saída atrás do trono (o caminho de volta)
+Castle.openHome = function () {
+  if (Ents.list.some(o => o.type === 'goal' && !o.dead)) return;
+  const c = THRONE.c1 - 3, r = THRONE.floor - 1;   // entre o trono e a parede
+  Ents.spawn('goal', { c, r, opts: { exit: 'normal' } });
+  SFX.doorOpen(); SFX.choir(2); Game.shake(3); FX.burst((c + 2) * TS, r * TS, 60, 'c', 300, { life: 1, g: -60 });
+  Cam.focusX = (c + 2) * TS; Cam.focusT = 1.6;
+  if (Game.echoBorn) Game.later(0.6, () => Echo.talk(ECHO.lines.flame.concat(ECHO.lines.kingFree)));
+};
+
+/* ---------- O REI: a história, as perguntas, a revisão e a escalada da Chama (no painel do Baú) ---------- */
+const KingPanel = {
+  st: null, showPt: false, timers: [], first: false,
+  open(first) {
+    this.first = !!first; Game.state = 'king'; P.vx = 0;
+    this.st = { step: first ? 'story' : 'flame', q: 0, rev: this.pickReview(), r: 0, rung: 0, fell: false };
+    this.showPt = !!Save.data.assist.subtitles;
+    $('ckind').textContent = 'THE SILENT KING'; $('chest').classList.add('on', 'citymap'); $('chest').classList.remove('dim');
+    $('ckeys').textContent = '← → CHOOSE · ENTER OK · H TRANSLATION · ESC CLOSE';
+    Music.set({ perc: 0, organ: 0.3, bass: 0.5 });
+    this.render();
+  },
+  close() {
+    this.stop(); Voice.stop();
+    $('chest').classList.remove('on', 'citymap'); $('ckind').textContent = 'MEMORY CHEST';
+    if (Game.state === 'king') { Game.state = 'play'; Music.normal(); }
+    Game.clearInput();
+    if (this.first) { this.first = false; Castle.openHome(); }
+  },
+  stop() { for (const k of this.timers) clearTimeout(k); this.timers = []; },
+  later(ms, fn) { this.timers.push(setTimeout(fn, ms)); },
+  key(e) {
+    const c = e.code;
+    if (c === 'Escape') { if (this.st.step !== 'climb' || document.querySelector('#chest .copt[disabled]')) this.close(); return; }
+    if (c === 'KeyH') { this.showPt = !this.showPt; SFX.ui(); document.querySelectorAll('#chest [data-pt]').forEach(el => { el.textContent = this.showPt ? el.dataset.pt : ''; }); return; }
+    UI.menuKey(e);
+  },
+  pt(text) { return CityMap.pt.call(this, text); },
+  btn(label, act, cls = '') { return `<button class="btn ${cls}" data-a="${act}">${label}</button>`; },
+  tiers() { const lv = Save.data.heart.flame | 0; return `<div class="c-row">${FINALE.tiers.map((c, i) => `<div class="e-tier${i < lv ? ' on' : ''}"><i></i><span class="n">${c.name}</span><span class="d">${c.info}</span></div>`).join('')}</div>`; },
+  go(step, extra = {}) { Object.assign(this.st, { step }, extra); this.render(); },
+  // as opções em ordem embaralhada (a mesma enquanto a pergunta estiver na tela): a certa não fica sempre no mesmo lugar
+  opts(key, options, act) {
+    const P0 = this.st.perm || (this.st.perm = {});
+    const ord = P0[key] || (P0[key] = options.map((_, i) => i).sort(() => Math.random() - 0.5));
+    return `<div class="c-opts tight">${ord.map(i => `<button class="btn copt" data-a="${act}" data-i="${i}">${options[i]}</button>`).join('')}</div>`;
+  },
+  hl(s) { return s.replace(/\b(was|were|could|can|is|am|are)\b/gi, '<b>$1</b>'); },
+  // o castelo escolhe o que revisar: as duas habilidades do Mundo 1 em que o jogador mais errou
+  pickReview() { return Notebook.weakest(2).map(k => ({ k, item: FINALE.review[k][(Save.data.met['rev_' + k] | 0) % FINALE.review[k].length] })); },
+  render() {
+    const st = this.st, body = $('cbody'), F = FINALE, lv = Save.data.heart.flame | 0;
+    this.stop();
+    $('csteps').innerHTML = ['story', 'quiz', 'review', 'climb'].map((s, i, a) => { const cur = { flame: 'climb', done: 'climb' }[st.step] || st.step, ci = a.indexOf(cur); return `<i class="${i < ci ? 'done' : i === ci ? 'on' : ''}"></i>`; }).join('');
+    $('cpower').innerHTML = lv > 0 ? [1, 2, 3, 4].map(i => `<i class="${i <= lv ? 'on' : ''}"></i>`).join('') : '';
+    $('cpower').style.display = $('cpower').innerHTML ? 'flex' : 'none';
+    let h = '';
+    if (st.step === 'story') {
+      h = `<div class="c-title">${F.story.title}</div><div class="c-sub">${F.story.intro.en}</div>${this.pt(F.story.intro.pt)}
+        <div class="cm-lines">${F.story.lines.map((l, i) => `<button class="btn cm-line" data-a="line" data-i="${i}">${this.hl(l.en)}${l.fresh ? ' <b class="e-new">NEW</b>' : ''}</button>`).join('')}</div>
+        ${this.pt(F.story.lines.map(l => l.pt).join(' · '))}
+        <div class="c-actions">${this.btn('▶ LISTEN', 'hear', 'small')}${this.btn('QUESTIONS →', 'quiz', 'primary')}</div>`;
+    } else if (st.step === 'quiz' || st.step === 'review') {
+      const quiz = st.step === 'quiz', r = quiz ? F.quiz[st.q] : st.rev[st.r].item, n = quiz ? F.quiz.length : st.rev.length, i = quiz ? st.q : st.r;
+      const head = quiz ? `QUESTION ${i + 1} / ${n} · THE STORY` : `THE CASTLE REMEMBERS · ${i + 1} / ${n} · ${F.skills[st.rev[st.r].k].name}`;
+      h = `<div class="c-sub">${head}</div>${!quiz && i === 0 ? this.pt('O castelo lembra o que foi mais difícil para você no Mundo 1. Errar aqui não tem castigo: tente de novo.') : ''}
+        <div class="c-q">${r.q.replace('___', '<b>___</b>')}</div>
+        ${this.opts(st.step + (quiz ? st.q : st.r), r.options, 'opt')}<div class="c-ev" id="cev"></div><div class="c-actions" id="cnext"></div>`;
+    } else if (st.step === 'flame') {
+      const C = F.tiers[Math.max(0, lv - 1)];
+      h = `<div class="c-title chal">${C.name}</div><div class="c-sub">The Heart has a flame now. Climb higher: every right answer makes the flame stronger. One try each. A wrong answer ends the climb, but you keep your flame.</div>
+        ${this.pt('O Coração ganhou a CHAMA DA FÊNIX: uma vez por fase, você renasce onde caiu, sem perder vida (do Mundo 2 em diante e nas fases que você já terminou). Suba: cada acerto fortalece a chama. Uma tentativa por pergunta; errar encerra, mas a chama fica.')}
+        ${this.tiers()}
+        <div class="c-actions">${lv < F.tiers.length ? this.btn('CLIMB ↑', 'climb', 'primary') : ''}${this.btn('← READ AGAIN', 'story', 'small')}${this.btn('CLOSE', 'close', lv >= F.tiers.length ? 'primary' : '')}</div>`;
+    } else if (st.step === 'climb') {
+      const r = F.climb[st.rung];
+      h = `<div class="c-sub">STEP ${st.rung + 1} / ${F.climb.length} · LEVEL ${r.level} · ${F.tiers[Math.max(0, lv - 1)].name}</div>
+        <div class="c-q">${r.q.replace('___', '<b>___</b>')}</div>
+        ${this.opts('climb' + st.rung, r.options, 'rung')}<div class="c-ev" id="cev"></div><div class="c-actions" id="cnext"></div>`;
+    } else if (st.step === 'done') {
+      const C = F.tiers[lv - 1];
+      h = `<div class="c-title chal">${C.name}</div><div class="c-sub">${C.pt}. ${C.info}</div>${this.pt('A Chama da Fênix vale do Mundo 2 em diante e nas fases que você já terminou.')}
+        ${this.tiers()}
+        <div class="c-actions">${lv < F.tiers.length ? this.btn('CLIMB AGAIN ↑', 'climb') : ''}${this.btn('CLOSE', 'close', 'primary')}</div>`;
+    }
+    body.innerHTML = h;
+    body.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => this.act(b.dataset.a, b)));
+    if (st.step === 'story') this.read();
+    this.later(30, () => { const f = body.querySelector('.btn.primary') || body.querySelector('.copt') || body.querySelector('.btn'); if (f) f.focus({ preventScroll: true }); });
+  },
+  read() {
+    for (const w of ['SING', 'HAPPY', 'AFRAID']) { if (!Game.wordsSeen.has(w)) { Game.wordsSeen.add(w); Game.learnedOrder.push(w); } Game.grimoireWord(w, FINALE.story.title); }
+    const rows = [...document.querySelectorAll('#chest .cm-line')], L = FINALE.story.lines;
+    L.forEach((l, i) => this.later(300 + i * 3000, () => { rows.forEach((el, j) => el.classList.toggle('say', j === i)); Voice.say(l.en, 'story', { cut: true }); }));
+    this.later(300 + L.length * 3000, () => rows.forEach(el => el.classList.remove('say')));
+  },
+  act(a, el) {
+    const st = this.st, F = FINALE;
+    if (a === 'story') { SFX.ui(); return this.go('story'); }
+    if (a === 'hear') { this.stop(); return this.read(); }
+    if (a === 'line') { const l = F.story.lines[+el.dataset.i]; this.stop(); Voice.say(l.en, 'story', { cut: true }); document.querySelectorAll('#chest .cm-line').forEach(x => x.classList.toggle('say', x === el)); return; }
+    if (a === 'quiz') { SFX.ui(); return this.go('quiz', { q: 0 }); }
+    if (a === 'opt') return this.check(+el.dataset.i, el);
+    if (a === 'nextq') {
+      SFX.ui();
+      if (st.step === 'quiz') return st.q < F.quiz.length - 1 ? this.go('quiz', { q: st.q + 1 }) : st.rev.length ? this.go('review', { r: 0 }) : this.go('flame');
+      return st.r < st.rev.length - 1 ? this.go('review', { r: st.r + 1 }) : this.go('flame');
+    }
+    if (a === 'climb') { SFX.ui(); return this.go('climb', { rung: 0, fell: false, perm: {} }); }
+    if (a === 'rung') return this.answer(+el.dataset.i, el);
+    if (a === 'up') { SFX.ui(); return st.rung < F.climb.length - 1 && !st.fell && (Save.data.heart.flame | 0) < F.tiers.length ? this.go('climb', { rung: st.rung + 1 }) : this.go('done'); }
+    if (a === 'close') { SFX.ui(); return this.close(); }
+  },
+  // compreensão e revisão: errar não pune (a prova aparece; tente de novo)
+  check(i, el) {
+    const st = this.st, quiz = st.step === 'quiz', r = quiz ? FINALE.quiz[st.q] : st.rev[st.r].item;
+    if (el.disabled || $('cnext').innerHTML) return;
+    const proof = quiz ? `<span style="color:var(--txt-3)">THE STORY ·</span> ${this.hl(FINALE.story.lines[r.line].en)}<br>` : '';
+    if (i === r.answer) {
+      el.classList.add('right'); SFX.right();
+      document.querySelectorAll('#chest .copt').forEach(b => { b.disabled = true; });
+      if (!quiz) { Notebook.note(true, st.rev[st.r].k); Save.data.met['rev_' + st.rev[st.r].k] = (Save.data.met['rev_' + st.rev[st.r].k] | 0) + 1; Save.write(); }
+      $('cev').innerHTML = proof + `<span style="color:var(--txt-3)">${r.tip}</span>`;
+      this.later(350, () => Voice.say(r.q.includes('___') ? r.q.replace('___', r.options[r.answer]) : r.options[r.answer], 'echo', { cut: true }));
+      $('cnext').innerHTML = this.btn('NEXT →', 'nextq', 'primary');
+      $('cnext').querySelector('button').addEventListener('click', () => this.act('nextq'));
+      this.later(30, () => { const b = $('cnext') && $('cnext').querySelector('button'); if (b) b.focus({ preventScroll: true }); });
+    } else {
+      el.classList.add('wrong'); el.disabled = true; SFX.wrong();
+      if (!quiz) Notebook.note(false, st.rev[st.r].k);
+      $('cev').innerHTML = (quiz ? 'Look at the story again: ' : 'Try again: ') + '<br>' + proof + `<span style="color:var(--txt-3)">${quiz ? '' : r.tip}</span>`;
+      this.later(30, () => { const b = document.querySelector('#chest .copt:not([disabled])'); if (b) b.focus({ preventScroll: true }); });
+    }
+  },
+  answer(i, el) {
+    const st = this.st, F = FINALE, r = F.climb[st.rung], opts = [...document.querySelectorAll('#chest .copt')];
+    if (opts.some(b => b.disabled)) return;
+    opts.forEach(b => { b.disabled = true; });
+    const right = i === r.answer, H = Save.data.heart;
+    document.querySelector(`#chest .copt[data-i="${r.answer}"]`).classList.add('right');
+    if (right) {
+      H.flame = Math.min(F.tiers.length, (H.flame | 0) + 1); Save.write(); SFX.powerup();
+      const C = F.tiers[H.flame - 1];
+      $('cev').innerHTML = `<b>${C.name}</b> · ${C.info}<br><span style="color:var(--txt-3)">${r.tip}</span>`;
+    } else {
+      el.classList.add('wrong'); SFX.wrong(); st.fell = true;
+      $('cev').innerHTML = `The climb ends here. The Heart keeps <b>${F.tiers[Math.max(0, H.flame - 1)].name}</b>.<br><span style="color:var(--txt-3)">${r.tip}</span>`;
+    }
+    this.later(450, () => Voice.say(r.q.includes('___') ? r.q.replace('___', r.options[r.answer]) : r.options[r.answer], 'echo', { cut: true }));
+    const last = st.rung >= F.climb.length - 1 || H.flame >= F.tiers.length;
+    $('cnext').innerHTML = this.btn(right && !last ? 'NEXT STEP ↑' : 'FINISH →', 'up', 'primary');
+    $('cnext').querySelector('button').addEventListener('click', () => this.act('up'));
+    this.later(30, () => { const b = $('cnext') && $('cnext').querySelector('button'); if (b) b.focus({ preventScroll: true }); });
+  },
+};
+
+/* ---------- A CHAMA DA FÊNIX: uma vez por fase (duas na Chama Viva), a Nexy renasce onde caiu ----------
+   Vale do Mundo 2 em diante e nas fases já concluídas (como as outras melhorias): a primeira vez de cada fase é como
+   ela foi desenhada. Do buraco, ela volta no último chão seguro; do ferro derretido, logo acima dele. */
+const Flame = {
+  used: 0, fxT: 0, fx: null,
+  reset() { this.used = 0; this.fxT = 0; },
+  tier() { return Math.min(FINALE.tiers.length, Save.data.heart.flame | 0); },
+  on() { const L = World.level; return this.tier() > 0 && !!L && ((L.world | 0) >= 2 || !!Save.data.cleared[L.id]); },
+  charges() { return this.tier() >= 3 ? 2 : 1; },
+  left() { return this.on() ? Math.max(0, this.charges() - this.used) : -1; },
+  save(pit, surf) {
+    if (this.left() <= 0 || Game.state !== 'play' || Game.scene()) return false;
+    this.used++;
+    P.dropHeld(); Hook.release(false);
+    if (pit) { const s = P.lastSafe; P.x = s.x - P.w / 2; P.y = s.y - P.h; Cam.ty = P.y + P.h - CFG.VIEW_H * 0.74; }
+    else if (surf != null) P.y = surf - P.h - 4;
+    P.px = P.x; P.py = P.y; P.vx = 0; P.vy = -560; P.onGround = false; P.invuln = 2.2; P.spinning = false;
+    const tr = this.tier();
+    if (tr >= 2) P.aura = true;
+    if (tr >= 4) {
+      // a explosão da fênix: os inimigos comuns perto caem (chefes e gigantes não)
+      const kinds = ['crawler', 'casco', 'flyer', 'thief', 'drone', 'bat', 'moth', 'knight', 'mimic', 'gargoyle'];
+      for (const e of Ents.list) if (!e.dead && kinds.includes(e.type) && Math.hypot(e.x + e.w / 2 - P.cx, e.y + e.h / 2 - P.cy) < 5 * TS) Enemy.kill(e, 'pop', e.x > P.x ? 1 : -1);
+      EnemyFire.list = EnemyFire.list.filter(b => Math.hypot(b.x - P.cx, b.y - P.cy) > 6 * TS);
+    }
+    SFX.powerup(); SFX.choir(1); Game.shake(5); Game.hitstop(4);
+    FX.burst(P.cx, P.cy, 60, 'm', 340, { life: 1, g: -120 }); FX.burst(P.cx, P.cy, 30, 'c', 220, { life: 0.8, g: -60 });
+    this.fxT = 1; this.fx = { x: P.cx, y: P.cy, big: tr >= 4 };
+    UI.msg(FINALE.tiers[tr - 1].name, 1800);
+    if (Game.echoBorn && !Echo.hidden && !this.told) { this.told = true; Game.later(0.5, () => Echo.talk(ECHO.lines.flameUse)); }
+    return true;
+  },
+  // o anel de fogo do renascer (âmbar e magenta)
+  draw(ctx, camX, camY) {
+    if (this.fxT <= 0 || !this.fx) return;
+    this.fxT = Math.max(0, this.fxT - 1 / 60);
+    const k = 1 - this.fxT, x = this.fx.x - camX, y = this.fx.y - camY, r = (this.fx.big ? 5 * TS : 2.4 * TS) * (0.2 + 0.8 * k);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    R.draw(Fort.glowA(48), x, y, 1 + 2 * k, 0.8 * this.fxT, true);
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.strokeStyle = `rgba(251,191,36,${(0.9 * this.fxT).toFixed(3)})`; ctx.lineWidth = 3; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, r * 0.7, 0, Math.PI * 2); ctx.strokeStyle = `rgba(240,171,252,${(0.8 * this.fxT).toFixed(3)})`; ctx.lineWidth = 2; ctx.stroke();
+    // as asas de fogo, um instante
+    for (const sd of [-1, 1]) {
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + sd * 40 * (0.5 + k), y - 50, x + sd * 70 * (0.5 + k), y - 10); ctx.quadraticCurveTo(x + sd * 40, y - 10, x, y + 6);
+      ctx.fillStyle = `rgba(251,146,60,${(0.45 * this.fxT).toFixed(3)})`; ctx.fill();
+    }
+    ctx.restore();
+  },
+  // no Coração: uma chama em cima (maior a cada nível)
+  drawOnHeart(ctx, x, y, s, t, alpha = 1) {
+    const tr = this.tier(); if (!tr) return;
+    const h = (9 + tr * 2.4) * s, fy = y - 12 * s, fl = 1 + 0.08 * Math.sin(t * 9) + 0.05 * Math.sin(t * 23);
+    ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, fy); ctx.scale(1, fl);
+    R.draw(Fort.glowA(24), 0, -h * 0.4, s * 0.6, 0.7, true);
+    ctx.beginPath(); ctx.moveTo(0, -h); ctx.bezierCurveTo(5 * s, -h * 0.55, 7 * s, -h * 0.2, 0, 0); ctx.bezierCurveTo(-7 * s, -h * 0.2, -5 * s, -h * 0.55, 0, -h); ctx.closePath();
+    const g = ctx.createLinearGradient(0, -h, 0, 0); g.addColorStop(0, 'rgba(255,241,196,0.95)'); g.addColorStop(0.45, 'rgba(251,146,60,0.95)'); g.addColorStop(1, 'rgba(217,70,239,0.95)');
+    ctx.fillStyle = g; ctx.fill();
+    ctx.restore();
+  },
+};
+
+/* ---------- O CADERNO DO ALUNO (Notebook): o que ele acerta e erra nas portas, por habilidade do Mundo 1 ----------
+   Só registra (nada muda nas fases): o castelo usa para escolher o que revisar e a tela do Mundo 1 mostra o relatório. */
+const Notebook = {
+  AT: { '1-1': 'be', '1-2': 'pron', palace: 'past', '1-3': 'prep', fortress: 'can', castle: 'ask' },
+  ORDER: ['past', 'prep', 'pron', 'can', 'be', 'ask'],
+  skill(L = World.level) { return (L && this.AT[L.id]) || null; },
+  note(ok, k = this.skill()) {
+    if (!k) return;
+    const N = Save.data.notes, n = N[k] || (N[k] = { r: 0, w: 0 });
+    if (ok) n.r++; else n.w++;
+    Save.write();
+  },
+  get(k) { return Save.data.notes[k] || { r: 0, w: 0 }; },
+  // a chance de errar (com uma contagem de partida: quem não praticou fica no meio)
+  score(k) { const n = this.get(k); return (n.w + 1) / (n.r + n.w + 2); },
+  weakest(n = 2) { const o = this.ORDER; return o.slice().sort((a, b) => this.score(b) - this.score(a) || o.indexOf(a) - o.indexOf(b)).slice(0, n); },
+  // forte (acerta quase sempre), bom, vale revisar, ou ainda não praticou
+  level(k) { const n = this.get(k), tot = n.r + n.w; if (!tot) return 'none'; const p = n.r / tot; return p >= 0.8 ? 'strong' : p >= 0.6 ? 'good' : 'review'; },
+};
+
+/* ---------- WORLD 1 CLEAR: as palavras do jogador e o caderno (depois da tela de fim do castelo) ---------- */
+const WorldClear = {
+  done: null, timers: [],
+  open(done) {
+    this.done = done; Game.state = 'world';
+    $('ckind').textContent = 'WORLD 1 CLEAR'; $('chest').classList.add('on', 'citymap', 'world'); $('chest').classList.remove('dim');
+    $('ckeys').textContent = 'ENTER OK · TAP A WORD TO LISTEN';
+    $('csteps').innerHTML = ''; $('cpower').style.display = 'none';
+    const G = Save.data.grimoire.words, words = Object.keys(G).filter(w => WORDS[w]), S = FINALE.skills, H = Save.data.heart;
+    const lbl = { strong: ['STRONG', 'você já domina'], good: ['GOOD', 'quase lá'], review: ['REVIEW', 'vale revisar'], none: ['—', 'ainda não praticou'] };
+    const rows = Object.keys(S).map(k => {
+      const n = Notebook.get(k), tot = n.r + n.w, lv = Notebook.level(k), p = tot ? Math.round(n.r / tot * 100) : 0;
+      return `<div class="wc-row ${lv}" title="${S[k].pt} · ${lbl[lv][1]}"><span class="n">${S[k].name}</span><span class="bar"><i style="width:${p}%"></i></span><span class="c">${tot ? n.r + ' ✓ ' + n.w + ' ✗' : ''}</span><span class="v">${lbl[lv][0]}</span></div>`;
+    }).join('');
+    const strong = Object.keys(S).filter(k => Notebook.level(k) === 'strong').map(k => S[k].name), weak = Object.keys(S).filter(k => Notebook.level(k) === 'review').map(k => S[k].name);
+    const powers = [H.best >= 0 ? HEART[H.best].name : '', H.ring ? PALACE.ring.name : '', H.compass ? CITY.compass[H.compass - 1].name : '', H.seal ? FORT.seal.tiers[H.seal - 1].name : '', H.flame ? FINALE.tiers[H.flame - 1].name : ''].filter(Boolean);
+    $('cbody').innerHTML = `<div class="c-title chal">HELLO WORLD</div>
+      <div class="c-sub">You started with one word: HELLO. Now you have ${words.length} words. <span style="color:var(--txt-3)">· Você começou com uma palavra. Agora tem ${words.length}: toque numa para ouvir.</span></div>
+      <div class="wc-words">${words.map(w => `<button class="btn wc-w ${WORDS[w].cls || ''}" data-w="${w}">${w}</button>`).join('')}</div>
+      <div class="c-sub" style="margin-top:6px">THE NOTEBOOK OF NEXY <span style="color:var(--txt-3)">· o seu caderno do Mundo 1: acertos (✓) e erros (✗) nas portas</span></div>
+      <div class="wc-rows">${rows}</div>
+      <div class="c-sub">${strong.length ? 'Você já domina: <b style="color:var(--cy)">' + strong.join(', ') + '</b>. ' : ''}${weak.length ? 'Vale revisar: <b style="color:var(--mag-hi)">' + weak.join(', ') + '</b> (as fases continuam abertas no mapa).' : ''}</div>
+      ${powers.length ? `<div class="c-sub" style="font-size:12px">THE HEART · ${powers.join(' · ')}</div>` : ''}
+      <div class="c-sub" style="font-size:11px;opacity:.55">NEXY ENGLISH WORLD · WORLD 1 · ${LEGAL.studio}</div>
+      <div class="c-actions"><button class="btn primary" data-a="map">TO THE MAP →</button></div>`;
+    $('cbody').querySelectorAll('.wc-w').forEach(b => b.addEventListener('click', () => { const w = WORDS[b.dataset.w]; Voice.say(w ? w.say : b.dataset.w, 'echo', { cut: true }); }));
+    $('cbody').querySelector('[data-a="map"]').addEventListener('click', () => this.close());
+    SFX.choir(2);
+    setTimeout(() => { Voice.say('Hello, world!', 'echo', { cut: true }); const b = $('cbody').querySelector('[data-a="map"]'); if (b) b.focus({ preventScroll: true }); }, 60);
+  },
+  close() {
+    Voice.stop(); $('chest').classList.remove('on', 'citymap', 'world'); $('ckind').textContent = 'MEMORY CHEST';
+    Game.state = 'clear';
+    const f = this.done; this.done = null; if (f) f();
+  },
+  key(e) { if (e.code === 'Escape') return this.close(); UI.menuKey(e); },
 };
 /* ============================== API de teste no console ============================== */
 window.NEXY = {

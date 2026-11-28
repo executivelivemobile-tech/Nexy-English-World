@@ -446,6 +446,31 @@
  },
  {
   "who": "echo",
+  "text": "Give him a word. The first word!",
+  "prompt": "Give him a word. The first word!"
+ },
+ {
+  "who": "echo",
+  "text": "That voice! The doors!",
+  "prompt": "That voice! The doors!"
+ },
+ {
+  "who": "echo",
+  "text": "The road home is open!",
+  "prompt": "The road home is open!"
+ },
+ {
+  "who": "echo",
+  "text": "You have a flame now!",
+  "prompt": "You have a flame now!"
+ },
+ {
+  "who": "echo",
+  "text": "Rise, Nexy!",
+  "prompt": "Rise, Nexy!"
+ },
+ {
+  "who": "echo",
   "text": "Hello! I am Echo. I am your friend.",
   "prompt": "Hello! I am Echo. I am your friend."
  },
@@ -851,6 +876,26 @@
  },
  {
   "who": "echo",
+  "text": "voice",
+  "prompt": "voice."
+ },
+ {
+  "who": "echo",
+  "text": "sing",
+  "prompt": "sing."
+ },
+ {
+  "who": "echo",
+  "text": "happy",
+  "prompt": "happy."
+ },
+ {
+  "who": "echo",
+  "text": "flame",
+  "prompt": "flame."
+ },
+ {
+  "who": "echo",
   "text": "Crawler",
   "prompt": "Crawler."
  },
@@ -993,11 +1038,6 @@
   "who": "echo",
   "text": "N",
   "prompt": "N."
- },
- {
-  "who": "echo",
-  "text": "Voice",
-  "prompt": "Voice."
  },
  {
   "who": "echo",
@@ -1581,6 +1621,186 @@
  },
  {
   "who": "door",
+  "text": "He has no words.",
+  "prompt": "He has no words."
+ },
+ {
+  "who": "echo",
+  "text": "The first word! My word!",
+  "prompt": "The first word! My word!"
+ },
+ {
+  "who": "door",
+  "text": "Hello... world.",
+  "prompt": "[slowly] Hello... world."
+ },
+ {
+  "who": "door",
+  "text": "Nexy. I was the door.",
+  "prompt": "Nexy. I was the door."
+ },
+ {
+  "who": "door",
+  "text": "Yesterday, I was afraid. Today, I am not afraid.",
+  "prompt": "Yesterday, I was afraid. Today, I am not afraid."
+ },
+ {
+  "who": "door",
+  "text": "Hello, friend.",
+  "prompt": "Hello, friend."
+ },
+ {
+  "who": "story",
+  "text": "A long time ago, the King was happy.",
+  "prompt": "A long time ago, the King was happy."
+ },
+ {
+  "who": "story",
+  "text": "He could sing, and the city could sing with him.",
+  "prompt": "He could sing, and the city could sing with him."
+ },
+ {
+  "who": "story",
+  "text": "One day, a cruel word hurt him. He was afraid.",
+  "prompt": "One day, a cruel word hurt him. He was afraid."
+ },
+ {
+  "who": "story",
+  "text": "He took all the words. Nobody could say hello.",
+  "prompt": "He took all the words. Nobody could say hello."
+ },
+ {
+  "who": "story",
+  "text": "His voice was sad. It ran away and lived in the doors.",
+  "prompt": "His voice was sad. It ran away and lived in the doors."
+ },
+ {
+  "who": "story",
+  "text": "The voice of the doors was your friend.",
+  "prompt": "The voice of the doors was your friend."
+ },
+ {
+  "who": "story",
+  "text": "Today, the King is not afraid. He can say hello.",
+  "prompt": "Today, the King is not afraid. He can say hello."
+ },
+ {
+  "who": "story",
+  "text": "Read the story of the King.",
+  "prompt": "Read the story of the King."
+ },
+ {
+  "who": "story",
+  "text": "Was the King happy a long time ago?",
+  "prompt": "Was the King happy a long time ago?"
+ },
+ {
+  "who": "echo",
+  "text": "Yes, he was.",
+  "prompt": "Yes, he was."
+ },
+ {
+  "who": "story",
+  "text": "Where was his voice?",
+  "prompt": "Where was his voice?"
+ },
+ {
+  "who": "echo",
+  "text": "In the doors.",
+  "prompt": "In the doors."
+ },
+ {
+  "who": "story",
+  "text": "Why was the King silent?",
+  "prompt": "Why was the King silent?"
+ },
+ {
+  "who": "echo",
+  "text": "He was afraid.",
+  "prompt": "He was afraid."
+ },
+ {
+  "who": "echo",
+  "text": "Nexy is strong today.",
+  "prompt": "Nexy is strong today."
+ },
+ {
+  "who": "echo",
+  "text": "You and Echo are friends.",
+  "prompt": "You and Echo are friends."
+ },
+ {
+  "who": "echo",
+  "text": "The giants are big. They are big.",
+  "prompt": "The giants are big. They are big."
+ },
+ {
+  "who": "echo",
+  "text": "Nexy is a girl. She is brave.",
+  "prompt": "Nexy is a girl. She is brave."
+ },
+ {
+  "who": "echo",
+  "text": "Yesterday, the bridge was here.",
+  "prompt": "Yesterday, the bridge was here."
+ },
+ {
+  "who": "echo",
+  "text": "Yesterday, the knights were small.",
+  "prompt": "Yesterday, the knights were small."
+ },
+ {
+  "who": "echo",
+  "text": "It is behind the clock.",
+  "prompt": "It is behind the clock."
+ },
+ {
+  "who": "echo",
+  "text": "The cat is in the box. (dentro)",
+  "prompt": "The cat is in the box. (dentro)"
+ },
+ {
+  "who": "echo",
+  "text": "Birds can fly.",
+  "prompt": "Birds can fly."
+ },
+ {
+  "who": "echo",
+  "text": "Fish can't walk.",
+  "prompt": "Fish can't walk."
+ },
+ {
+  "who": "echo",
+  "text": "Is it a door?",
+  "prompt": "Is it a door?"
+ },
+ {
+  "who": "echo",
+  "text": "Can you fly?",
+  "prompt": "Can you fly?"
+ },
+ {
+  "who": "echo",
+  "text": "He is 1000 years old.",
+  "prompt": "He is 1000 years old."
+ },
+ {
+  "who": "echo",
+  "text": "Yesterday, the King couldn't sing. Today, he can.",
+  "prompt": "Yesterday, the King couldn't sing. Today, he can."
+ },
+ {
+  "who": "echo",
+  "text": "Do you know where the key is?",
+  "prompt": "Do you know where the key is?"
+ },
+ {
+  "who": "echo",
+  "text": "Hello, world!",
+  "prompt": "Hello, world!"
+ },
+ {
+  "who": "door",
   "text": "Who are you?",
   "prompt": "Who are you?"
  },
@@ -2143,6 +2363,26 @@
   "who": "story",
   "text": "boomerang",
   "prompt": "boomerang."
+ },
+ {
+  "who": "story",
+  "text": "voice",
+  "prompt": "voice."
+ },
+ {
+  "who": "story",
+  "text": "sing",
+  "prompt": "sing."
+ },
+ {
+  "who": "story",
+  "text": "happy",
+  "prompt": "happy."
+ },
+ {
+  "who": "story",
+  "text": "flame",
+  "prompt": "flame."
  },
  {
   "who": "door",
@@ -4203,5 +4443,25 @@
   "who": "door",
   "text": "boomerang",
   "prompt": "boomerang."
+ },
+ {
+  "who": "door",
+  "text": "voice",
+  "prompt": "voice."
+ },
+ {
+  "who": "door",
+  "text": "sing",
+  "prompt": "sing."
+ },
+ {
+  "who": "door",
+  "text": "happy",
+  "prompt": "happy."
+ },
+ {
+  "who": "door",
+  "text": "flame",
+  "prompt": "flame."
  }
 ]

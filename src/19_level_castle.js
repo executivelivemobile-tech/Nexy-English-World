@@ -30,8 +30,8 @@ LEVELS.castle = {
   inside: [[76, 327]],                 // colunas com o fundo de dentro do castelo (o resto é a montanha na tempestade)
   library: [210, 299],                 // o fundo de estantes (e o silêncio: correr e cair de alto acordam as mariposas)
   zones: [{ c0: 210, c1: 299, muffle: true, dark: 0.35 }, { c0: 330, c1: 377, boost: true }],
-  extraLetters: 2,
-  extraWords: ['NOBODY', 'BED', 'TABLE', 'CLOCK', 'BOX', 'THRONE'],                     // C e E não estão no mapa: saem do retrato do Rei e do livro da biblioteca
+  extraLetters: 2, extraExits: 1,
+  extraWords: ['NOBODY', 'BED', 'TABLE', 'CLOCK', 'BOX', 'THRONE', 'HELLO', 'VOICE', 'FLAME', 'SING', 'HAPPY'],   // HELLO e as do fim saem na cena do Rei; C e E não estão no mapa: saem do retrato do Rei e do livro da biblioteca
   wind: { c0: 0, c1: 37 },             // as rajadas de vento (empurram para trás) na ponte levadiça
   extraCreatures: ['MIMIC'],           // sai de uma porta que mentia
   // os lugares onde a chave da galeria pode estar (sorteado a cada visita: Castle.keySpot); o retrato diz onde

@@ -42,7 +42,8 @@ const PARTS = [
   '88_fort2.js',        // o Forte: o Guardião de Ferro, a cena da lei quebrada e o Selo da Lei (pulo duplo)
   '90_castle.js',       // o Castelo: a 4ª Lei, o Gancho da Pergunta, a ponte levadiça, a frase de pedra, as portas e o mímico
   '92_castle2.js',      // o Castelo: a Galeria dos Retratos (WHERE IS THE KEY?: escutar) e a Biblioteca do Silêncio (mariposas de papel)
-  '94_castle3.js',      // o Castelo: a Sala das Lembranças (YES/NO), o ESPELHO, o BUMERANGUE e o REI DO SILÊNCIO
+  '94_castle3.js',
+  '96_castle4.js',      // o Castelo: o fim do Mundo 1 (HELLO, a cena, a história do Rei, a Chama da Fênix, o caderno, WORLD 1 CLEAR)      // o Castelo: a Sala das Lembranças (YES/NO), o ESPELHO, o BUMERANGUE e o REI DO SILÊNCIO
   '99_boot.js',         // API de teste no console e partida
 ];
 

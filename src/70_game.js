@@ -159,11 +159,11 @@ const Panel = {
     Voice.say(j.rule && j.rule.say || Sentence.speakable(tokens), 'door');
     const mold = $('pmold');
     if (j.kind === 'accept') {
-      SFX.right(); mold.classList.add('win');
+      SFX.right(); mold.classList.add('win'); Notebook.note(true);
       FX.burst(d.x + d.w / 2, d.y, 30, 'c', 200, { g: -80, life: 1 });
       setTimeout(() => { this.close(); Sentence.apply(d, j.rule, words); }, 1600);
     } else {
-      SFX.wrong(); Music.layers(0); d.errors++;
+      SFX.wrong(); Music.layers(0); d.errors++; Notebook.note(false);   // o caderno do aluno (só registra)
       mold.classList.remove('shake'); void mold.offsetWidth; mold.classList.add('shake');
       setTimeout(() => {
         mold.classList.remove('shake'); this.slots = this.slots.map(() => null); this.busy = false;
@@ -267,6 +267,7 @@ const UI = {
       if (FortIntro.active) return FortIntro.tap();
       if (WardenScene.active) return WardenScene.tap();
       if (CastleIntro.active) return CastleIntro.tap();
+      if (KingScene.active) return KingScene.tap();
       if (Game.state !== 'map') return;
       const st = $('stage').getBoundingClientRect(), k = st.width / CFG.VIEW_W;
       WorldMap.tap((e.clientX - st.left) / k, (e.clientY - st.top) / k);
@@ -341,6 +342,9 @@ const UI = {
     const pw = g.where === 'level' ? [P.power ? POWERS[P.power].word : '', P.starT > 0 ? 'STAR ' + Math.ceil(P.starT) : ''].filter(Boolean).join(' + ') : '';
     if (L.power !== pw) { L.power = pw; $('powerbox').style.display = pw ? '' : 'none'; $('powername').textContent = pw; }
     if (L.card !== g.card) { L.card = g.card; $('cardbox').style.display = g.card ? '' : 'none'; }
+    // a Chama da Fênix: quantas vezes ainda dá para renascer nesta fase (só onde ela vale)
+    const fl = g.where === 'level' ? Flame.left() : -1;
+    if (L.flame !== fl) { L.flame = fl; $('flamebox').style.display = fl >= 0 ? '' : 'none'; $('flames').innerHTML = Array.from({ length: Flame.charges() }, (_, i) => `<i class="${i < fl ? 'on' : ''}"></i>`).join(''); }
     const touch = document.body.classList.contains('touch');
     if (L.touch !== touch) { L.touch = touch; $('wordbar').classList.toggle('top', touch); }
   },
@@ -463,6 +467,10 @@ const UI = {
         const D = POWERS[k], got = !!S.met[k];
         card(D.word, got ? D.pt + ' · ' + (pad ? 'Y' : 'F') + ' (ou SHOT no toque)' : '', got ? 'POWER · IN THE ARSENAL (MAP: ' + (pad ? 'SELECT' : 'Q') + ') · LOST WHEN HIT' : 'LOCKED · THE CASTLE', got ? D.info : '', D.say.replace('!', ''), !got, false, P0);
       }
+      // o fim do castelo: a Chama da Fênix (renascer onde caiu)
+      const fl = S.heart.flame | 0, FL = FINALE.tiers[Math.max(0, fl - 1)];
+      card(FL.name, fl ? FL.pt : '', fl ? 'POWER · LEVEL ' + fl + ' OF ' + FINALE.tiers.length : 'LOCKED · THE CASTLE',
+        fl ? 'Nasceu quando o Rei do Silêncio disse HELLO de novo. Vale do Mundo 2 em diante e nas fases que você já terminou. ' + FINALE.tiers.slice(0, fl).map(x => x.info).join(' ') : '', 'Phoenix flame', !fl, false, P0);
       const hk = !!S.met.hook;
       card('QUESTION HOOK', hk ? 'gancho da pergunta · ' + (pad ? 'RB' : 'E') + ' (ou HOOK no toque)' : '', hk ? 'POWER · THE CASTLE' : 'LOCKED · THE CASTLE',
         hk ? 'No castelo, a Echo vira um "?". Perto de uma argola, prende o gancho: ← → balançam, ↑ ↓ sobem e descem na corda, E de novo pula para a próxima argola, o pulo solta. Embaixo de uma palavra de pedra, puxa a palavra para a frente (o verbo de uma pergunta vai na frente).' : '', 'Question hook', !hk, false, P0);
@@ -484,7 +492,7 @@ const UI = {
   menuKey(e) {
     const c = e.code;
     if (c === 'Escape' || c === 'KeyP') { if (Game.state === 'pause') Game.resume(); else this.back(); return; }
-    const scr = $(Game.state === 'engine' || Game.state === 'citymap' || Game.state === 'seal' ? 'chest' : Game.state); if (!scr) return;
+    const scr = $(['engine', 'citymap', 'seal', 'king', 'world'].includes(Game.state) ? 'chest' : Game.state); if (!scr) return;
     const items = [...scr.querySelectorAll('.btn, .tgl')].filter(b => b.offsetParent !== null && !b.disabled);
     if (!items.length) return;
     let i = items.indexOf(document.activeElement);
@@ -494,7 +502,7 @@ const UI = {
   },
   showClear(exit) {
     const g = Game;
-    $('ctitle').textContent = exit === 'secret' ? 'SECRET EXIT' : 'STAGE CLEAR';
+    $('ctitle').textContent = World.level.id === 'castle' ? 'WORLD 1 CLEAR' : exit === 'secret' ? 'SECRET EXIT' : 'STAGE CLEAR';
     $('cOrbs').textContent = g.orbsTotal; $('cTime').textContent = fmtTime(g.timeRun);
     const mw = World.level.masterWord;
     $('cLettersLbl').textContent = 'Letters ' + g.letters.filter(Boolean).length + '/' + mw.length;
@@ -572,6 +580,8 @@ const Game = {
     if (typeof City2 !== 'undefined') City2.reset();
     if (typeof Fort !== 'undefined') { FortIntro.active = false; WardenScene.active = false; Fort.reset(); }
     if (typeof Castle !== 'undefined') { CastleIntro.active = false; Castle.reset(); }
+    if (typeof KingScene !== 'undefined') { KingScene.active = false; Flame.reset(); }
+    this.worldShown = false;
     this.card = false; this.goldNew = false;
   },
   /* ---------- o ARSENAL: as armas dos blocos ficam com a Nexy ----------
@@ -587,7 +597,7 @@ const Game = {
   // tamanho da barra de palavras: cresce nas fases com mais vocabulário (LEVELS[id].barMax)
   barMax() { return (World.level && World.level.barMax) || CFG.WORD_BAR_MAX; },
   // cena ativa (Coração, nascimento do Echo, chegada): todas têm a mesma interface
-  scene() { return Cine.active ? Cine : Birth.active ? Birth : Prologue.active ? Prologue : Glitch.active ? Glitch : Warp.active ? Warp : PalaceSwitch.active ? PalaceSwitch : PalaceIntro.active ? PalaceIntro : CompassScene.active ? CompassScene : CityIntro.active ? CityIntro : SentinelScene.active ? SentinelScene : FortIntro.active ? FortIntro : WardenScene.active ? WardenScene : CastleIntro.active ? CastleIntro : Arrival.active ? Arrival : null; },
+  scene() { return Cine.active ? Cine : Birth.active ? Birth : Prologue.active ? Prologue : Glitch.active ? Glitch : Warp.active ? Warp : PalaceSwitch.active ? PalaceSwitch : PalaceIntro.active ? PalaceIntro : CompassScene.active ? CompassScene : CityIntro.active ? CityIntro : SentinelScene.active ? SentinelScene : FortIntro.active ? FortIntro : WardenScene.active ? WardenScene : CastleIntro.active ? CastleIntro : KingScene.active ? KingScene : Arrival.active ? Arrival : null; },
   // relógio da simulação (para quebra-cabeças determinísticos, como os sinos)
   later(sec, fn) { this.timers.push({ t: this.simTime + sec, fn }); },
   loadLevel(id) {
@@ -648,6 +658,8 @@ const Game = {
   // fim de fase → mapa. Saída secreta fecha numa fechadura.
   continueToMap() {
     if (Transition.active) return;
+    // o fim do castelo: antes do mapa, a tela do Mundo 1 (as palavras do jogador e o caderno)
+    if (World.level.id === 'castle' && !this.worldShown && this.state === 'clear') { this.worldShown = true; UI.hideAll(); WorldClear.open(() => this.continueToMap()); return; }
     UI.hideAll(); this.state = 'leaving';
     const x = clamp(P.cx - Cam.x, 40, 920), y = clamp(P.cy - Cam.y, 40, 500);
     Transition.start({ x, y, shape: this.exit === 'secret' ? 'keyhole' : 'circle', mid: () => this.toMap(), openAt: () => ({ x: WorldMap.x, y: WorldMap.y - 18 }) });
@@ -706,6 +718,8 @@ const Game = {
       case 'engine': Engine.key(e); break;
       case 'citymap': CityMap.key(e); break;
       case 'seal': SealPanel.key(e); break;
+      case 'king': KingPanel.key(e); break;
+      case 'world': WorldClear.key(e); break;
       case 'pause': case 'grimoire': case 'assist': case 'controls': UI.menuKey(e); break;
       case 'clear': UI.menuKey(e); break;
     }
@@ -787,6 +801,7 @@ const Game = {
     P.draw(ctx, camX, camY, a);
     Power.drawFront(ctx, camX, camY, a);  // o canhão do LASER e o brilho da STAR
     Hook.draw(ctx, camX, camY, a);       // o gancho do castelo (a corda de luz e o "?")
+    Flame.draw(ctx, camX, camY);         // o anel de fogo da Chama da Fênix (renascer)
     Echo.draw(ctx, camX, camY, a);
     EchoShot.draw(ctx, camX, camY);
     Power.drawBolts(ctx, camX, camY);     // os tiros da Nexy e os dos inimigos
@@ -816,7 +831,7 @@ const Game = {
     Fort.drawOverlay(ctx);   // o CLOCK parado (o Forte)
     Cine.drawScreen(ctx); Birth.drawScreen(ctx); Arrival.drawScreen(ctx); Prologue.drawScreen(ctx); Glitch.drawScreen(ctx); Warp.drawScreen(ctx);
     PalaceIntro.drawScreen(ctx); PalaceSwitch.drawScreen(ctx); CityIntro.drawScreen(ctx); CompassScene.drawScreen(ctx); SentinelScene.drawScreen(ctx);
-    FortIntro.drawScreen(ctx); WardenScene.drawScreen(ctx); CastleIntro.drawScreen(ctx);
+    FortIntro.drawScreen(ctx); WardenScene.drawScreen(ctx); CastleIntro.drawScreen(ctx); KingScene.drawScreen(ctx);
     Transition.draw(ctx, this.time);
   },
 
@@ -915,6 +930,7 @@ const Game = {
     if (Castle.useDoor(d)) return;   // a porta do castelo que abriu: entra
     if (Castle.useSpot(d)) return;   // a galeria: procurar a chave (↑ LOOK)
     if (Castle.useThing(d)) return;  // a sala das lembranças: o pulso já mostrou onde está (procura sem perguntar)
+    if (Castle.useThrone(d)) return; // o fim: o atril do trono abre a história do Rei e a escalada da Chama
     if (d.kind === 'chest') { this.state = 'chest'; P.vx *= 0.3; Chest.open(d); return; }
     this.state = 'panel'; P.vx *= 0.3; Panel.open(d);
   },

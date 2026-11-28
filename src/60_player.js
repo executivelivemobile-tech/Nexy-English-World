@@ -280,8 +280,9 @@ const P = {
       this.dropHeld(); Game.dropReserve(true);
     } else this.die();
   },
-  die(pit) {
+  die(pit, surf) {
     if (this.dead) return;
+    if (Flame.save(pit, surf)) return;   // a Chama da Fênix (do castelo em diante): ela renasce onde caiu
     this.dropHeld(); this.dead = true; this.deathT = 0; this.pitDeath = !!pit; this.vx = 0; this.vy = pit ? 0 : -540;
     this.spinning = false; this.crouch = false; this.aura = false;
     SFX.death(); Game.shake(pit ? 0 : 5); Game.onDeath();
@@ -593,7 +594,7 @@ const Cam = {
 /* ============================== PORTAS: desenho das inscrições e moldes ============================== */
 const Doors = {
   // o que o ↑ faz: falar (pedestal), perguntar (o castelo), entrar (a porta que abriu), usar, ler, abrir
-  verb(d) { return d.ent && d.ent.type === 'thing' ? 'ASK' : d.ent && d.ent.type === 'spot' ? 'LOOK' : d.ent && d.ent.type === 'castledoor' ? (d.ent.state === 'open' ? 'ENTER' : 'ASK') : d.def && (d.def.look === 'ask' || d.def.look === 'portrait') ? 'ASK' : d.kind === 'pedestal' ? 'SPEAK' : d.kind === 'engine' ? 'USE' : d.kind === 'citymap' ? 'READ' : 'OPEN'; },
+  verb(d) { return d.id === 'throne' && King.ent && King.ent.state === 'free' ? 'READ' : d.ent && d.ent.type === 'thing' ? 'ASK' : d.ent && d.ent.type === 'spot' ? 'LOOK' : d.ent && d.ent.type === 'castledoor' ? (d.ent.state === 'open' ? 'ENTER' : 'ASK') : d.def && (d.def.look === 'ask' || d.def.look === 'portrait') ? 'ASK' : d.kind === 'pedestal' ? 'SPEAK' : d.kind === 'engine' ? 'USE' : d.kind === 'citymap' ? 'READ' : 'OPEN'; },
   moldSprite(d) {
     const solved = d.solved ? d.solved.join(',') : '';
     const key = 'moldS:' + d.id + ':' + d.def.mold.join(' ') + ':' + solved, hit = R.cache.get(key);

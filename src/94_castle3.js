@@ -170,6 +170,7 @@ const King = {
   floorY() { return THRONE.floor * TS; },
   // o atril: a pergunta desta rodada (na 3ª, sem dicas: a Echo foi levada)
   live(def) {
+    if (this.ent && this.ent.round >= 3) return this.liveFinal(def);   // ajoelhado: a primeira palavra (FINALE.give)
     const e = this.ent, i = e ? Math.min(e.round, 2) : 0, r = this.R()[i];
     def.inscription = r.lie; def.mold = r.mold.slice();
     def.accept = [{ words: r.answer.slice(), result: { type: 'ask', target: 'king', round: i } }];
@@ -187,7 +188,9 @@ const King = {
   },
   // a pergunta certa no atril: o castelo responde por ele (a verdade)
   answer(d, r) {
-    const e = this.ent; if (!e || r.round !== e.round || e.state === 'kneel' || e.state === 'break') return;
+    const e = this.ent;
+    if (r.round === 3) { if (e && e.state === 'kneel') KingScene.start(e); return; }   // HELLO!: a cena do fim do Mundo 1
+    if (!e || r.round !== e.round || e.state === 'kneel' || e.state === 'break') return;
     if (e.state === 'sleep') this.wake(e, true);
     Hints.mark('throne');
     if (e.round === 0) {
@@ -251,7 +254,7 @@ const King = {
   respawn() {
     const e = this.ent; this.waves = []; EnemyFire.list = [];
     if (this.caged) { this.caged = false; Echo.hidden = false; }
-    if (!e || e.state === 'sleep' || e.state === 'kneel' || e.state === 'break') return;
+    if (!e || e.state === 'sleep' || e.state === 'kneel' || e.state === 'break' || e.state === 'free') return;
     e.state = 'rise'; e.stateT = 1; e.cx = e.hx; e.cy = e.hy; e.told = false; e.pinged = 0; e.hp = KING.hp; e.light = false;
     if (e.round === 2) e.crown = KING.crown;
   },
@@ -293,7 +296,7 @@ Ents.reg('king', {
       // a câmera enquadra a Nexy e o Rei (sem perder a Nexy)
       if (e.state !== 'hidden' && Math.abs(e.cx - P.cx) < 30 * TS && !(Cam.focusT > 0.15)) { Cam.focusX = (e.cx + P.cx) / 2; Cam.focusT = 0.12; }
     }
-    if (Fort.frozen() && e.state !== 'sleep' && e.state !== 'kneel') { this.box(e); return; }   // o CLOCK para até o Rei
+    if (Fort.frozen() && e.state !== 'sleep' && e.state !== 'kneel' && e.state !== 'free') { this.box(e); return; }   // o CLOCK para até o Rei
     let tx = e.cx, ty = e.cy, k = 3;
     e.big = approach(e.big, e.round === 0 && (e.state === 'fight' || e.state === 'wake') ? 1 : 0, dt * 1.2);
     e.scale = 1 + 1.1 * e.big;
@@ -350,7 +353,15 @@ Ents.reg('king', {
     } else if (e.state === 'break') {
       e.stateT -= dt; e.crack = Math.min(1, e.crack + dt * 0.8); tx = e.cx; ty = fy - 46; k = 2;
       if (e.stateT <= 0) this.kneel(e);
-    } else if (e.state === 'kneel') { tx = e.cx; ty = fy - 40; k = 3; }
+    } else if (e.state === 'kneel') {
+      tx = e.cx; ty = fy - 40; k = 3;
+      // ele não tem palavras: a Echo dá o HELLO à Nexy (de novo, se ela morreu ou gastou)
+      e.giveT -= dt; if (e.giveT <= 0) { e.giveT = 4; K.giveHello(); }
+    } else if (e.state === 'free') {
+      // sem máscara e sem coroa: de pé, perto do trono; cumprimenta quando a Nexy chega
+      tx = e.cx; ty = fy - 46 + Math.sin(e.t * 1.2) * 2; k = 3; e.greetT -= dt;
+      if (e.greetT <= 0 && !P.dead && Math.abs(P.cx - e.cx) < 3 * TS && Game.state === 'play') { e.greetT = 14; K.speak(e, FINALE.free, { voice: 'door' }); }
+    }
     const kk = 1 - Math.exp(-dt * k);
     e.cx = lerp(e.cx, tx, kk); e.cy = e.state === 'stun' ? ty : lerp(e.cy, ty, kk);
     this.box(e);
@@ -393,8 +404,9 @@ Ents.reg('king', {
     Cam.focusX = (e.cx + P.cx) / 2; Cam.focusT = 5;
     SFX.choir(3); Game.shake(3); Music.fight(null); Music.set({ bass: 0, organ: 0, perc: 0, pad: 0.7 });
     Hints.mark('king');
-    Game.later(1.2, () => Echo.talk(ECHO.lines.kingEnd));
-    Game.later(5, () => UI.msg('THE END OF WORLD 1 · COMING IN THE NEXT DELIVERY', 4200));
+    // a placa do atril vira a última frase: "_ !" (a primeira palavra); a Echo dá o HELLO
+    e.round = 3; e.giveT = 2.6; e.caps = e.crown;   // as cápsulas que sobraram (a cena do fim as quebra)
+    Game.later(1.2, () => Echo.talk(ECHO.lines.kingEnd.concat(ECHO.lines.kingGive)));
   },
   shot(e, dmg, b) {
     if (!King.fighting(e) || !overlap({ x: b.x - 6, y: b.y - 6, w: 12, h: 12 }, this.body(e))) return false;
@@ -412,21 +424,27 @@ Ents.reg('king', {
     if (e.hitT > 0) ctx.translate(Math.sin(t * 70) * 3, 0);
     ctx.scale(s, s * sk); ctx.translate(0, kneel ? 8 : 0);
     // o manto de estática (escuro, com riscas que passam)
-    R.draw(R.glow('m', 60), 0, -10, 1.4, 0.15 + (e.state === 'fight' ? 0.1 : 0), true);
+    R.draw(R.glow(e.unmask > 0.5 ? 'c' : 'm', 60), 0, -10, 1.4, 0.15 + (e.state === 'fight' ? 0.1 : 0) + 0.2 * (e.unmask || 0), true);
     ctx.beginPath(); ctx.moveTo(-24, 46); ctx.quadraticCurveTo(-30, -6, -12, -30); ctx.lineTo(12, -30); ctx.quadraticCurveTo(30, -6, 24, 46); ctx.closePath();
     const g = ctx.createLinearGradient(0, -30, 0, 46); g.addColorStop(0, '#15111d'); g.addColorStop(1, '#07060b'); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = VIOLET(0.55); ctx.lineWidth = 1.2; ctx.stroke();
     ctx.save(); ctx.clip(); for (let i = 0; i < 6; i++) { const yy = ((t * 40 + i * 14) % 80) - 30; ctx.fillStyle = 'rgba(167,139,250,0.08)'; ctx.fillRect(-30, yy, 60, 2); } ctx.restore();
     // as mãos de luz
     for (const sd of [-1, 1]) { const hx = sd * 22 + Math.sin(t * 2 + sd) * 2, hy = 4 + Math.cos(t * 2 + sd) * 3; R.draw(R.glow('c', 10), hx, hy, 1, 0.7, true); ctx.beginPath(); ctx.arc(hx, hy, 3, 0, Math.PI * 2); ctx.fillStyle = '#a5f3fc'; ctx.fill(); }
     // a máscara de espelho, sem boca (racha no fim)
+    const um = e.unmask || 0;
+    if (um > 0) King.drawFace(ctx, e, um, t);   // o rosto (de luz, um velho que sorri) debaixo da máscara
+    if (um < 1) {
+    ctx.save(); ctx.globalAlpha *= 1 - um; ctx.translate(0, um * 30);
     ctx.beginPath(); ctx.ellipse(0, -42, 13, 17, 0, 0, Math.PI * 2);
     const mg = ctx.createLinearGradient(-13, -60, 13, -24); mg.addColorStop(0, '#e9e5ff'); mg.addColorStop(0.5, '#8b80b8'); mg.addColorStop(1, '#2b2540');
     ctx.fillStyle = mg; ctx.fill(); ctx.strokeStyle = wa(0.6); ctx.lineWidth = 1; ctx.stroke();
     const eyes = kneel ? 0.25 : 1;
     for (const sd of [-5, 5]) { R.draw(R.glow('m', 8), sd, -46, 1, 0.8 * eyes, true); ctx.beginPath(); ctx.ellipse(sd, -46, 2.6, 1.4, 0, 0, Math.PI * 2); ctx.fillStyle = `rgba(240,171,252,${eyes})`; ctx.fill(); }
-    if (e.crack > 0) { ctx.beginPath(); ctx.moveTo(-2, -59); ctx.lineTo(2, -48); ctx.lineTo(-4, -40); ctx.lineTo(3, -27); ctx.moveTo(2, -48); ctx.lineTo(9, -44); ctx.strokeStyle = `rgba(255,255,255,${e.crack})`; ctx.lineWidth = 1.4; ctx.stroke(); R.draw(R.glow('w', 20), 0, -42, 1, e.crack * 0.8, true); }
+    ctx.restore();
+    }
+    if (e.crack > 0 && um < 1) { ctx.beginPath(); ctx.moveTo(-2, -59); ctx.lineTo(2, -48); ctx.lineTo(-4, -40); ctx.lineTo(3, -27); ctx.moveTo(2, -48); ctx.lineTo(9, -44); ctx.strokeStyle = `rgba(255,255,255,${e.crack})`; ctx.lineWidth = 1.4; ctx.stroke(); R.draw(R.glow('w', 20), 0, -42, 1, e.crack * 0.8, true); }
     // a coroa de cápsulas: as palavras roubadas (na 3ª rodada, as que sobraram giram mais rápido; a Echo presa no meio)
-    const n = e.round === 2 ? e.crown : KING.crown, cols = ['#22d3ee', '#d946ef', '#fbbf24', '#a78bfa', '#34d399'];
+    const n = e.caps != null ? e.caps : e.round === 2 ? e.crown : KING.crown, cols = ['#22d3ee', '#d946ef', '#fbbf24', '#a78bfa', '#34d399'];
     for (let i = 0; i < n; i++) {
       const a = t * (e.round === 2 ? 2.2 : 0.8) + i / n * Math.PI * 2, px = Math.cos(a) * 20, py = -64 + Math.sin(a) * 5;
       capsulePath(ctx, px, py, 11, 6); ctx.fillStyle = cols[i % 5]; ctx.globalAlpha = alpha * (kneel ? 0.4 : 0.95); ctx.fill(); ctx.globalAlpha = alpha;

@@ -88,7 +88,8 @@ const World = {
     }
     for (const w of level.extraWords || []) words.add(w);
     for (const c of level.extraCreatures || []) creatures.add(c);
-    letters += level.extraLetters || 0;   // letras que saem durante a fase (o retrato do Rei, o livro da biblioteca)   // as que só aparecem durante a fase (o mímico sai da porta)
+    // letras que saem durante a fase (o retrato do Rei, o livro da biblioteca) e a saída que só aparece no fim (o castelo)
+    letters += level.extraLetters || 0; exits += level.extraExits || 0;
     this.totals = { words: words.size, wordList: [...words], letters, exits, secrets, creatures: creatures.size, creatureList: [...creatures] };
   },
 

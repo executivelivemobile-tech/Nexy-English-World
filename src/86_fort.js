@@ -635,7 +635,7 @@ Ents.reg('molten', {
     }
     e.y = e.surf - 10; e.h = World.pxH - e.y;
     // encostou no ferro: queimou (até com poder)
-    if (!P.dead && P.cx > e.x && P.cx < e.x + e.w && P.y + P.h > e.surf + 6 && e.cool < 0.6) { FX.burst(P.cx, e.surf, 40, 'w', 300, { life: 0.8, g: 500 }); P.die(); }
+    if (!P.dead && P.cx > e.x && P.cx < e.x + e.w && P.y + P.h > e.surf + 6 && e.cool < 0.6) { FX.burst(P.cx, e.surf, 40, 'w', 300, { life: 0.8, g: 500 }); P.die(false, e.surf); }
     if (e.cool < 0.6 && Math.random() < 0.5) FX.add(e.x + Math.random() * e.w, e.surf - 2, { vx: (Math.random() - 0.5) * 30, vy: -40 - Math.random() * 90, life: 0.9, size: 1.4, c: 'w', g: -10 });
   },
   draw(ctx, e, x, y) {

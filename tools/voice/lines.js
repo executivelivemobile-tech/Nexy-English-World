@@ -19,12 +19,12 @@ function loadData() {
   const store = {};
   const ctx = { document: { getElementById: () => null }, localStorage: { getItem: () => null, setItem() {} }, window: {}, console };
   vm.createContext(ctx);
-  vm.runInContext(src + '\n;this.__ = { WORDS, CREATURES, ECHO, MASTER_WORDS, LEVELS, PROLOGUE, ENGINE, PALACE, CITY, POWERS, SENTINEL, FORT, CASTLE, KING };', ctx);
+  vm.runInContext(src + '\n;this.__ = { WORDS, CREATURES, ECHO, MASTER_WORDS, LEVELS, PROLOGUE, ENGINE, PALACE, CITY, POWERS, SENTINEL, FORT, CASTLE, KING, FINALE };', ctx);
   return ctx.__;
 }
 
 function build() {
-  const { WORDS, CREATURES, ECHO, MASTER_WORDS, LEVELS, PROLOGUE, ENGINE, PALACE, CITY, POWERS, SENTINEL, FORT, CASTLE, KING } = loadData();
+  const { WORDS, CREATURES, ECHO, MASTER_WORDS, LEVELS, PROLOGUE, ENGINE, PALACE, CITY, POWERS, SENTINEL, FORT, CASTLE, KING, FINALE } = loadData();
   const out = [], seen = new Set();
   const add = (who, text, prompt) => {
     if (!text || !/[A-Za-z]/.test(text)) return;
@@ -121,6 +121,15 @@ function build() {
   for (const k of ['yes', 'no', 'song']) add('door', CASTLE.memory[k].en);
   for (const r of KING.rounds) { add('door', inscription(r.lie)); if (r.reply) add('door', r.reply.en); for (const k in r.tips || {}) add('echo', r.tips[k].en); }
   for (const k in KING.hides) add('door', KING.hides[k].en);
+  // o fim do Mundo 1: o Rei fala com a voz das portas (as falas usam palavras que ela já gravou, menos "world")
+  add('door', inscription(FINALE.give.lie)); for (const k in FINALE.give.tips) add('echo', FINALE.give.tips[k].en);
+  add('door', FINALE.scene[0].en, '[slowly] Hello... world.'); for (const l of FINALE.scene.slice(1)) add('door', l.en); add('door', FINALE.free.en);
+  for (const l of FINALE.story.lines) add('story', l.en);
+  add('story', FINALE.story.intro.en);
+  for (const r of FINALE.quiz) { add('story', r.q); add('echo', r.options[r.answer]); }
+  for (const k in FINALE.review) for (const r of FINALE.review[k]) add('echo', r.q.includes('___') ? r.q.replace('___', r.options[r.answer]) : r.options[r.answer]);
+  for (const r of FINALE.climb) add('echo', r.q.includes('___') ? r.q.replace('___', r.options[r.answer]) : r.options[r.answer]);
+  add('echo', 'Hello, world!');
   add('door', 'Who are you?'); add('door', 'Are you big?'); add('door', 'Where are you?');
   // Grimório → PODERES: o botão de ouvir
   for (const p of ['Echo pulse', 'Echo shot', 'Voice mode', 'Heart of words', 'To be ring', 'Warp card', 'Gold card', 'Compass of words', 'Seal of the law', 'Question hook', 'Key']) add('echo', p, alone(p));

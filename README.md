@@ -12,7 +12,7 @@ Plataforma 2D neon-noir para ensinar inglês (nível A1) a brasileiros. Tudo est
 | TO BE PALACE (saída secreta da 1-1) | aguardando aprovação | branch `claude/jolly-faraday-8mbshk` |
 | 1-3 · Where is it? | aguardando aprovação | branch `claude/jolly-faraday-8mbshk` |
 | FORTE · Can you? | aguardando aprovação | branch `claude/jolly-faraday-8mbshk` |
-| CASTELO · Ask! (o fim do Mundo 1) | em construção: entregas 1 a 3 de 4 (falta o final: a leitura, a cena e o mapa acendendo) | branch `ccr-61bb2b75-eez5yz` |
+| CASTELO · Ask! (o fim do Mundo 1) | pronto (4 entregas): esperando aprovação | branch `ccr-61bb2b75-eez5yz` |
 
 ## Como o jogo flui
 
@@ -298,7 +298,7 @@ I CAN · YOU CAN · SHE CAN · THEY CAN, com CAN'T = CAN NOT.
   muralhas.
 - **Criaturas novas**: o **MORCEGO** (dorme no teto e mergulha em onda), o **OLHO DE FERRO** e o **GUARDIÃO DE FERRO**.
 
-## O CASTELO DO REI DO SILÊNCIO · ASK! (o fim do Mundo 1, depois do Forte) · em construção
+## O CASTELO DO REI DO SILÊNCIO · ASK! (o fim do Mundo 1, depois do Forte)
 
 No alto da montanha, acima da cidade, na tempestade: vento, chuva, raios e um castelo enorme cujas **antenas espalham o
 silêncio** (anéis ciano que crescem no céu). Lá embaixo, a cidade quase apagada. Palavra-mestra: **V O I C E** (o que
@@ -355,8 +355,36 @@ pula direto para a próxima argola**, o pulo solta (com impulso; o pulo duplo do
   palavras que pegou no caminho). Os dois saem da Sala das Lembranças.
 - **A luta tem trilha própria** (Dó menor, 132 BPM): começa só com o tambor (o silêncio do Rei) e cada pergunta certa (ou
   rodada vencida) devolve um instrumento: o baixo, o órgão e, no fim, tudo. Morrer faz o Rei voltar ao começo da rodada.
-- **O que vem na última entrega**: a leitura da história do Rei, a escalada até o B1+, o HELLO para o Rei, a cena final, a
-  **Chama da Fênix** no Coração e o fim do Mundo 1 (a cidade acende).
+
+### O fim do Mundo 1: HELLO
+
+- **Ele não tem palavras.** Ajoelhado, o Rei tenta dizer quem é e não consegue. A Echo dá à Nexy **a primeira palavra do
+  jogo** (HELLO, a que fez a Echo nascer na 1-1) e o atril pede só **_ !**. Outra palavra deixa o Rei calado e a Echo
+  lembra: "The first word! My word!".
+- **A cena** (tambores, câmera lenta, luz): HELLO voa da Nexy até o rosto dele, a máscara de espelho cai e aparece um
+  velho de luz; as cápsulas da coroa se quebram uma a uma e **as palavras roubadas voltam para a cidade** (são as
+  palavras que o próprio jogador aprendeu no Mundo 1). Ele diz **"Hello... world."** (o nome do Mundo 1) e depois fala
+  com **a voz das portas**: "Nexy. I was the door. Yesterday, I was afraid. Today, I am not afraid." A voz que guiou a
+  Nexy desde a primeira porta era a voz do Rei, que fugiu quando ele teve medo.
+- **A história do Rei** (no painel do Baú, com karaokê): sete linhas com WAS e COULD ("He could sing, and the city could
+  sing with him"), duas palavras novas (TOOK, HURT). Depois, **três perguntas de compreensão** sem castigo: errar mostra
+  a linha da história que prova a resposta e deixa tentar de novo.
+- **O castelo lembra o que foi difícil para você**: o jogo guarda um **caderno do aluno** (cada porta do Mundo 1 registra
+  acerto ou erro na habilidade da fase: TO BE, pronomes, WAS/WERE, lugares, CAN, perguntas). No fim, o castelo escolhe
+  as **duas habilidades em que você mais errou** e faz uma pergunta de revisão de cada uma (repetição espaçada).
+- **A escalada** (acima do A2, uma tentativa por degrau; as opções vêm embaralhadas): a idade com BE ("He is 1000 years
+  old", não "He has 1000 years"), COULDN'T e a **pergunta dentro da frase** (Do you know **where the key is**?, B1+).
+- **O acréscimo ao Coração: a CHAMA DA FÊNIX.** Uma vez por fase, a Nexy **renasce onde caiu**, sem perder vida (do
+  buraco, no último chão seguro). Cada degrau da escalada fortalece: Faísca (uma vez) → Brasa (+ o escudo da Echo) →
+  Viva (duas vezes por fase) → **Fênix** (+ uma explosão de fogo que derruba os inimigos perto). Vale do Mundo 2 em
+  diante e nas fases já terminadas (como as outras melhorias); a primeira vez de cada fase continua como foi desenhada.
+  No HUD, uma gota de fogo por renascer que resta; no Coração, uma chama em cima.
+- **A saída** abre atrás do trono quando o painel fecha. O Rei livre fica no salão e cumprimenta a Nexy ("Hello,
+  friend."); ↑ READ no atril lê a história de novo e deixa subir a escalada.
+- **WORLD 1 CLEAR**: depois da tela de fim, uma tela do Mundo 1 com **todas as palavras que o jogador aprendeu** (toque
+  numa para ouvir) e **o caderno**: o que ele já domina e o que vale revisar (as fases continuam abertas no mapa). A Nexy
+  vira **FÊNIX**. No mapa, o castelo vira um farol, as palavras voltam para a cidade e as janelas ficam acesas; nasce a
+  constelação VOICE.
 
 ## O arsenal: a Nexy volta para as fases com tudo o que conquistou
 
@@ -366,7 +394,8 @@ pula direto para a próxima argola**, o pulo solta (com impulso; o pulo duplo do
   tentativa (como sempre). Morreu ou entrou de novo: volta com ela. A STAR não entra (são só alguns segundos).
 - **As melhorias valem nas fases já concluídas.** A primeira vez em cada fase é como ela foi desenhada; depois de
   concluída, a Nexy volta com tudo: o pulo duplo do Selo da Lei passa a valer também na 1-1, na 1-2, no palácio e na
-  1-3 (o Coração, a Bússola e o tiro da Echo já valiam em todo lugar).
+  1-3 (o Coração, a Bússola e o tiro da Echo já valiam em todo lugar), e a Chama da Fênix (renascer onde caiu) vale
+  em todas as fases já concluídas.
 - Rejogar uma fase é **revisão espaçada**: as palavras dela voltam, agora com outras ferramentas.
 
 ## A Echo: a primeira ferramenta (nasce na 1-1)
@@ -427,6 +456,7 @@ O jogo que vai para o jogador é só o `index.html`, autocontido. Ele é **gerad
 | `src/88_fort2.js` | o Forte: o Guardião de Ferro, a cena da lei quebrada e o Selo da Lei (pulo duplo) |
 | `src/90_castle.js` | o Castelo: a 4ª Lei (o que responde e os balões), o Gancho da Pergunta, argolas, a ponte levadiça, a escada de palavras, as portas e o mímico, a chegada e o fundo da tempestade |
 | `src/94_castle3.js` | o Castelo: a sala das lembranças (o espelho do YES/NO, a caixinha de música), o MIRROR e o BOOMERANG, e o Rei do Silêncio (as três rodadas, as ondas, os cacos, a coroa) |
+| `src/96_castle4.js` | o fim do Mundo 1: o HELLO para o Rei, a cena, a história do Rei (perguntas, revisão, escalada), a Chama da Fênix, o caderno do aluno e a tela WORLD 1 CLEAR |
 | `src/92_castle2.js` | o Castelo: a galeria (os retratos que respondem, os esconderijos da chave, a luminária, a chave) e a biblioteca (mariposas de papel, o barulho, o fundo de estantes) |
 | `src/62_nexy_look.js` | o visual da Nexy em 6 estágios (boneco articulado, quadros guardados em memória; folha: `tools/look_sheet.js`) |
 | `src/75_worldmap.js` | transições (íris e fechadura) e o mapa-múndi |
