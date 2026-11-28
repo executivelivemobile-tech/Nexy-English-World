@@ -448,12 +448,12 @@ _IR = None
 
 
 def reverb(a, wet):
-    """O reverb da catedral do jogo (ruído com queda de 2,6 s), por FFT."""
+    """Reverb de sala (ruído com queda de 1,4 s), por FFT. Curto de propósito: cauda longa embolava as falas."""
     global _IR
     if _IR is None:
         rng = np.random.default_rng(7)
-        n = int(SR * 2.6)
-        env = (1 - np.arange(n) / n) ** 2.6
+        n = int(SR * 1.4)
+        env = (1 - np.arange(n) / n) ** 3.5
         _IR = np.stack([rng.uniform(-1, 1, n) * env, rng.uniform(-1, 1, n) * env], 1).astype(np.float32)
         _IR /= np.sqrt((_IR ** 2).sum(0, keepdims=True))
     n = len(a) + len(_IR)
@@ -469,7 +469,8 @@ def reverb(a, wet):
 _VOICES = None
 
 
-def voice(who, text):
+def voice(who, text, part=None):
+    """A fala gravada; part = só a partir desse trecho do texto (cortado na fronteira da palavra)."""
     global _VOICES
     if _VOICES is None:
         with open(os.path.join(VOICE, 'manifest.json')) as fh:
@@ -480,7 +481,14 @@ def voice(who, text):
     e = _VOICES.get(k)
     if not e:
         raise KeyError('fala sem gravação: ' + k)
-    return read_mp3(os.path.join(VOICE, e['file']))
+    a = read_mp3(os.path.join(VOICE, e['file']))
+    if part:
+        ci = e['text'].lower().index(part.lower())
+        t0 = next(t for c, t in e['b'] if c >= ci)
+        a = a[max(0, int((t0 - 0.04) * SR)):]
+        f = int(0.01 * SR)
+        a[:f] *= np.linspace(0, 1, f, dtype=np.float32)[:, None]
+    return a
 
 
 _SFX = None
@@ -507,8 +515,12 @@ class Mix:
         self.music = np.zeros((self.n, 2), np.float32)
         self.fx = np.zeros((self.n, 2), np.float32)
         self.vo = np.zeros((self.n, 2), np.float32)
+        self.lines = []      # falas: entram por fila no render, uma de cada vez
 
-    def add(self, bus, a, t, gain=1.0, fade=0.006):
+    def say(self, t, a, dry, label, gain=1.0):
+        self.lines.append((t, a, dry, label, gain))
+
+    def add(self, bus, a, t, gain=1.0, fade=0.006, fade_out=None):
         s = int(t * SR)
         if s >= self.n:
             return
@@ -518,12 +530,27 @@ class Mix:
             s = 0
         f = min(int(fade * SR), len(a) // 2)
         if f > 0:
-            ramp = np.linspace(0, 1, f, dtype=np.float32)[:, None]
-            a[:f] *= ramp
-            a[-f:] *= ramp[::-1]
+            a[:f] *= np.linspace(0, 1, f, dtype=np.float32)[:, None]
+        g = min(int((fade if fade_out is None else fade_out) * SR), len(a) // 2)
+        if g > 0:
+            a[-g:] *= np.linspace(1, 0, g, dtype=np.float32)[:, None]
         getattr(self, bus)[s:s + len(a)] += a * gain
 
+    def schedule(self, end):
+        """Fila de diálogo: uma fala nunca começa antes da anterior terminar (+0,15 s). Se atrasaria mais de 0,5 s, sai."""
+        last, log = -1.0, []
+        for t, a, dry, label, gain in sorted(self.lines, key=lambda x: x[0]):
+            start = max(t, last + 0.15)
+            if start - t > 0.5 or start + dry > end - 0.1:
+                log.append('  FORA  %5.2f %s' % (t, label))
+                continue
+            self.add('vo', a, start, gain, fade=0.004, fade_out=0.05)
+            last = start + dry
+            log.append('  %5.2f-%5.2f %s%s' % (start, last, label, '' if start == t else ' (atrasou %.2f)' % (start - t)))
+        return log
+
     def render(self, path, end):
+        self.log = self.schedule(end)
         # a música abaixa quando alguém fala (sidechain pela envoltória das vozes)
         env = np.abs(self.vo).max(1)
         k = int(SR * 0.08)
@@ -532,7 +559,9 @@ class Mix:
         duck = np.convolve(duck, np.ones(k) / k, mode='same')[:, None]
         mix = self.music * duck + self.fx + self.vo
         mix = mix[:int(end * SR)]
-        mix = np.tanh(mix * 1.1) / 1.1
+        peak = float(np.abs(mix).max()) or 1.0
+        if peak > 0.95:
+            mix = mix * (0.95 / peak)     # sem saturar: o volume final vem do loudnorm
         import wave
         with wave.open(path, 'wb') as w:
             w.setnchannels(2)
@@ -663,6 +692,7 @@ def mux(name, edl, tmp):
     edl['audio'](mix, edl['shots'])
     wav = os.path.join(WORK, name + '.wav')
     mix.render(wav, dur)
+    print('falas de', name); print('\n'.join(mix.log))
     out = os.path.join(OUT, name + '.mp4')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', tmp, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
                     '-af', 'loudnorm=I=-14:TP=-1.0:LRA=9', '-ar', str(SR), '-c:a', 'aac', '-b:a', '192k', '-shortest',

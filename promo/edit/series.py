@@ -7,6 +7,8 @@
 22,4–25,6 pedido de comentário em inglês (resposta fácil e pessoal = comentários = alcance)
 25,6–30,0 cartão final: JOGUE GRÁTIS
 """
+import numpy as np
+
 from compose import CY, MAG, WHITE, Fx, Shot, fit, place, text_img
 from edl import S, SX, SY, V, card, drone, end, end_bed, head, music, sent, shots_audio, zones, SR
 
@@ -26,6 +28,13 @@ def kw(spec):
     """Os parâmetros de câmera do corte (aceita J(...) direto ou dentro de cam=)."""
     c = spec.get('cam', {})
     return c['cam'] if isinstance(c.get('cam'), dict) else c
+
+
+def tick(f):
+    """Clique curto de relógio (40 ms)."""
+    t = np.arange(int(0.05 * SR)) / SR
+    a = (np.sin(2 * np.pi * f * t) * np.exp(-t * 90)).astype(np.float32)
+    return np.stack([a, a], 1)
 
 
 def video(hook, quiz, reveal, beats, comment, voices=(), hook_voice=None):
@@ -69,22 +78,21 @@ def video(hook, quiz, reveal, beats, comment, voices=(), hook_voice=None):
     fx.flash(22.4, 0.2, WHITE, 0.4); fx.flash(25.6, 0.35, WHITE, 0.8)
 
     def audio(mix, shots):
-        shots_audio(mix, [s for s in shots if s.speed == 1.0])
+        shots_audio(mix, shots)
         mix.add('music', drone(6.4), 0.0, 1.0, fade=0.05)
-        S(mix, 0.1, 'impact', 0.8); S(mix, 0.1, 'rumble', 0.4)
-        if hook_voice:
-            V(mix, hook_voice[0], hook_voice[1], hook_voice[2], 0.95)
-        S(mix, 1.65, 'heartbeat', 0.6)
-        for i in range(3):
-            S(mix, 2.8 + i * 0.8, 'anvil', 0.6)
-        S(mix, 4.9, 'riser', 0.9)
+        S(mix, 0.1, 'impact', 0.7)
+        if quiz.get('voice'):                       # a porta faz a pergunta enquanto a contagem corre
+            V(mix, 1.7, 'door', quiz['voice'], 1.0)
+        for i in range(3):                          # tique-taque curto, por baixo da voz
+            mix.add('fx', tick(1500 if i < 2 else 2000), 2.8 + i * 0.8, 0.35)
+        S(mix, 4.9, 'riser', 0.8)
         m = music()
         mix.add('music', m[:int((30.0 - 6.4) * SR)], 6.4, 1.0, fade=0.004)
-        S(mix, 6.4, 'impact', 1.0); S(mix, 6.4, 'shatter', 0.45)
-        for tt, who, line in voices:
-            V(mix, tt, who, line, 0.95)
-        S(mix, 22.4, 'wordAppear', 0.8)
-        S(mix, 25.6, 'impact', 0.9); S(mix, 25.6, 'goal', 0.9); S(mix, 25.75, 'shimmer', 0.6)
+        S(mix, 6.4, 'impact', 0.6)
+        for v in voices:
+            V(mix, v[0], v[1], v[2], 0.95, part=v[3] if len(v) > 3 else None)
+        S(mix, 22.4, 'wordAppear', 0.6)
+        S(mix, 25.6, 'impact', 0.8); S(mix, 25.6, 'goal', 0.8); S(mix, 25.75, 'shimmer', 0.5)
         end_bed(mix, 25.6, 30.0)
 
     return dict(dur=30.0, shots=sh, texts=tx, fx=fx, audio=audio)
@@ -115,15 +123,14 @@ def v_1_1(layout):
             dict(clip='fort_warden', src=12.0, **J(200, 1.1), hit=0.6),
         ],
         comment=dict(clip='hello_birth', src=9.0, text=['COMENTA:', 'QUAL FOI SUA', '*1ª PALAVRA* EM INGLÊS?']),
-        voices=[(6.1, 'door', 'HELLO!'), (6.9, 'echo', 'Hello! I am Echo.'), (10.25, 'door', 'IT IS A KEY.')],
+        voices=[(6.1, 'door', 'HELLO!'), (7.6, 'echo', 'Hello! I am Echo.'), (10.25, 'door', 'IT IS A KEY.')],
     )
 
 
 def v_1_2(layout):
     return video(
         hook=dict(clip='two_door1', src=0.0, cam=dict(cam='follow', zoom=1.3, yoff=-140, lead=200), text=['A PORTA PERGUNTOU:', '*WHO ARE YOU?*']),
-        hook_voice=(0.2, 'door', 'WHO ARE YOU?'),
-        quiz=dict(clip='two_door1', freeze=1.3, answer=1.4, text=['VOCÊ SABERIA', '*RESPONDER?*']),
+                quiz=dict(clip='two_door1', freeze=1.3, answer=1.4, text=['VOCÊ SABERIA', '*RESPONDER?*'], voice='WHO ARE YOU?'),
         reveal=dict(clip='two_door1', src=3.6, cam=J(300, 1.15), text=['ELA DISSE', '*QUEM ELA É.*'], sent=(['I', 'AM', 'NEXY.'], 'NEXY.', 'I AM = *EU SOU*')),
         beats=[
             dict(clip='two_giants', src=2.3, **PANEL(), text=['GIGANTES', '*NO CAMINHO?*']),
@@ -144,8 +151,7 @@ def v_1_2(layout):
 def v_palace(layout):
     return video(
         hook=dict(clip='palace_bridge', src=0.0, cam=dict(cam='follow', zoom=1.0, lead=500, bright=1.35), text=['A PONTE', '*SUMIU.*']),
-        hook_voice=(0.3, 'story', 'Yesterday, this palace was full of light.'),
-        quiz=dict(clip='palace_bridge', freeze=1.3, answer=2.2, text=['O QUE *ERA* AQUI?', 'RESPONDE NO PASSADO!']),
+                quiz=dict(clip='palace_bridge', freeze=1.3, answer=2.2, text=['O QUE *ERA* AQUI?', 'RESPONDE NO PASSADO!'], voice='WHAT WAS HERE?'),
         reveal=dict(clip='palace_bridge', src=4.6, cam=dict(keys=[(0, 1880, SY / 2, 1.0), (3.2, 1950, SY / 2, 1.1)], bright=1.35), text=['*O PASSADO VOLTOU.*'],
                     sent=(['IT', 'WAS', 'A', 'BRIDGE.'], 'WAS', 'WAS = *ERA*'), high=True),
         beats=[
@@ -157,14 +163,14 @@ def v_palace(layout):
             dict(clip='city_box', src=4.1, cam=dict(keys=[(0, 1760, SY / 2, 1.0), (1.6, 1760, SY / 2, 1.08)]), text=['PRÓXIMA PARADA:', '*A CIDADE.*']),
         ],
         comment=dict(clip='pal_switch', src=9.0, text=['COMENTA EM INGLÊS:', 'COMO VOCÊ', '*ERA* ONTEM?']),
-        voices=[(6.15, 'door', 'IT WAS A BRIDGE.'), (10.25, 'door', 'THEY WERE BIG.'), (16.95, 'door', 'Yesterday, I was small. Today, I am strong.')],
+        voices=[(6.15, 'door', 'IT WAS A BRIDGE.'), (10.25, 'door', 'THEY WERE BIG.'), (18.0, 'door', 'Yesterday, I was small. Today, I am strong.', 'Today')],
     )
 
 
 def v_1_3(layout):
     return video(
         hook=dict(clip='sentinel', src=1.6, cam=dict(cam='follow', zoom=1.0, lead=460), text=['ESSE CHEFE SÓ CAI', 'COM *UMA FRASE*.']),
-        quiz=dict(clip='city_box', freeze=0.6, answer=1.6, text=['A CAIXA TEM QUE IR', 'PRA *EMBAIXO* DA PLACA.', 'COMO SE DIZ?'],),
+        quiz=dict(clip='city_box', freeze=0.6, answer=1.6, text=['A CAIXA TEM QUE IR', 'PRA *EMBAIXO* DA PLACA.', 'COMO SE DIZ?'], voice='WHERE IS THE BOX?'),
         reveal=dict(clip='city_box', src=4.0, cam=dict(keys=[(0, 1760, SY / 2, 1.0), (3.2, 1700, SY / 2, 1.1)]), text=['*E ELA FOI.*'],
                     sent=(['IT', 'IS', 'UNDER', 'THE', 'SIGN.'], 'UNDER', 'UNDER = *EMBAIXO*')),
         beats=[
@@ -184,7 +190,7 @@ def v_1_3(layout):
 def v_fort(layout):
     return video(
         hook=dict(clip='fort_stones', src=0.0, cam=dict(cam='follow', zoom=1.0, lead=600), text=['AQUI, AS PEDRAS', '*FAZEM AS LEIS.*']),
-        quiz=dict(clip='fort_stones', freeze=1.3, answer=1.4, text=['COMO FAZER ELAS', '*PARAREM DE CAIR?*']),
+        quiz=dict(clip='fort_stones', freeze=1.3, answer=1.4, text=['COMO FAZER ELAS', '*PARAREM DE CAIR?*'], voice='THE STONES CAN FALL.'),
         reveal=dict(clip='fort_stones', src=3.8, cam=J(400, 1.05), text=['*A LEI MUDOU.*'], sent=(['THE', 'STONES', "CAN'T", 'FALL.'], "CAN'T", "CAN'T = *NÃO PODEM*")),
         beats=[
             dict(clip='fort_stones', src=7.0, **J(300, 1.05)),

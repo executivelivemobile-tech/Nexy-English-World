@@ -129,20 +129,21 @@ def music(name='music_sentinel.wav', rms=0.11):
     return m * (rms / max(1e-6, float(np.sqrt((m ** 2).mean()))))
 
 
-def V(mix, t, who, text, gain=1.0, wet=None):
-    a = voice(who, text)
-    wet = {'door': 0.34, 'echo': 0.08, 'story': 0.04}[who] if wet is None else wet
-    mix.add('vo', reverb(a, wet), t, gain)
+def V(mix, t, who, text, gain=1.0, wet=None, part=None):
+    a = voice(who, text, part)
+    wet = {'door': 0.16, 'echo': 0.05, 'story': 0.03}[who] if wet is None else wet
+    mix.say(t, reverb(a, wet), len(a) / SR, who + ': ' + (part and '...' + part or text), gain)
 
 
 def S(mix, t, name, gain=1.0, bus='fx'):
     mix.add(bus, sfx(name), t, gain)
 
 
-def shots_audio(mix, shots, gain=0.9):
+def shots_audio(mix, shots, gain=0.75):
+    """O som do jogo de cada corte. Cortes curtos (< 1,2 s) ficam só com a música: som de jogo picotado vira ruído."""
     for s in shots:
-        if s.clip and s.audio and s.speed == 1.0:
-            mix.add('fx', stem_cut(s.stem or s.clip, s.src, s.src + s.dur), s.t, gain * s.gain, fade=0.012)
+        if s.clip and s.audio and s.speed == 1.0 and s.dur >= 1.2:
+            mix.add('fx', stem_cut(s.stem or s.clip, s.src, s.src + s.dur), s.t, gain * s.gain, fade=0.02, fade_out=0.18)
 
 
 # ------------------------------------------------------------------------------------------------ 30 s
@@ -212,7 +213,7 @@ def cut30(layout, hook=0):
         # antes do drop: o Mi grave crescendo, o coração e o riser até o drop
         mix.add('music', drone(6.4), 0.0, 1.0, fade=0.05)
         S(mix, 0.42, 'impact', 0.8); S(mix, 0.42, 'rumble', 0.5)
-        S(mix, 2.0, 'heartbeat', 0.7); S(mix, 3.6, 'heartbeat', 0.8)
+        S(mix, 2.5, 'heartbeat', 0.5)
         S(mix, 4.9, 'riser', 0.9)
         V(mix, 0.75, 'door', "YOU CAN'T JUMP.", 1.0)
         V(mix, 3.85, 'echo', 'can', 0.9)
@@ -220,13 +221,12 @@ def cut30(layout, hook=0):
         # o drop: a trilha de chefe do jogo, compasso a compasso
         m = music()
         mix.add('music', m[:int((30.0 - 6.4) * SR)], 6.4, 1.0, fade=0.004)
-        S(mix, 6.4, 'impact', 1.0); S(mix, 6.4, 'shatter', 0.5)
-        S(mix, 9.6, 'impact', 0.6)
+        S(mix, 6.4, 'impact', 0.75)
+        S(mix, 9.6, 'impact', 0.5)
         V(mix, 11.65, 'door', 'IT IS UNDER THE SIGN.', 0.95)
         V(mix, 14.95, 'door', 'IT WAS A BRIDGE.', 0.95)
         V(mix, 19.55, 'door', 'IT IS NEXT TO THE SHIELD.', 0.95)
         S(mix, 22.0, 'impact', 1.0); S(mix, 22.0, 'shatter', 0.6)
-        V(mix, 22.7, 'story', 'The Sentinel is down.', 0.9)
         V(mix, 24.1, 'echo', 'Hello! I am Echo.', 0.95)
         # fim: a música cai num acorde e o cartão aparece
         S(mix, 25.6, 'impact', 0.9); S(mix, 25.6, 'goal', 0.9); S(mix, 25.75, 'shimmer', 0.6)
@@ -266,13 +266,13 @@ def cut15(layout):
         shots_audio(mix, shots)
         mix.add('music', drone(4.8), 0.0, 1.0, fade=0.05)
         S(mix, 0.42, 'impact', 0.8); S(mix, 0.42, 'rumble', 0.5)
-        S(mix, 2.0, 'heartbeat', 0.7)
+        S(mix, 2.5, 'heartbeat', 0.5)
         S(mix, 3.3, 'riser', 0.9)
         V(mix, 0.75, 'door', "YOU CAN'T JUMP.", 1.0)
         V(mix, 3.45, 'door', 'I CAN JUMP.', 1.0)
         m = music()
         mix.add('music', m[:int((15.0 - 4.8) * SR)], 4.8, 1.0, fade=0.004)
-        S(mix, 4.8, 'impact', 1.0); S(mix, 4.8, 'shatter', 0.5)
+        S(mix, 4.8, 'impact', 0.75)
         S(mix, 10.4, 'impact', 0.9)
         S(mix, 11.2, 'impact', 0.9); S(mix, 11.2, 'goal', 0.9); S(mix, 11.35, 'shimmer', 0.6)
         end_bed(mix, 11.2, 15.0)
