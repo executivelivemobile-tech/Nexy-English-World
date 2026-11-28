@@ -687,6 +687,8 @@ def variant(base, name, edl, W, H, layout, split):
 if __name__ == '__main__':
     sys.path.insert(0, os.path.dirname(__file__))
     import edl as EDL
+    import series
+    EDL.CUTS.update(series.CUTS)
     want = sys.argv[1:] or list(EDL.CUTS.keys())
     audio_only = '--audio' in want
     want = [w for w in want if w != '--audio'] or list(EDL.CUTS.keys())

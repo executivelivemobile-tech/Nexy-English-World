@@ -107,3 +107,20 @@ TOQUE EM SAIBA MAIS no 4:5, LINK NA DESCRIÇÃO no 16:9).
 - `promo/edit/compose.py`: a edição (cortes, recorte vertical seguindo a Nexy, legendas animadas, flash, tremor,
   cartão final e a mixagem com volume no padrão das redes, -14 LUFS).
 - `promo/raw/` e `promo/work/` não vão para o git (vídeo bruto pesa centenas de MB).
+
+## 6. Série "VOCÊ PASSARIA DESSA FASE?" (5 vídeos, 9:16, 30 s)
+
+Um vídeo por fase (`promo/edit/series.py`, `python3 promo/edit/compose.py s1 s2 s3 s4 s5`), mesma fórmula:
+
+| Tempo | O quê | Por que funciona |
+| --- | --- | --- |
+| 0–1,6 s | conflito da fase + pergunta, texto já no 1º quadro, impacto | quebra de padrão e lacuna de curiosidade |
+| 1,6–6,4 s | a cena congela: "RESPONDA ANTES DELA" 3·2·1; depois a resposta real | efeito de geração: quem tenta responder fica e lembra |
+| 6,4–9,6 s | a frase muda o mundo, a trilha explode, tradução embaixo | recompensa + sensação de competência ("eu entendi") |
+| 9,6–22,4 s | cenas da fase no compasso e a prévia da próxima | novidade, recompensa variável, laço aberto (Zeigarnik) |
+| 22,4–25,6 s | "COMENTA EM INGLÊS: …" (pergunta pessoal e fácil) | comentários = alcance; produção em 1ª pessoa |
+| 25,6–30 s | cartão final JOGUE GRÁTIS | CTA único, sem distração |
+
+Arquivos: `serie_1_hello_world`, `serie_2_who_are_you`, `serie_3_to_be_palace`, `serie_4_where_is_it`,
+`serie_5_o_forte`. Publique em ordem (1 a 5): cada um termina puxando a próxima fase. O segredo da 1-1 (os três
+Rastejantes) não aparece em nenhum.

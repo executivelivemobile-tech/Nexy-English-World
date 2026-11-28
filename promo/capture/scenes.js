@@ -103,6 +103,48 @@ const SCENES = {
   },
 };
 
+
+// Série "VOCÊ PASSARIA DESSA FASE?": uma porta/altar por cena. ask() monta a linha do tempo padrão:
+// anda até a porta, abre o painel, põe as palavras (uma a cada 0,6 s), confirma; depois `after` (t relativo à confirmação).
+function ask({ level, stage, start, words, after = {}, frames, setup = '', echo = true, probe = '' }) {
+  const tl = { 0: `H.walk(${start[2] || 1}, { until: () => !!NEXY.P.interact }); 0` };
+  let t = 1.0;
+  tl[at(t)] = `H.stop(); H.give(${words.map(w => JSON.stringify(w)).join(', ')}); NEXY.Game.openPanel(NEXY.P.interact); NEXY.Game.state`;
+  for (const w of words) { t += 0.6; tl[at(t)] = `Panel.place(NEXY.Game.bar.indexOf(${JSON.stringify(w)})); 0`; }
+  t += 0.7; tl[at(t)] = `Panel.confirm(); 0`;
+  for (const k in after) tl[at(t + +k)] = after[k];
+  return { level, stage, tl, frames: at(frames), open: { echo }, settle: 40, confirmAt: t,
+    setup: `${MET}; H.noEnemies(); H.tp(${start[0]}, ${start[1]}, 999); H.set([]); ${setup} 0`,
+    probe: `(() => ({ ...${POS} ${probe} }))()` };
+}
+const RIGHT = (c, run = true) => `H.walk(1, { run: ${run}, until: () => NEXY.P.cx / 32 > ${c} }); 0`;
+Object.assign(SCENES, {
+  one_door2: ask({ level: '1-1', stage: 0, start: [98, 19], words: ['AM', 'FINE'], frames: 9, after: { 2.2: RIGHT(112) } }),
+  one_key: ask({ level: '1-1', stage: 0, start: [144, 19], words: ['IS', 'KEY'], frames: 9, after: { 2.2: RIGHT(160) } }),
+  two_door1: ask({ level: '1-2', stage: 1, start: [59, 29], words: ['NEXY'], frames: 9, after: { 2.4: RIGHT(74) } }),
+  two_giants: ask({ level: '1-2', stage: 1, start: [211, 35], words: ['THEY', 'ARE', 'SMALL'], frames: 11, after: { 2.6: RIGHT(232, false) },
+    setup: `NEXY.Ents.list = NEXY.Ents.list.filter(e => !e.enemy || e.persist || e.type === 'giant');`, probe: `, g: NEXY.Ents.list.filter(e => e.type === 'giant').map(e => e.state || e.size).join()` }),
+  pal_knights: ask({ level: 'palace', stage: 1, start: [60, 19], words: ['WERE', 'BIG'], frames: 11, after: { 2.6: RIGHT(80, false) } }),
+  pal_switch: ask({ level: 'palace', stage: 2, start: [127, 19], words: ['WAS', 'AM'], frames: 15, probe: `, sc2: NEXY.Game.scene() ? 1 : 0` }),
+  city_laser: ask({ level: '1-3', stage: 2, start: [218, 15], words: ['IN FRONT OF', 'LASER'], frames: 10, after: { 2.6: RIGHT(247) },
+    probe: `, box: NEXY.World.targets.box4.state` }),
+  fort_stones: ask({ level: 'fortress', stage: 3, start: [50, 27], words: ["CAN'T"], frames: 11, after: { 2.2: RIGHT(97) } }),
+  fort_warden: {
+    level: 'fortress', stage: 3, frames: at(15), settle: 40,
+    setup: `${MET}; H.tp(249, 12, 999); H.set([]); 0`,
+    probe: `(() => { const e = Warden.ent; return { ...${POS}, s: e && e.state, rd: e && e.round, hp: e && e.hp, ex: e && Math.round(e.x / 32) }; })()`,
+    tl: {
+      0: `H.walk(1, { run: true, until: () => NEXY.P.cx / 32 > 258 }); 0`,
+      [at(3.2)]: `const e = Warden.ent; if (e) e.hp = 2; H.walk(-1, { run: true, until: () => !!NEXY.P.interact }); 0`,
+      [at(4.8)]: `H.stop(); H.give("CAN'T"); NEXY.Game.openPanel(NEXY.P.interact); NEXY.Game.state`,
+      [at(5.6)]: `Panel.place(NEXY.Game.bar.indexOf("CAN'T")); 0`,
+      [at(6.4)]: `Panel.confirm(); 0`,
+      [at(8.6)]: `H.walk(1, { run: true, until: () => { const e = Warden.ent; return !e || e.round > 0 || e.state === 'rise'; }, jumpAt: P => { const e = Warden.ent; return e && Math.abs(P.cx - (e.x + e.w / 2)) < 70; } }); 0`,
+      [at(12.6)]: `const e = Warden.ent; if (e && e.round === 0 && e.state === 'stun') Warden.damage(e, 2); 0`,
+    },
+  },
+});
+
 (async () => {
   const names = process.argv.slice(2);
   for (const name of names) {

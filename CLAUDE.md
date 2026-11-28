@@ -391,5 +391,6 @@ confortáveis = 3 linhas (96 px). Gigante = 44×92 px e quebra `X` (vidro rachad
   teria ali (`stage`).
 - `promo/edit/compose.py` (edição: recorte que segue a Nexy, legendas Orbitron/Inter nas cores do jogo, flash,
   tremor, cartão final, mixagem com sidechain e -14 LUFS) + `edl.py` (os cortes: v30, v15, h30, f30) + `covers.py`.
-  `STILLS=1.0,4.5 python3 promo/edit/compose.py v30` gera só quadros soltos para conferir.
+  `STILLS=1.0,4.5 python3 promo/edit/compose.py v30` gera só quadros soltos para conferir. Série por fase (s1..s5) em
+  `series.py` (cenas `ask()` em `scenes.js`: anda até a porta, põe as palavras, confirma).
 - `promo/raw/`, `promo/work/` e `promo/out/` ficam fora do git (vídeo pesa).
