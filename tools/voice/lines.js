@@ -63,8 +63,8 @@ function build() {
   const fill = (mold, words) => { let i = 0; return mold.map(t => t === '_' ? (words[i++] || '___') : t); };
   const word = w => (WORDS[w] ? WORDS[w].say : w);
   // as palavras que a barra pode ter nesta fase: blocos, poços de palavras, palavras extras (o HELLO do fim do castelo)
-  const levelWords = L => {
-    const s = new Set(L.extraWords || []);
+  const levelWords = (L, extra = true) => {
+    const s = new Set(extra ? L.extraWords || [] : []);
     for (const k in L.blocks || {}) { const c = L.blocks[k].content || {}; if (c.word) s.add(c.word); for (const w of c.reserve || []) s.add(w); }
     return s;
   };
@@ -212,7 +212,7 @@ function build() {
     if (id === '1-1') for (const w of levelWords(L)) if (WORDS[w]) add('story', WORDS[w].say, alone(WORDS[w].say));
   }
   // portas: as palavras soltas que podem entrar numa frase montada (a porta repete palavra por palavra)
-  const inBars = new Set(); for (const id in LEVELS) for (const w of levelWords(LEVELS[id])) inBars.add(w);
+  const inBars = new Set(['HELLO']); for (const id in LEVELS) for (const w of levelWords(LEVELS[id], false)) inBars.add(w);
   for (const k in WORDS) if (inBars.has(k)) add('door', WORDS[k].say, alone(WORDS[k].say));
   return out;
 }

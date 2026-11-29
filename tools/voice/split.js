@@ -60,7 +60,8 @@ function main() {
     const mine = spans.filter(([s, e]) => e > a.s - 0.05 && s < a.e + 0.05).map(([s, e]) => [Math.max(s, lo), Math.min(e, hi)]);
     // o que vier primeiro / por último entre o som e o alinhamento (finais sussurrados ficam abaixo do limiar de silêncio)
     let s = Math.min(a.s, ...mine.map(x => x[0])), e = Math.max(a.e, ...mine.map(x => x[1]));
-    s = Math.max(lo, s - 0.04); e = Math.min(hi, e + 0.08);
+    // um respiro antes da 1ª sílaba (sem ele, o I/IS do começo soa abafado pelo fade), sem nunca entrar na fala vizinha
+    s = Math.max(lo, s - 0.1); e = Math.min(hi, e + 0.08);
     if (!mine.length) { warn++; console.warn(`  ! conferir (sem som detectado): ${a.line.text} (${s.toFixed(2)}–${e.toFixed(2)})`); }
     const name = slug(a.line.text) + '.mp3', out = path.join(dir, name);
     execFileSync('ffmpeg', ['-hide_banner', '-nostats', '-loglevel', 'error', '-y', '-ss', s.toFixed(3), '-to', e.toFixed(3), '-i', file,

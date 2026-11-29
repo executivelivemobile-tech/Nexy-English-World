@@ -26,6 +26,50 @@
    ],
    "from": "door-4"
   },
+  "door:a king": {
+   "file": "door/a-king.mp3",
+   "text": "A king?",
+   "dur": 1.04,
+   "b": [
+    [
+     0,
+     0.07
+    ],
+    [
+     2,
+     0.35
+    ]
+   ],
+   "from": "door-4"
+  },
+  "door:a question needs an answer": {
+   "file": "door/a-question-needs-an-answer.mp3",
+   "text": "A question needs an answer.",
+   "dur": 2.71,
+   "b": [
+    [
+     0,
+     0.07
+    ],
+    [
+     2,
+     0.28
+    ],
+    [
+     11,
+     1.18
+    ],
+    [
+     17,
+     1.81
+    ],
+    [
+     20,
+     2.09
+    ]
+   ],
+   "from": "door-1"
+  },
   "door:afraid": {
    "file": "door/afraid.mp3",
    "text": "afraid",
@@ -74,6 +118,550 @@
    ],
    "from": "door-4"
   },
+  "door:are can come in": {
+   "file": "door/are-can-come-in.mp3",
+   "text": "Are can come in?",
+   "dur": 1.18,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     4,
+     0.4
+    ],
+    [
+     8,
+     0.68
+    ],
+    [
+     13,
+     0.89
+    ]
+   ],
+   "from": "door-2"
+  },
+  "door:are i a door": {
+   "file": "door/are-i-a-door.mp3",
+   "text": "Are I a door?",
+   "dur": 1.82,
+   "b": [
+    [
+     0,
+     0.25
+    ],
+    [
+     4,
+     0.34
+    ],
+    [
+     6,
+     0.9
+    ],
+    [
+     8,
+     1.25
+    ]
+   ],
+   "from": "door-3"
+  },
+  "door:are i come in": {
+   "file": "door/are-i-come-in.mp3",
+   "text": "Are I come in?",
+   "dur": 1.19,
+   "b": [
+    [
+     0,
+     0.13
+    ],
+    [
+     4,
+     0.48
+    ],
+    [
+     6,
+     0.69
+    ],
+    [
+     11,
+     0.9
+    ]
+   ],
+   "from": "door-2"
+  },
+  "door:are is a door": {
+   "file": "door/are-is-a-door.mp3",
+   "text": "Are is a door?",
+   "dur": 1.67,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     4,
+     0.34
+    ],
+    [
+     7,
+     0.97
+    ],
+    [
+     9,
+     1.18
+    ]
+   ],
+   "from": "door-3"
+  },
+  "door:are it behind the bed": {
+   "file": "door/are-it-behind-the-bed.mp3",
+   "text": "Are it behind the bed?",
+   "dur": 1.8,
+   "b": [
+    [
+     0,
+     0.13
+    ],
+    [
+     4,
+     0.34
+    ],
+    [
+     7,
+     0.55
+    ],
+    [
+     14,
+     1.14
+    ],
+    [
+     18,
+     1.24
+    ]
+   ],
+   "from": "door-4"
+  },
+  "door:are it behind the box": {
+   "file": "door/are-it-behind-the-box.mp3",
+   "text": "Are it behind the box?",
+   "dur": 1.96,
+   "b": [
+    [
+     0,
+     0.09
+    ],
+    [
+     4,
+     0.31
+    ],
+    [
+     7,
+     0.52
+    ],
+    [
+     14,
+     1.21
+    ],
+    [
+     18,
+     1.35
+    ]
+   ],
+   "from": "door-7"
+  },
+  "door:are it behind the clock": {
+   "file": "door/are-it-behind-the-clock.mp3",
+   "text": "Are it behind the clock?",
+   "dur": 1.81,
+   "b": [
+    [
+     0,
+     0.09
+    ],
+    [
+     4,
+     0.25
+    ],
+    [
+     7,
+     0.46
+    ],
+    [
+     14,
+     1.08
+    ],
+    [
+     18,
+     1.29
+    ]
+   ],
+   "from": "door-6"
+  },
+  "door:are it behind the table": {
+   "file": "door/are-it-behind-the-table.mp3",
+   "text": "Are it behind the table?",
+   "dur": 1.67,
+   "b": [
+    [
+     0,
+     0.17
+    ],
+    [
+     4,
+     0.41
+    ],
+    [
+     7,
+     0.58
+    ],
+    [
+     14,
+     1.07
+    ],
+    [
+     18,
+     1.21
+    ]
+   ],
+   "from": "door-5"
+  },
+  "door:are it in the bed": {
+   "file": "door/are-it-in-the-bed.mp3",
+   "text": "Are it in the bed?",
+   "dur": 1.54,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     4,
+     0.4
+    ],
+    [
+     7,
+     0.68
+    ],
+    [
+     10,
+     0.89
+    ],
+    [
+     14,
+     1.03
+    ]
+   ],
+   "from": "door-4"
+  },
+  "door:are it in the box": {
+   "file": "door/are-it-in-the-box.mp3",
+   "text": "Are it in the box?",
+   "dur": 1.71,
+   "b": [
+    [
+     0,
+     0.09
+    ],
+    [
+     4,
+     0.31
+    ],
+    [
+     7,
+     0.66
+    ],
+    [
+     10,
+     0.94
+    ],
+    [
+     14,
+     1.07
+    ]
+   ],
+   "from": "door-7"
+  },
+  "door:are it in the clock": {
+   "file": "door/are-it-in-the-clock.mp3",
+   "text": "Are it in the clock?",
+   "dur": 1.48,
+   "b": [
+    [
+     0,
+     0.11
+    ],
+    [
+     4,
+     0.27
+    ],
+    [
+     7,
+     0.55
+    ],
+    [
+     10,
+     0.83
+    ],
+    [
+     14,
+     0.97
+    ]
+   ],
+   "from": "door-6"
+  },
+  "door:are it in the table": {
+   "file": "door/are-it-in-the-table.mp3",
+   "text": "Are it in the table?",
+   "dur": 1.51,
+   "b": [
+    [
+     0,
+     0.09
+    ],
+    [
+     4,
+     0.37
+    ],
+    [
+     7,
+     0.64
+    ],
+    [
+     10,
+     0.92
+    ],
+    [
+     14,
+     1.2
+    ]
+   ],
+   "from": "door-5"
+  },
+  "door:are it on the bed": {
+   "file": "door/are-it-on-the-bed.mp3",
+   "text": "Are it on the bed?",
+   "dur": 1.59,
+   "b": [
+    [
+     0,
+     0.13
+    ],
+    [
+     4,
+     0.34
+    ],
+    [
+     7,
+     0.62
+    ],
+    [
+     10,
+     0.9
+    ],
+    [
+     14,
+     1.04
+    ]
+   ],
+   "from": "door-4"
+  },
+  "door:are it on the box": {
+   "file": "door/are-it-on-the-box.mp3",
+   "text": "Are it on the box?",
+   "dur": 1.79,
+   "b": [
+    [
+     0,
+     0.09
+    ],
+    [
+     4,
+     0.31
+    ],
+    [
+     7,
+     0.52
+    ],
+    [
+     10,
+     1.01
+    ],
+    [
+     14,
+     1.15
+    ]
+   ],
+   "from": "door-7"
+  },
+  "door:are it on the clock": {
+   "file": "door/are-it-on-the-clock.mp3",
+   "text": "Are it on the clock?",
+   "dur": 1.51,
+   "b": [
+    [
+     0,
+     0.09
+    ],
+    [
+     4,
+     0.25
+    ],
+    [
+     7,
+     0.52
+    ],
+    [
+     10,
+     0.87
+    ],
+    [
+     14,
+     1.01
+    ]
+   ],
+   "from": "door-6"
+  },
+  "door:are it on the table": {
+   "file": "door/are-it-on-the-table.mp3",
+   "text": "Are it on the table?",
+   "dur": 1.55,
+   "b": [
+    [
+     0,
+     0.09
+    ],
+    [
+     4,
+     0.43
+    ],
+    [
+     7,
+     0.64
+    ],
+    [
+     10,
+     0.92
+    ],
+    [
+     14,
+     1.2
+    ]
+   ],
+   "from": "door-5"
+  },
+  "door:are it under the bed": {
+   "file": "door/are-it-under-the-bed.mp3",
+   "text": "Are it under the bed?",
+   "dur": 1.68,
+   "b": [
+    [
+     0,
+     0.25
+    ],
+    [
+     4,
+     0.35
+    ],
+    [
+     7,
+     0.63
+    ],
+    [
+     13,
+     0.98
+    ],
+    [
+     17,
+     1.12
+    ]
+   ],
+   "from": "door-4"
+  },
+  "door:are it under the box": {
+   "file": "door/are-it-under-the-box.mp3",
+   "text": "Are it under the box?",
+   "dur": 1.78,
+   "b": [
+    [
+     0,
+     0.06
+    ],
+    [
+     4,
+     0.28
+    ],
+    [
+     7,
+     0.49
+    ],
+    [
+     13,
+     1.04
+    ],
+    [
+     17,
+     1.11
+    ]
+   ],
+   "from": "door-7"
+  },
+  "door:are it under the clock": {
+   "file": "door/are-it-under-the-clock.mp3",
+   "text": "Are it under the clock?",
+   "dur": 1.6,
+   "b": [
+    [
+     0,
+     0.09
+    ],
+    [
+     4,
+     0.25
+    ],
+    [
+     7,
+     0.46
+    ],
+    [
+     13,
+     0.95
+    ],
+    [
+     17,
+     1.09
+    ]
+   ],
+   "from": "door-6"
+  },
+  "door:are it under the table": {
+   "file": "door/are-it-under-the-table.mp3",
+   "text": "Are it under the table?",
+   "dur": 1.58,
+   "b": [
+    [
+     0,
+     0.09
+    ],
+    [
+     4,
+     0.43
+    ],
+    [
+     7,
+     0.64
+    ],
+    [
+     13,
+     0.99
+    ],
+    [
+     17,
+     1.27
+    ]
+   ],
+   "from": "door-5"
+  },
   "door:are you a crawler": {
    "file": "door/are-you-a-crawler.mp3",
    "text": "Are you a crawler?",
@@ -94,6 +682,50 @@
     [
      10,
      0.69
+    ]
+   ],
+   "from": "door-2"
+  },
+  "door:are you a door": {
+   "file": "door/are-you-a-door.mp3",
+   "text": "Are you a door?",
+   "dur": 1.84,
+   "b": [
+    [
+     0,
+     0.17
+    ],
+    [
+     4,
+     0.42
+    ],
+    [
+     8,
+     0.77
+    ],
+    [
+     10,
+     1.18
+    ]
+   ],
+   "from": "door-3"
+  },
+  "door:are you big": {
+   "file": "door/are-you-big.mp3",
+   "text": "Are you big?",
+   "dur": 1.56,
+   "b": [
+    [
+     0,
+     0.24
+    ],
+    [
+     4,
+     0.45
+    ],
+    [
+     8,
+     1.01
     ]
    ],
    "from": "door-2"
@@ -125,6 +757,18 @@
     ]
    ],
    "from": "door-1"
+  },
+  "door:bed": {
+   "file": "door/bed.mp3",
+   "text": "bed",
+   "dur": 0.9,
+   "b": [
+    [
+     0,
+     0.19
+    ]
+   ],
+   "from": "door-7"
   },
   "door:behind": {
    "file": "door/behind.mp3",
@@ -218,6 +862,550 @@
    ],
    "from": "door-2"
   },
+  "door:can are a door": {
+   "file": "door/can-are-a-door.mp3",
+   "text": "Can are a door?",
+   "dur": 1.61,
+   "b": [
+    [
+     0,
+     0.38
+    ],
+    [
+     4,
+     0.57
+    ],
+    [
+     8,
+     1.06
+    ],
+    [
+     10,
+     1.2
+    ]
+   ],
+   "from": "door-3"
+  },
+  "door:can i a door": {
+   "file": "door/can-i-a-door.mp3",
+   "text": "Can I a door?",
+   "dur": 1.52,
+   "b": [
+    [
+     0,
+     0.13
+    ],
+    [
+     4,
+     0.55
+    ],
+    [
+     6,
+     0.96
+    ],
+    [
+     8,
+     1.1
+    ]
+   ],
+   "from": "door-3"
+  },
+  "door:can i come in": {
+   "file": "door/can-i-come-in.mp3",
+   "text": "Can I come in?",
+   "dur": 1.04,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     4,
+     0.33
+    ],
+    [
+     6,
+     0.54
+    ],
+    [
+     11,
+     0.75
+    ]
+   ],
+   "from": "door-2"
+  },
+  "door:can is a door": {
+   "file": "door/can-is-a-door.mp3",
+   "text": "Can is a door?",
+   "dur": 1.62,
+   "b": [
+    [
+     0,
+     0.16
+    ],
+    [
+     4,
+     0.57
+    ],
+    [
+     7,
+     0.99
+    ],
+    [
+     9,
+     1.13
+    ]
+   ],
+   "from": "door-3"
+  },
+  "door:can it behind the bed": {
+   "file": "door/can-it-behind-the-bed.mp3",
+   "text": "Can it behind the bed?",
+   "dur": 1.93,
+   "b": [
+    [
+     0,
+     0.09
+    ],
+    [
+     4,
+     0.33
+    ],
+    [
+     7,
+     0.54
+    ],
+    [
+     14,
+     1.3
+    ],
+    [
+     18,
+     1.44
+    ]
+   ],
+   "from": "door-5"
+  },
+  "door:can it behind the box": {
+   "file": "door/can-it-behind-the-box.mp3",
+   "text": "Can it behind the box?",
+   "dur": 1.82,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     4,
+     0.26
+    ],
+    [
+     7,
+     0.53
+    ],
+    [
+     14,
+     1.16
+    ],
+    [
+     18,
+     1.47
+    ]
+   ],
+   "from": "door-7"
+  },
+  "door:can it behind the clock": {
+   "file": "door/can-it-behind-the-clock.mp3",
+   "text": "Can it behind the clock?",
+   "dur": 1.75,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     4,
+     0.33
+    ],
+    [
+     7,
+     0.54
+    ],
+    [
+     14,
+     1.16
+    ],
+    [
+     18,
+     1.3
+    ]
+   ],
+   "from": "door-6"
+  },
+  "door:can it behind the table": {
+   "file": "door/can-it-behind-the-table.mp3",
+   "text": "Can it behind the table?",
+   "dur": 2.02,
+   "b": [
+    [
+     0,
+     0.11
+    ],
+    [
+     4,
+     0.46
+    ],
+    [
+     7,
+     0.74
+    ],
+    [
+     14,
+     1.29
+    ],
+    [
+     18,
+     1.68
+    ]
+   ],
+   "from": "door-5"
+  },
+  "door:can it in the bed": {
+   "file": "door/can-it-in-the-bed.mp3",
+   "text": "Can it in the bed?",
+   "dur": 1.67,
+   "b": [
+    [
+     0,
+     0.27
+    ],
+    [
+     4,
+     0.38
+    ],
+    [
+     7,
+     0.8
+    ],
+    [
+     10,
+     1.07
+    ],
+    [
+     14,
+     1.21
+    ]
+   ],
+   "from": "door-5"
+  },
+  "door:can it in the box": {
+   "file": "door/can-it-in-the-box.mp3",
+   "text": "Can it in the box?",
+   "dur": 1.61,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     4,
+     0.45
+    ],
+    [
+     7,
+     0.66
+    ],
+    [
+     10,
+     0.94
+    ],
+    [
+     14,
+     1.07
+    ]
+   ],
+   "from": "door-7"
+  },
+  "door:can it in the clock": {
+   "file": "door/can-it-in-the-clock.mp3",
+   "text": "Can it in the clock?",
+   "dur": 1.48,
+   "b": [
+    [
+     0,
+     0.14
+    ],
+    [
+     4,
+     0.34
+    ],
+    [
+     7,
+     0.62
+    ],
+    [
+     10,
+     0.9
+    ],
+    [
+     14,
+     1.04
+    ]
+   ],
+   "from": "door-6"
+  },
+  "door:can it in the table": {
+   "file": "door/can-it-in-the-table.mp3",
+   "text": "Can it in the table?",
+   "dur": 1.77,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     4,
+     0.47
+    ],
+    [
+     7,
+     0.75
+    ],
+    [
+     10,
+     1.03
+    ],
+    [
+     14,
+     1.17
+    ]
+   ],
+   "from": "door-5"
+  },
+  "door:can it on the bed": {
+   "file": "door/can-it-on-the-bed.mp3",
+   "text": "Can it on the bed?",
+   "dur": 1.68,
+   "b": [
+    [
+     0,
+     0.26
+    ],
+    [
+     4,
+     0.36
+    ],
+    [
+     7,
+     0.56
+    ],
+    [
+     10,
+     1.05
+    ],
+    [
+     14,
+     1.19
+    ]
+   ],
+   "from": "door-5"
+  },
+  "door:can it on the box": {
+   "file": "door/can-it-on-the-box.mp3",
+   "text": "Can it on the box?",
+   "dur": 1.61,
+   "b": [
+    [
+     0,
+     0.09
+    ],
+    [
+     4,
+     0.31
+    ],
+    [
+     7,
+     0.59
+    ],
+    [
+     10,
+     0.87
+    ],
+    [
+     14,
+     1.01
+    ]
+   ],
+   "from": "door-7"
+  },
+  "door:can it on the clock": {
+   "file": "door/can-it-on-the-clock.mp3",
+   "text": "Can it on the clock?",
+   "dur": 1.61,
+   "b": [
+    [
+     0,
+     0.11
+    ],
+    [
+     4,
+     0.32
+    ],
+    [
+     7,
+     0.6
+    ],
+    [
+     10,
+     0.88
+    ],
+    [
+     14,
+     1.02
+    ]
+   ],
+   "from": "door-6"
+  },
+  "door:can it on the table": {
+   "file": "door/can-it-on-the-table.mp3",
+   "text": "Can it on the table?",
+   "dur": 1.75,
+   "b": [
+    [
+     0,
+     0.11
+    ],
+    [
+     4,
+     0.39
+    ],
+    [
+     7,
+     0.81
+    ],
+    [
+     10,
+     1.08
+    ],
+    [
+     14,
+     1.22
+    ]
+   ],
+   "from": "door-5"
+  },
+  "door:can it under the bed": {
+   "file": "door/can-it-under-the-bed.mp3",
+   "text": "Can it under the bed?",
+   "dur": 1.95,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     4,
+     0.35
+    ],
+    [
+     7,
+     0.63
+    ],
+    [
+     13,
+     1.25
+    ],
+    [
+     17,
+     1.39
+    ]
+   ],
+   "from": "door-5"
+  },
+  "door:can it under the box": {
+   "file": "door/can-it-under-the-box.mp3",
+   "text": "Can it under the box?",
+   "dur": 1.65,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     4,
+     0.26
+    ],
+    [
+     7,
+     0.53
+    ],
+    [
+     13,
+     0.95
+    ],
+    [
+     17,
+     1.09
+    ]
+   ],
+   "from": "door-7"
+  },
+  "door:can it under the clock": {
+   "file": "door/can-it-under-the-clock.mp3",
+   "text": "Can it under the clock?",
+   "dur": 1.52,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     4,
+     0.25
+    ],
+    [
+     7,
+     0.53
+    ],
+    [
+     13,
+     0.94
+    ],
+    [
+     17,
+     1.08
+    ]
+   ],
+   "from": "door-6"
+  },
+  "door:can it under the table": {
+   "file": "door/can-it-under-the-table.mp3",
+   "text": "Can it under the table?",
+   "dur": 1.88,
+   "b": [
+    [
+     0,
+     0.27
+    ],
+    [
+     4,
+     0.37
+    ],
+    [
+     7,
+     0.79
+    ],
+    [
+     13,
+     1.21
+    ],
+    [
+     17,
+     1.35
+    ]
+   ],
+   "from": "door-5"
+  },
   "door:can the eyes see you": {
    "file": "door/can-the-eyes-see-you.mp3",
    "text": "Can the eyes see you?",
@@ -245,6 +1433,30 @@
     ]
    ],
    "from": "door-1"
+  },
+  "door:can you a door": {
+   "file": "door/can-you-a-door.mp3",
+   "text": "Can you a door?",
+   "dur": 1.49,
+   "b": [
+    [
+     0,
+     0.33
+    ],
+    [
+     4,
+     0.51
+    ],
+    [
+     8,
+     0.86
+    ],
+    [
+     10,
+     1.18
+    ]
+   ],
+   "from": "door-3"
   },
   "door:can't": {
    "file": "door/cant.mp3",
@@ -301,6 +1513,22 @@
     ]
    ],
    "from": "door-3"
+  },
+  "door:come in": {
+   "file": "door/come-in.mp3",
+   "text": "come in",
+   "dur": 0.79,
+   "b": [
+    [
+     0,
+     0.15
+    ],
+    [
+     5,
+     0.43
+    ]
+   ],
+   "from": "door-2"
   },
   "door:core": {
    "file": "door/core.mp3",
@@ -470,6 +1698,130 @@
    ],
    "from": "door-1"
   },
+  "door:he has no words": {
+   "file": "door/he-has-no-words.mp3",
+   "text": "He has no words.",
+   "dur": 2.5,
+   "b": [
+    [
+     0,
+     0.17
+    ],
+    [
+     3,
+     0.42
+    ],
+    [
+     7,
+     0.97
+    ],
+    [
+     10,
+     1.6
+    ]
+   ],
+   "from": "door-2"
+  },
+  "door:he is here in the picture": {
+   "file": "door/he-is-here-in-the-picture.mp3",
+   "text": "He is here, in the picture!",
+   "dur": 2.4,
+   "b": [
+    [
+     0,
+     0.28
+    ],
+    [
+     3,
+     0.45
+    ],
+    [
+     6,
+     0.73
+    ],
+    [
+     12,
+     1.42
+    ],
+    [
+     15,
+     1.56
+    ],
+    [
+     19,
+     1.77
+    ]
+   ],
+   "from": "door-4"
+  },
+  "door:he is not a thing": {
+   "file": "door/he-is-not-a-thing.mp3",
+   "text": "He is not a thing!",
+   "dur": 1.81,
+   "b": [
+    [
+     0,
+     0.3
+    ],
+    [
+     3,
+     0.41
+    ],
+    [
+     6,
+     0.76
+    ],
+    [
+     10,
+     1.03
+    ],
+    [
+     12,
+     1.24
+    ]
+   ],
+   "from": "door-4"
+  },
+  "door:he is the king yesterday he was happy": {
+   "file": "door/he-is-the-king-yesterday-he-was-happy.mp3",
+   "text": "He is the King. Yesterday, he was happy.",
+   "dur": 4.33,
+   "b": [
+    [
+     0,
+     0.32
+    ],
+    [
+     3,
+     0.57
+    ],
+    [
+     6,
+     0.99
+    ],
+    [
+     10,
+     1.34
+    ],
+    [
+     16,
+     2.45
+    ],
+    [
+     27,
+     3.36
+    ],
+    [
+     30,
+     3.57
+    ],
+    [
+     34,
+     3.77
+    ]
+   ],
+   "from": "door-4"
+  },
   "door:hello": {
    "file": "door/hello.mp3",
    "text": "Hello!",
@@ -481,6 +1833,38 @@
     ]
    ],
    "from": "door-3"
+  },
+  "door:hello friend": {
+   "file": "door/hello-friend.mp3",
+   "text": "Hello, friend.",
+   "dur": 0.95,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     7,
+     0.66
+    ]
+   ],
+   "from": "door-2"
+  },
+  "door:hello world": {
+   "file": "door/hello-world.mp3",
+   "text": "Hello... world.",
+   "dur": 1.7,
+   "b": [
+    [
+     0,
+     0.56
+    ],
+    [
+     9,
+     1.31
+    ]
+   ],
+   "from": "door-2"
   },
   "door:hole": {
    "file": "door/hole.mp3",
@@ -598,6 +1982,62 @@
    ],
    "from": "door-4"
   },
+  "door:i am behind the throne": {
+   "file": "door/i-am-behind-the-throne.mp3",
+   "text": "I am behind the throne.",
+   "dur": 2,
+   "b": [
+    [
+     0,
+     0.2
+    ],
+    [
+     2,
+     0.47
+    ],
+    [
+     5,
+     0.75
+    ],
+    [
+     12,
+     1.24
+    ],
+    [
+     16,
+     1.45
+    ]
+   ],
+   "from": "door-1"
+  },
+  "door:i am between the statues": {
+   "file": "door/i-am-between-the-statues.mp3",
+   "text": "I am between the statues.",
+   "dur": 2.06,
+   "b": [
+    [
+     0,
+     0.25
+    ],
+    [
+     2,
+     0.34
+    ],
+    [
+     5,
+     0.48
+    ],
+    [
+     13,
+     1.03
+    ],
+    [
+     17,
+     1.17
+    ]
+   ],
+   "from": "door-1"
+  },
   "door:i am big": {
    "file": "door/i-am-big.mp3",
    "text": "I am big.",
@@ -634,6 +2074,38 @@
     [
      5,
      1.59
+    ]
+   ],
+   "from": "door-1"
+  },
+  "door:i am next to the door": {
+   "file": "door/i-am-next-to-the-door.mp3",
+   "text": "I am next to the door.",
+   "dur": 1.69,
+   "b": [
+    [
+     0,
+     0.24
+    ],
+    [
+     2,
+     0.37
+    ],
+    [
+     5,
+     0.54
+    ],
+    [
+     10,
+     0.89
+    ],
+    [
+     13,
+     0.99
+    ],
+    [
+     17,
+     1.1
     ]
    ],
    "from": "door-1"
@@ -746,6 +2218,34 @@
    ],
    "from": "door-2"
   },
+  "door:i am under the lamp": {
+   "file": "door/i-am-under-the-lamp.mp3",
+   "text": "I am under the lamp.",
+   "dur": 1.46,
+   "b": [
+    [
+     0,
+     0.24
+    ],
+    [
+     2,
+     0.36
+    ],
+    [
+     5,
+     0.54
+    ],
+    [
+     11,
+     0.89
+    ],
+    [
+     15,
+     1.02
+    ]
+   ],
+   "from": "door-1"
+  },
   "door:i am you": {
    "file": "door/i-am-you.mp3",
    "text": "I am you.",
@@ -826,6 +2326,30 @@
    ],
    "from": "door-1"
   },
+  "door:i can come in": {
+   "file": "door/i-can-come-in.mp3",
+   "text": "I can come in?",
+   "dur": 1.27,
+   "b": [
+    [
+     0,
+     0.14
+    ],
+    [
+     2,
+     0.41
+    ],
+    [
+     6,
+     0.76
+    ],
+    [
+     11,
+     0.97
+    ]
+   ],
+   "from": "door-2"
+  },
   "door:i can jump": {
    "file": "door/i-can-jump.mp3",
    "text": "I can jump.",
@@ -882,6 +2406,26 @@
     [
      8,
      0.92
+    ]
+   ],
+   "from": "door-1"
+  },
+  "door:i i am": {
+   "file": "door/i-i-am.mp3",
+   "text": "I... I am...",
+   "dur": 2.29,
+   "b": [
+    [
+     0,
+     0.2
+    ],
+    [
+     5,
+     0.96
+    ],
+    [
+     7,
+     1.1
     ]
    ],
    "from": "door-1"
@@ -1002,6 +2546,126 @@
    ],
    "from": "door-4"
   },
+  "door:is are a door": {
+   "file": "door/is-are-a-door.mp3",
+   "text": "Is are a door?",
+   "dur": 1.68,
+   "b": [
+    [
+     0,
+     0.15
+    ],
+    [
+     3,
+     0.57
+    ],
+    [
+     7,
+     1.06
+    ],
+    [
+     9,
+     1.2
+    ]
+   ],
+   "from": "door-3"
+  },
+  "door:is can come in": {
+   "file": "door/is-can-come-in.mp3",
+   "text": "Is can come in?",
+   "dur": 1.4,
+   "b": [
+    [
+     0,
+     0.15
+    ],
+    [
+     3,
+     0.5
+    ],
+    [
+     7,
+     0.85
+    ],
+    [
+     12,
+     1.06
+    ]
+   ],
+   "from": "door-2"
+  },
+  "door:is i a door": {
+   "file": "door/is-i-a-door.mp3",
+   "text": "Is I a door?",
+   "dur": 1.54,
+   "b": [
+    [
+     0,
+     0.15
+    ],
+    [
+     3,
+     0.57
+    ],
+    [
+     5,
+     0.99
+    ],
+    [
+     7,
+     1.13
+    ]
+   ],
+   "from": "door-3"
+  },
+  "door:is i come in": {
+   "file": "door/is-i-come-in.mp3",
+   "text": "Is I come in?",
+   "dur": 1.41,
+   "b": [
+    [
+     0,
+     0.14
+    ],
+    [
+     3,
+     0.55
+    ],
+    [
+     5,
+     0.9
+    ],
+    [
+     10,
+     1.11
+    ]
+   ],
+   "from": "door-2"
+  },
+  "door:is it a bridge": {
+   "file": "door/is-it-a-bridge.mp3",
+   "text": "Is it a bridge?",
+   "dur": 1.42,
+   "b": [
+    [
+     0,
+     0.25
+    ],
+    [
+     3,
+     0.39
+    ],
+    [
+     6,
+     0.7
+    ],
+    [
+     8,
+     0.84
+    ]
+   ],
+   "from": "door-1"
+  },
   "door:is it a door": {
    "file": "door/is-it-a-door.mp3",
    "text": "Is it a door?",
@@ -1025,6 +2689,498 @@
     ]
    ],
    "from": "door-2"
+  },
+  "door:is it behind the bed": {
+   "file": "door/is-it-behind-the-bed.mp3",
+   "text": "Is it behind the bed?",
+   "dur": 1.82,
+   "b": [
+    [
+     0,
+     0.2
+    ],
+    [
+     3,
+     0.29
+    ],
+    [
+     6,
+     0.5
+    ],
+    [
+     13,
+     1.13
+    ],
+    [
+     17,
+     1.26
+    ]
+   ],
+   "from": "door-4"
+  },
+  "door:is it behind the box": {
+   "file": "door/is-it-behind-the-box.mp3",
+   "text": "Is it behind the box?",
+   "dur": 1.88,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     3,
+     0.37
+    ],
+    [
+     6,
+     0.61
+    ],
+    [
+     13,
+     1.1
+    ],
+    [
+     17,
+     1.44
+    ]
+   ],
+   "from": "door-6"
+  },
+  "door:is it behind the clock": {
+   "file": "door/is-it-behind-the-clock.mp3",
+   "text": "Is it behind the clock?",
+   "dur": 1.96,
+   "b": [
+    [
+     0,
+     0.11
+    ],
+    [
+     3,
+     0.26
+    ],
+    [
+     6,
+     0.47
+    ],
+    [
+     13,
+     1.23
+    ],
+    [
+     17,
+     1.44
+    ]
+   ],
+   "from": "door-6"
+  },
+  "door:is it behind the table": {
+   "file": "door/is-it-behind-the-table.mp3",
+   "text": "Is it behind the table?",
+   "dur": 1.77,
+   "b": [
+    [
+     0,
+     0.14
+    ],
+    [
+     3,
+     0.28
+    ],
+    [
+     6,
+     0.62
+    ],
+    [
+     13,
+     1.11
+    ],
+    [
+     17,
+     1.25
+    ]
+   ],
+   "from": "door-5"
+  },
+  "door:is it in the bed": {
+   "file": "door/is-it-in-the-bed.mp3",
+   "text": "Is it in the bed?",
+   "dur": 1.55,
+   "b": [
+    [
+     0,
+     0.21
+    ],
+    [
+     3,
+     0.3
+    ],
+    [
+     6,
+     0.65
+    ],
+    [
+     9,
+     0.86
+    ],
+    [
+     13,
+     1
+    ]
+   ],
+   "from": "door-4"
+  },
+  "door:is it in the box": {
+   "file": "door/is-it-in-the-box.mp3",
+   "text": "Is it in the box?",
+   "dur": 1.62,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     3,
+     0.4
+    ],
+    [
+     6,
+     0.61
+    ],
+    [
+     9,
+     0.89
+    ],
+    [
+     13,
+     1.16
+    ]
+   ],
+   "from": "door-6"
+  },
+  "door:is it in the clock": {
+   "file": "door/is-it-in-the-clock.mp3",
+   "text": "Is it in the clock?",
+   "dur": 1.58,
+   "b": [
+    [
+     0,
+     0.09
+    ],
+    [
+     3,
+     0.25
+    ],
+    [
+     6,
+     0.46
+    ],
+    [
+     9,
+     0.87
+    ],
+    [
+     13,
+     1.01
+    ]
+   ],
+   "from": "door-6"
+  },
+  "door:is it in the table": {
+   "file": "door/is-it-in-the-table.mp3",
+   "text": "Is it in the table?",
+   "dur": 1.55,
+   "b": [
+    [
+     0,
+     0.24
+    ],
+    [
+     3,
+     0.33
+    ],
+    [
+     6,
+     0.61
+    ],
+    [
+     9,
+     0.89
+    ],
+    [
+     13,
+     1.03
+    ]
+   ],
+   "from": "door-5"
+  },
+  "door:is it on the bed": {
+   "file": "door/is-it-on-the-bed.mp3",
+   "text": "Is it on the bed?",
+   "dur": 1.65,
+   "b": [
+    [
+     0,
+     0.23
+    ],
+    [
+     3,
+     0.32
+    ],
+    [
+     6,
+     0.6
+    ],
+    [
+     9,
+     0.88
+    ],
+    [
+     13,
+     1.02
+    ]
+   ],
+   "from": "door-4"
+  },
+  "door:is it on the box": {
+   "file": "door/is-it-on-the-box.mp3",
+   "text": "Is it on the box?",
+   "dur": 1.72,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     3,
+     0.33
+    ],
+    [
+     6,
+     0.61
+    ],
+    [
+     9,
+     0.89
+    ],
+    [
+     13,
+     1.2
+    ]
+   ],
+   "from": "door-6"
+  },
+  "door:is it on the clock": {
+   "file": "door/is-it-on-the-clock.mp3",
+   "text": "Is it on the clock?",
+   "dur": 1.71,
+   "b": [
+    [
+     0,
+     0.22
+    ],
+    [
+     3,
+     0.29
+    ],
+    [
+     6,
+     0.5
+    ],
+    [
+     9,
+     0.99
+    ],
+    [
+     13,
+     1.13
+    ]
+   ],
+   "from": "door-6"
+  },
+  "door:is it on the table": {
+   "file": "door/is-it-on-the-table.mp3",
+   "text": "Is it on the table?",
+   "dur": 1.57,
+   "b": [
+    [
+     0,
+     0.15
+    ],
+    [
+     3,
+     0.43
+    ],
+    [
+     6,
+     0.64
+    ],
+    [
+     9,
+     0.91
+    ],
+    [
+     13,
+     1.05
+    ]
+   ],
+   "from": "door-5"
+  },
+  "door:is it under the bed": {
+   "file": "door/is-it-under-the-bed.mp3",
+   "text": "Is it under the bed?",
+   "dur": 1.67,
+   "b": [
+    [
+     0,
+     0.24
+    ],
+    [
+     3,
+     0.35
+    ],
+    [
+     6,
+     0.55
+    ],
+    [
+     12,
+     0.9
+    ],
+    [
+     16,
+     1.04
+    ]
+   ],
+   "from": "door-4"
+  },
+  "door:is it under the box": {
+   "file": "door/is-it-under-the-box.mp3",
+   "text": "Is it under the box?",
+   "dur": 1.59,
+   "b": [
+    [
+     0,
+     0.11
+    ],
+    [
+     3,
+     0.39
+    ],
+    [
+     6,
+     0.6
+    ],
+    [
+     12,
+     0.95
+    ],
+    [
+     16,
+     1.26
+    ]
+   ],
+   "from": "door-6"
+  },
+  "door:is it under the clock": {
+   "file": "door/is-it-under-the-clock.mp3",
+   "text": "Is it under the clock?",
+   "dur": 1.94,
+   "b": [
+    [
+     0,
+     0.06
+    ],
+    [
+     3,
+     0.28
+    ],
+    [
+     6,
+     0.49
+    ],
+    [
+     12,
+     1.18
+    ],
+    [
+     16,
+     1.32
+    ]
+   ],
+   "from": "door-6"
+  },
+  "door:is it under the table": {
+   "file": "door/is-it-under-the-table.mp3",
+   "text": "Is it under the table?",
+   "dur": 1.62,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     3,
+     0.4
+    ],
+    [
+     6,
+     0.61
+    ],
+    [
+     12,
+     0.96
+    ],
+    [
+     16,
+     1.1
+    ]
+   ],
+   "from": "door-5"
+  },
+  "door:is you a door": {
+   "file": "door/is-you-a-door.mp3",
+   "text": "Is you a door?",
+   "dur": 1.54,
+   "b": [
+    [
+     0,
+     0.13
+    ],
+    [
+     3,
+     0.55
+    ],
+    [
+     7,
+     0.97
+    ],
+    [
+     9,
+     1.11
+    ]
+   ],
+   "from": "door-3"
+  },
+  "door:is you big": {
+   "file": "door/is-you-big.mp3",
+   "text": "Is you big?",
+   "dur": 1.5,
+   "b": [
+    [
+     0,
+     0.29
+    ],
+    [
+     3,
+     0.46
+    ],
+    [
+     7,
+     0.88
+    ]
+   ],
+   "from": "door-4"
   },
   "door:it": {
    "file": "door/it.mp3",
@@ -1334,6 +3490,70 @@
    ],
    "from": "door-1"
   },
+  "door:it is a key a gold key": {
+   "file": "door/it-is-a-key-a-gold-key.mp3",
+   "text": "It is a key. A gold key!",
+   "dur": 2.66,
+   "b": [
+    [
+     0,
+     0.15
+    ],
+    [
+     3,
+     0.43
+    ],
+    [
+     6,
+     0.64
+    ],
+    [
+     8,
+     0.78
+    ],
+    [
+     13,
+     1.51
+    ],
+    [
+     15,
+     1.75
+    ],
+    [
+     20,
+     2.17
+    ]
+   ],
+   "from": "door-3"
+  },
+  "door:it is behind the clock": {
+   "file": "door/it-is-behind-the-clock.mp3",
+   "text": "It is behind the clock.",
+   "dur": 1.82,
+   "b": [
+    [
+     0,
+     0.19
+    ],
+    [
+     3,
+     0.29
+    ],
+    [
+     6,
+     0.43
+    ],
+    [
+     13,
+     1.12
+    ],
+    [
+     17,
+     1.26
+    ]
+   ],
+   "from": "door-1"
+  },
   "door:it is behind the shield": {
    "file": "door/it-is-behind-the-shield.mp3",
    "text": "It is behind the shield.",
@@ -1418,6 +3638,34 @@
    ],
    "from": "door-2"
   },
+  "door:it is between the statues": {
+   "file": "door/it-is-between-the-statues.mp3",
+   "text": "It is between the statues.",
+   "dur": 2.07,
+   "b": [
+    [
+     0,
+     0.18
+    ],
+    [
+     3,
+     0.27
+    ],
+    [
+     6,
+     0.69
+    ],
+    [
+     14,
+     1.04
+    ],
+    [
+     18,
+     1.18
+    ]
+   ],
+   "from": "door-1"
+  },
   "door:it is big": {
    "file": "door/it-is-big.mp3",
    "text": "It is big.",
@@ -1437,6 +3685,34 @@
     ]
    ],
    "from": "door-2"
+  },
+  "door:it is here take it": {
+   "file": "door/it-is-here-take-it.mp3",
+   "text": "It is here! Take it.",
+   "dur": 1.75,
+   "b": [
+    [
+     0,
+     0.18
+    ],
+    [
+     3,
+     0.28
+    ],
+    [
+     6,
+     0.42
+    ],
+    [
+     12,
+     1.18
+    ],
+    [
+     17,
+     1.46
+    ]
+   ],
+   "from": "door-1"
   },
   "door:it is in front of the shield": {
    "file": "door/it-is-in-front-of-the-shield.mp3",
@@ -1558,6 +3834,34 @@
     [
      18,
      1.57
+    ]
+   ],
+   "from": "door-1"
+  },
+  "door:it is on the lamp": {
+   "file": "door/it-is-on-the-lamp.mp3",
+   "text": "It is on the lamp.",
+   "dur": 1.59,
+   "b": [
+    [
+     0,
+     0.17
+    ],
+    [
+     3,
+     0.26
+    ],
+    [
+     6,
+     0.54
+    ],
+    [
+     9,
+     0.82
+    ],
+    [
+     13,
+     1.03
     ]
    ],
    "from": "door-1"
@@ -1690,6 +3994,34 @@
     [
      16,
      2.05
+    ]
+   ],
+   "from": "door-1"
+  },
+  "door:it is under the table": {
+   "file": "door/it-is-under-the-table.mp3",
+   "text": "It is under the table.",
+   "dur": 1.7,
+   "b": [
+    [
+     0,
+     0.16
+    ],
+    [
+     3,
+     0.24
+    ],
+    [
+     6,
+     0.52
+    ],
+    [
+     12,
+     0.93
+    ],
+    [
+     16,
+     1.14
     ]
    ],
    "from": "door-1"
@@ -1938,6 +4270,34 @@
    ],
    "from": "door-2"
   },
+  "door:nexy i was the door": {
+   "file": "door/nexy-i-was-the-door.mp3",
+   "text": "Nexy. I was the door.",
+   "dur": 2.43,
+   "b": [
+    [
+     0,
+     0.14
+    ],
+    [
+     6,
+     1.39
+    ],
+    [
+     8,
+     1.6
+    ],
+    [
+     12,
+     1.8
+    ],
+    [
+     16,
+     1.94
+    ]
+   ],
+   "from": "door-2"
+  },
   "door:nexy is afraid": {
    "file": "door/nexy-is-afraid.mp3",
    "text": "Nexy is afraid.",
@@ -2134,6 +4494,30 @@
    ],
    "from": "door-2"
   },
+  "door:no it is not": {
+   "file": "door/no-it-is-not.mp3",
+   "text": "No, it is not.",
+   "dur": 1.6,
+   "b": [
+    [
+     0,
+     0.49
+    ],
+    [
+     4,
+     0.82
+    ],
+    [
+     7,
+     0.96
+    ],
+    [
+     10,
+     1.17
+    ]
+   ],
+   "from": "door-1"
+  },
   "door:no they can": {
    "file": "door/no-they-can.mp3",
    "text": "No, they can.",
@@ -2174,6 +4558,30 @@
    ],
    "from": "door-2"
   },
+  "door:no you are nexy": {
+   "file": "door/no-you-are-nexy.mp3",
+   "text": "No! You are Nexy!",
+   "dur": 2.09,
+   "b": [
+    [
+     0,
+     0.24
+    ],
+    [
+     4,
+     0.93
+    ],
+    [
+     8,
+     1.21
+    ],
+    [
+     12,
+     1.42
+    ]
+   ],
+   "from": "door-2"
+  },
   "door:nobody": {
    "file": "door/nobody.mp3",
    "text": "nobody",
@@ -2185,6 +4593,30 @@
     ]
    ],
    "from": "door-3"
+  },
+  "door:nobody can come in": {
+   "file": "door/nobody-can-come-in.mp3",
+   "text": "Nobody can come in.",
+   "dur": 1.59,
+   "b": [
+    [
+     0,
+     0.2
+    ],
+    [
+     7,
+     0.75
+    ],
+    [
+     11,
+     1.07
+    ],
+    [
+     16,
+     1.24
+    ]
+   ],
+   "from": "door-2"
   },
   "door:nobody can see": {
    "file": "door/nobody-can-see.mp3",
@@ -2349,6 +4781,18 @@
     ]
    ],
    "from": "door-4"
+  },
+  "door:table": {
+   "file": "door/table.mp3",
+   "text": "table",
+   "dur": 0.74,
+   "b": [
+    [
+     0,
+     0.55
+    ]
+   ],
+   "from": "door-7"
   },
   "door:the": {
    "file": "door/the.mp3",
@@ -3001,6 +5445,30 @@
     ]
    ],
    "from": "door-1"
+  },
+  "door:the door is locked": {
+   "file": "door/the-door-is-locked.mp3",
+   "text": "The door is locked.",
+   "dur": 1.7,
+   "b": [
+    [
+     0,
+     0.22
+    ],
+    [
+     4,
+     0.31
+    ],
+    [
+     9,
+     0.86
+    ],
+    [
+     12,
+     1.14
+    ]
+   ],
+   "from": "door-3"
   },
   "door:the floor can move": {
    "file": "door/the-floor-can-move.mp3",
@@ -3770,6 +6238,18 @@
    ],
    "from": "door-1"
   },
+  "door:what": {
+   "file": "door/what.mp3",
+   "text": "what",
+   "dur": 0.61,
+   "b": [
+    [
+     0,
+     0.43
+    ]
+   ],
+   "from": "door-7"
+  },
   "door:what is big": {
    "file": "door/what-is-big.mp3",
    "text": "What is big?",
@@ -3789,6 +6269,50 @@
     ]
    ],
    "from": "door-2"
+  },
+  "door:what is he": {
+   "file": "door/what-is-he.mp3",
+   "text": "What is he?",
+   "dur": 1.21,
+   "b": [
+    [
+     0,
+     0.4
+    ],
+    [
+     5,
+     0.59
+    ],
+    [
+     8,
+     0.8
+    ]
+   ],
+   "from": "door-4"
+  },
+  "door:what is the key": {
+   "file": "door/what-is-the-key.mp3",
+   "text": "What is the key?",
+   "dur": 2.16,
+   "b": [
+    [
+     0,
+     0.14
+    ],
+    [
+     5,
+     0.63
+    ],
+    [
+     8,
+     0.83
+    ],
+    [
+     12,
+     0.97
+    ]
+   ],
+   "from": "door-3"
   },
   "door:what is this": {
    "file": "door/what-is-this.mp3",
@@ -3830,6 +6354,58 @@
    ],
    "from": "door-1"
   },
+  "door:where": {
+   "file": "door/where.mp3",
+   "text": "where",
+   "dur": 0.78,
+   "b": [
+    [
+     0,
+     0.59
+    ]
+   ],
+   "from": "door-7"
+  },
+  "door:where are you": {
+   "file": "door/where-are-you.mp3",
+   "text": "Where are you?",
+   "dur": 1.23,
+   "b": [
+    [
+     0,
+     0.19
+    ],
+    [
+     6,
+     0.6
+    ],
+    [
+     10,
+     0.88
+    ]
+   ],
+   "from": "door-2"
+  },
+  "door:where is he": {
+   "file": "door/where-is-he.mp3",
+   "text": "Where is he?",
+   "dur": 1.25,
+   "b": [
+    [
+     0,
+     0.5
+    ],
+    [
+     6,
+     0.63
+    ],
+    [
+     9,
+     0.83
+    ]
+   ],
+   "from": "door-4"
+  },
   "door:where is it": {
    "file": "door/where-is-it.mp3",
    "text": "Where is it?",
@@ -3849,6 +6425,30 @@
     ]
    ],
    "from": "door-2"
+  },
+  "door:where is the book": {
+   "file": "door/where-is-the-book.mp3",
+   "text": "Where is the book?",
+   "dur": 1.53,
+   "b": [
+    [
+     0,
+     0.37
+    ],
+    [
+     6,
+     0.56
+    ],
+    [
+     9,
+     0.84
+    ],
+    [
+     13,
+     1.05
+    ]
+   ],
+   "from": "door-1"
   },
   "door:where is the box": {
    "file": "door/where-is-the-box.mp3",
@@ -3898,6 +6498,70 @@
    ],
    "from": "door-1"
   },
+  "door:where is the key": {
+   "file": "door/where-is-the-key.mp3",
+   "text": "Where is the key?",
+   "dur": 2.22,
+   "b": [
+    [
+     0,
+     0.2
+    ],
+    [
+     6,
+     0.62
+    ],
+    [
+     9,
+     0.9
+    ],
+    [
+     13,
+     1.04
+    ]
+   ],
+   "from": "door-3"
+  },
+  "door:where is the music box": {
+   "file": "door/where-is-the-music-box.mp3",
+   "text": "Where is the music box?",
+   "dur": 1.79,
+   "b": [
+    [
+     0,
+     0.18
+    ],
+    [
+     6,
+     0.53
+    ],
+    [
+     9,
+     0.74
+    ],
+    [
+     13,
+     0.88
+    ],
+    [
+     19,
+     1.3
+    ]
+   ],
+   "from": "door-4"
+  },
+  "door:who": {
+   "file": "door/who.mp3",
+   "text": "who",
+   "dur": 0.77,
+   "b": [
+    [
+     0,
+     0.5
+    ]
+   ],
+   "from": "door-7"
+  },
   "door:who are you": {
    "file": "door/who-are-you.mp3",
    "text": "Who are you?",
@@ -3934,6 +6598,50 @@
     [
      7,
      1.58
+    ]
+   ],
+   "from": "door-3"
+  },
+  "door:who is he": {
+   "file": "door/who-is-he.mp3",
+   "text": "Who is he?",
+   "dur": 1.01,
+   "b": [
+    [
+     0,
+     0.28
+    ],
+    [
+     4,
+     0.39
+    ],
+    [
+     7,
+     0.6
+    ]
+   ],
+   "from": "door-4"
+  },
+  "door:who is the key": {
+   "file": "door/who-is-the-key.mp3",
+   "text": "Who is the key?",
+   "dur": 1.45,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     4,
+     0.66
+    ],
+    [
+     7,
+     0.87
+    ],
+    [
+     11,
+     1.01
     ]
    ],
    "from": "door-3"
@@ -3993,6 +6701,26 @@
     ]
    ],
    "from": "door-4"
+  },
+  "door:yes i am": {
+   "file": "door/yes-i-am.mp3",
+   "text": "Yes, I am.",
+   "dur": 1.55,
+   "b": [
+    [
+     0,
+     0.47
+    ],
+    [
+     5,
+     0.89
+    ],
+    [
+     7,
+     1.1
+    ]
+   ],
+   "from": "door-1"
   },
   "door:yes i am a crawler": {
    "file": "door/yes-i-am-a-crawler.mp3",
@@ -4146,6 +6874,26 @@
    ],
    "from": "door-2"
   },
+  "door:yes you can": {
+   "file": "door/yes-you-can.mp3",
+   "text": "Yes, you can.",
+   "dur": 1.12,
+   "b": [
+    [
+     0,
+     0.15
+    ],
+    [
+     5,
+     0.5
+    ],
+    [
+     9,
+     0.81
+    ]
+   ],
+   "from": "door-2"
+  },
   "door:yesterday": {
    "file": "door/yesterday.mp3",
    "text": "yesterday",
@@ -4238,6 +6986,50 @@
    ],
    "from": "door-3"
   },
+  "door:yesterday i was afraid today i am not afraid": {
+   "file": "door/yesterday-i-was-afraid-today-i-am-not-afraid.mp3",
+   "text": "Yesterday, I was afraid. Today, I am not afraid.",
+   "dur": 4.23,
+   "b": [
+    [
+     0,
+     0.57
+    ],
+    [
+     11,
+     1.17
+    ],
+    [
+     13,
+     1.24
+    ],
+    [
+     17,
+     1.48
+    ],
+    [
+     25,
+     2.56
+    ],
+    [
+     32,
+     3.19
+    ],
+    [
+     34,
+     3.33
+    ],
+    [
+     37,
+     3.47
+    ],
+    [
+     41,
+     3.68
+    ]
+   ],
+   "from": "door-2"
+  },
   "door:yesterday i was small today i am strong": {
    "file": "door/yesterday-i-was-small-today-i-am-strong.mp3",
    "text": "Yesterday, I was small. today, I am strong.",
@@ -4318,6 +7110,34 @@
    ],
    "from": "door-2"
   },
+  "door:yesterday the king could sing": {
+   "file": "door/yesterday-the-king-could-sing.mp3",
+   "text": "Yesterday, the King could sing.",
+   "dur": 2.3,
+   "b": [
+    [
+     0,
+     0.19
+    ],
+    [
+     11,
+     1.03
+    ],
+    [
+     15,
+     1.24
+    ],
+    [
+     20,
+     1.59
+    ],
+    [
+     26,
+     1.86
+    ]
+   ],
+   "from": "door-1"
+  },
   "door:you": {
    "file": "door/you.mp3",
    "text": "you",
@@ -4366,6 +7186,30 @@
     [
      7,
      1.51
+    ]
+   ],
+   "from": "door-3"
+  },
+  "door:you are a door": {
+   "file": "door/you-are-a-door.mp3",
+   "text": "You are a door?",
+   "dur": 1.53,
+   "b": [
+    [
+     0,
+     0.33
+    ],
+    [
+     4,
+     0.42
+    ],
+    [
+     8,
+     0.84
+    ],
+    [
+     10,
+     1.05
     ]
    ],
    "from": "door-3"
@@ -4450,6 +7294,54 @@
    ],
    "from": "door-1"
   },
+  "door:you i a door": {
+   "file": "door/you-i-a-door.mp3",
+   "text": "You I a door?",
+   "dur": 1.68,
+   "b": [
+    [
+     0,
+     0.2
+    ],
+    [
+     4,
+     0.43
+    ],
+    [
+     6,
+     0.91
+    ],
+    [
+     8,
+     1.12
+    ]
+   ],
+   "from": "door-3"
+  },
+  "door:you is a door": {
+   "file": "door/you-is-a-door.mp3",
+   "text": "You is a door?",
+   "dur": 1.61,
+   "b": [
+    [
+     0,
+     0.38
+    ],
+    [
+     4,
+     0.63
+    ],
+    [
+     7,
+     1.05
+    ],
+    [
+     9,
+     1.19
+    ]
+   ],
+   "from": "door-3"
+  },
   "door:you is big": {
    "file": "door/you-is-big.mp3",
    "text": "You is big.",
@@ -4522,6 +7414,54 @@
     [
      12,
      1.2
+    ]
+   ],
+   "from": "echo-1"
+  },
+  "echo:a boomerang press f": {
+   "file": "echo/a-boomerang-press-f.mp3",
+   "text": "A boomerang! Press F.",
+   "dur": 2.2,
+   "b": [
+    [
+     0,
+     0.21
+    ],
+    [
+     2,
+     0.32
+    ],
+    [
+     13,
+     1.36
+    ],
+    [
+     19,
+     1.92
+    ]
+   ],
+   "from": "echo-1"
+  },
+  "echo:a bridge of words": {
+   "file": "echo/a-bridge-of-words.mp3",
+   "text": "A bridge of words!",
+   "dur": 1.76,
+   "b": [
+    [
+     0,
+     0.23
+    ],
+    [
+     2,
+     0.33
+    ],
+    [
+     9,
+     0.73
+    ],
+    [
+     12,
+     0.89
     ]
    ],
    "from": "echo-1"
@@ -4698,6 +7638,30 @@
    ],
    "from": "echo-2"
   },
+  "echo:a key the door": {
+   "file": "echo/a-key-the-door.mp3",
+   "text": "A key! The door!",
+   "dur": 1.9,
+   "b": [
+    [
+     0,
+     0.23
+    ],
+    [
+     2,
+     0.33
+    ],
+    [
+     7,
+     0.93
+    ],
+    [
+     11,
+     1.05
+    ]
+   ],
+   "from": "echo-1"
+  },
   "echo:a light": {
    "file": "echo/a-light.mp3",
    "text": "a light",
@@ -4713,6 +7677,54 @@
     ]
    ],
    "from": "echo-2"
+  },
+  "echo:a mimic look out": {
+   "file": "echo/a-mimic-look-out.mp3",
+   "text": "A mimic! Look out!",
+   "dur": 1.7,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     2,
+     0.3
+    ],
+    [
+     9,
+     1.01
+    ],
+    [
+     14,
+     1.22
+    ]
+   ],
+   "from": "echo-1"
+  },
+  "echo:a mirror press f": {
+   "file": "echo/a-mirror-press-f.mp3",
+   "text": "A mirror! Press F.",
+   "dur": 1.99,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     2,
+     0.34
+    ],
+    [
+     10,
+     1.14
+    ],
+    [
+     16,
+     1.7
+    ]
+   ],
+   "from": "echo-1"
   },
   "echo:a new law read the tablet": {
    "file": "echo/a-new-law-read-the-tablet.mp3",
@@ -4745,6 +7757,70 @@
     ]
    ],
    "from": "echo-1"
+  },
+  "echo:a paper moth it can hear you": {
+   "file": "echo/a-paper-moth-it-can-hear-you.mp3",
+   "text": "A paper moth! It can hear you!",
+   "dur": 2.58,
+   "b": [
+    [
+     0,
+     0.11
+    ],
+    [
+     2,
+     0.27
+    ],
+    [
+     8,
+     0.67
+    ],
+    [
+     14,
+     1.47
+    ],
+    [
+     17,
+     1.67
+    ],
+    [
+     21,
+     1.87
+    ],
+    [
+     26,
+     2.19
+    ]
+   ],
+   "from": "echo-1"
+  },
+  "echo:a question is a hook": {
+   "file": "echo/a-question-is-a-hook.mp3",
+   "text": "A question is a hook.",
+   "dur": 1.68,
+   "b": [
+    [
+     0,
+     0.14
+    ],
+    [
+     2,
+     0.3
+    ],
+    [
+     11,
+     0.94
+    ],
+    [
+     14,
+     1.1
+    ],
+    [
+     16,
+     1.38
+    ]
+   ],
+   "from": "echo-2"
   },
   "echo:a star run": {
    "file": "echo/a-star-run.mp3",
@@ -4890,6 +7966,86 @@
    ],
    "from": "echo-1"
   },
+  "echo:are you a door": {
+   "file": "echo/are-you-a-door.mp3",
+   "text": "Are you a door?",
+   "dur": 1.27,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     4,
+     0.3
+    ],
+    [
+     8,
+     0.42
+    ],
+    [
+     10,
+     0.58
+    ]
+   ],
+   "from": "echo-4"
+  },
+  "echo:ask and it must answer": {
+   "file": "echo/ask-and-it-must-answer.mp3",
+   "text": "Ask, and it must answer!",
+   "dur": 2.31,
+   "b": [
+    [
+     0,
+     0.17
+    ],
+    [
+     5,
+     0.81
+    ],
+    [
+     9,
+     1.01
+    ],
+    [
+     12,
+     1.21
+    ],
+    [
+     17,
+     1.69
+    ]
+   ],
+   "from": "echo-1"
+  },
+  "echo:ask the door are you": {
+   "file": "echo/ask-the-door-are-you.mp3",
+   "text": "Ask the door: are you...?",
+   "dur": 2.18,
+   "b": [
+    [
+     0,
+     0.14
+    ],
+    [
+     4,
+     0.46
+    ],
+    [
+     8,
+     0.7
+    ],
+    [
+     14,
+     1.34
+    ],
+    [
+     18,
+     1.58
+    ]
+   ],
+   "from": "echo-4"
+  },
   "echo:b": {
    "file": "echo/b.mp3",
    "text": "B",
@@ -5014,6 +8170,18 @@
    ],
    "from": "echo-5"
   },
+  "echo:bed": {
+   "file": "echo/bed.mp3",
+   "text": "bed",
+   "dur": 0.68,
+   "b": [
+    [
+     0,
+     0.1
+    ]
+   ],
+   "from": "echo-5"
+  },
   "echo:behind": {
    "file": "echo/behind.mp3",
    "text": "behind",
@@ -5082,6 +8250,50 @@
    ],
    "from": "echo-3"
   },
+  "echo:birds can fly": {
+   "file": "echo/birds-can-fly.mp3",
+   "text": "Birds can fly.",
+   "dur": 1.64,
+   "b": [
+    [
+     0,
+     0.17
+    ],
+    [
+     6,
+     0.65
+    ],
+    [
+     10,
+     0.89
+    ]
+   ],
+   "from": "echo-3"
+  },
+  "echo:book": {
+   "file": "echo/book.mp3",
+   "text": "book",
+   "dur": 0.66,
+   "b": [
+    [
+     0,
+     0.4
+    ]
+   ],
+   "from": "echo-5"
+  },
+  "echo:boomerang": {
+   "file": "echo/boomerang.mp3",
+   "text": "boomerang",
+   "dur": 1,
+   "b": [
+    [
+     0,
+     0.1
+    ]
+   ],
+   "from": "echo-5"
+  },
   "echo:box": {
    "file": "echo/box.mp3",
    "text": "box",
@@ -5130,6 +8342,22 @@
    ],
    "from": "echo-3"
   },
+  "echo:can i": {
+   "file": "echo/can-i.mp3",
+   "text": "Can I...?",
+   "dur": 1.19,
+   "b": [
+    [
+     0,
+     0.13
+    ],
+    [
+     4,
+     0.61
+    ]
+   ],
+   "from": "echo-4"
+  },
   "echo:can or can't": {
    "file": "echo/can-or-cant.mp3",
    "text": "Can, or can't?",
@@ -5149,6 +8377,62 @@
     ]
    ],
    "from": "echo-2"
+  },
+  "echo:can you big no are you big": {
+   "file": "echo/can-you-big-no-are-you-big.mp3",
+   "text": "Can you big? No: are you big?",
+   "dur": 3.05,
+   "b": [
+    [
+     0,
+     0.25
+    ],
+    [
+     4,
+     0.41
+    ],
+    [
+     8,
+     0.73
+    ],
+    [
+     13,
+     1.53
+    ],
+    [
+     17,
+     2.09
+    ],
+    [
+     21,
+     2.41
+    ],
+    [
+     25,
+     2.57
+    ]
+   ],
+   "from": "echo-2"
+  },
+  "echo:can you fly": {
+   "file": "echo/can-you-fly.mp3",
+   "text": "Can you fly?",
+   "dur": 1.24,
+   "b": [
+    [
+     0,
+     0.11
+    ],
+    [
+     4,
+     0.35
+    ],
+    [
+     8,
+     0.59
+    ]
+   ],
+   "from": "echo-4"
   },
   "echo:can't": {
    "file": "echo/cant.mp3",
@@ -5274,6 +8558,34 @@
    ],
    "from": "echo-4"
   },
+  "echo:close": {
+   "file": "echo/close.mp3",
+   "text": "Close!",
+   "dur": 0.94,
+   "b": [
+    [
+     0,
+     0.11
+    ]
+   ],
+   "from": "echo-5"
+  },
+  "echo:come in": {
+   "file": "echo/come-in.mp3",
+   "text": "come in",
+   "dur": 0.9,
+   "b": [
+    [
+     0,
+     0.31
+    ],
+    [
+     5,
+     0.43
+    ]
+   ],
+   "from": "echo-2"
+  },
   "echo:compass of words": {
    "file": "echo/compass-of-words.mp3",
    "text": "Compass of words",
@@ -5353,6 +8665,42 @@
     ]
    ],
    "from": "echo-3"
+  },
+  "echo:do you know where the key is": {
+   "file": "echo/do-you-know-where-the-key-is.mp3",
+   "text": "Do you know where the key is?",
+   "dur": 1.59,
+   "b": [
+    [
+     0,
+     0.14
+    ],
+    [
+     3,
+     0.23
+    ],
+    [
+     7,
+     0.39
+    ],
+    [
+     12,
+     0.55
+    ],
+    [
+     18,
+     0.71
+    ],
+    [
+     22,
+     0.87
+    ],
+    [
+     26,
+     1.11
+    ]
+   ],
+   "from": "echo-4"
   },
   "echo:door": {
    "file": "echo/door.mp3",
@@ -5526,6 +8874,38 @@
    ],
    "from": "echo-1"
   },
+  "echo:fish can't walk": {
+   "file": "echo/fish-cant-walk.mp3",
+   "text": "Fish can't walk.",
+   "dur": 1.62,
+   "b": [
+    [
+     0,
+     0.23
+    ],
+    [
+     5,
+     0.63
+    ],
+    [
+     11,
+     1.03
+    ]
+   ],
+   "from": "echo-3"
+  },
+  "echo:flame": {
+   "file": "echo/flame.mp3",
+   "text": "flame",
+   "dur": 0.96,
+   "b": [
+    [
+     0,
+     0.22
+    ]
+   ],
+   "from": "echo-5"
+  },
   "echo:floor": {
    "file": "echo/floor.mp3",
    "text": "floor",
@@ -5561,6 +8941,38 @@
     ]
    ],
    "from": "echo-3"
+  },
+  "echo:four doors which one is true": {
+   "file": "echo/four-doors-which-one-is-true.mp3",
+   "text": "Four doors... which one is true?",
+   "dur": 2.7,
+   "b": [
+    [
+     0,
+     0.22
+    ],
+    [
+     5,
+     0.54
+    ],
+    [
+     14,
+     1.58
+    ],
+    [
+     20,
+     1.82
+    ],
+    [
+     24,
+     1.98
+    ],
+    [
+     27,
+     2.34
+    ]
+   ],
+   "from": "echo-1"
   },
   "echo:friend": {
    "file": "echo/friend.mp3",
@@ -5610,6 +9022,42 @@
    ],
    "from": "echo-2"
   },
+  "echo:give him a word the first word": {
+   "file": "echo/give-him-a-word-the-first-word.mp3",
+   "text": "Give him a word. The first word!",
+   "dur": 2.67,
+   "b": [
+    [
+     0,
+     0.11
+    ],
+    [
+     5,
+     0.27
+    ],
+    [
+     9,
+     0.43
+    ],
+    [
+     11,
+     0.59
+    ],
+    [
+     17,
+     1.47
+    ],
+    [
+     21,
+     1.63
+    ],
+    [
+     27,
+     2.03
+    ]
+   ],
+   "from": "echo-2"
+  },
   "echo:gold card": {
    "file": "echo/gold-card.mp3",
    "text": "Gold card",
@@ -5650,6 +9098,38 @@
    ],
    "from": "echo-4"
   },
+  "echo:happy": {
+   "file": "echo/happy.mp3",
+   "text": "happy",
+   "dur": 0.81,
+   "b": [
+    [
+     0,
+     0.14
+    ]
+   ],
+   "from": "echo-5"
+  },
+  "echo:happy and today": {
+   "file": "echo/happy-and-today.mp3",
+   "text": "Happy? And today?",
+   "dur": 2.18,
+   "b": [
+    [
+     0,
+     0.49
+    ],
+    [
+     7,
+     1.06
+    ],
+    [
+     11,
+     1.54
+    ]
+   ],
+   "from": "echo-1"
+  },
   "echo:he": {
    "file": "echo/he.mp3",
    "text": "he",
@@ -5661,6 +9141,154 @@
     ]
    ],
    "from": "echo-4"
+  },
+  "echo:he could sing": {
+   "file": "echo/he-could-sing.mp3",
+   "text": "He could sing!",
+   "dur": 1.38,
+   "b": [
+    [
+     0,
+     0.18
+    ],
+    [
+     3,
+     0.5
+    ],
+    [
+     9,
+     0.74
+    ]
+   ],
+   "from": "echo-1"
+  },
+  "echo:he has no words": {
+   "file": "echo/he-has-no-words.mp3",
+   "text": "He has no words...",
+   "dur": 1.76,
+   "b": [
+    [
+     0,
+     0.13
+    ],
+    [
+     3,
+     0.32
+    ],
+    [
+     7,
+     0.64
+    ],
+    [
+     10,
+     0.88
+    ]
+   ],
+   "from": "echo-2"
+  },
+  "echo:he is 1000 years old": {
+   "file": "echo/he-is-1000-years-old.mp3",
+   "text": "He is 1000 years old.",
+   "dur": 2.67,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     3,
+     0.44
+    ],
+    [
+     11,
+     1.72
+    ],
+    [
+     17,
+     2.04
+    ]
+   ],
+   "from": "echo-4"
+  },
+  "echo:he is small now": {
+   "file": "echo/he-is-small-now.mp3",
+   "text": "He is small! Now!",
+   "dur": 1.77,
+   "b": [
+    [
+     0,
+     0.2
+    ],
+    [
+     3,
+     0.29
+    ],
+    [
+     6,
+     0.73
+    ],
+    [
+     13,
+     1.25
+    ]
+   ],
+   "from": "echo-1"
+  },
+  "echo:he says he is big is he": {
+   "file": "echo/he-says-he-is-big-is-he.mp3",
+   "text": "He says he is big. Is he?",
+   "dur": 2.65,
+   "b": [
+    [
+     0,
+     0.13
+    ],
+    [
+     3,
+     0.37
+    ],
+    [
+     8,
+     0.69
+    ],
+    [
+     11,
+     0.85
+    ],
+    [
+     14,
+     1.33
+    ],
+    [
+     19,
+     1.97
+    ],
+    [
+     22,
+     2.21
+    ]
+   ],
+   "from": "echo-1"
+  },
+  "echo:he was afraid": {
+   "file": "echo/he-was-afraid.mp3",
+   "text": "He was afraid.",
+   "dur": 1.32,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     3,
+     0.36
+    ],
+    [
+     7,
+     0.56
+    ]
+   ],
+   "from": "echo-3"
   },
   "echo:heart of words": {
    "file": "echo/heart-of-words.mp3",
@@ -5758,6 +9386,22 @@
    ],
    "from": "echo-1"
   },
+  "echo:hello world": {
+   "file": "echo/hello-world.mp3",
+   "text": "Hello, world!",
+   "dur": 1.43,
+   "b": [
+    [
+     0,
+     0.13
+    ],
+    [
+     7,
+     0.77
+    ]
+   ],
+   "from": "echo-4"
+  },
   "echo:her": {
    "file": "echo/her.mp3",
    "text": "her",
@@ -5793,6 +9437,34 @@
     ]
    ],
    "from": "echo-2"
+  },
+  "echo:i am a hook now": {
+   "file": "echo/i-am-a-hook-now.mp3",
+   "text": "I am a hook now!",
+   "dur": 1.33,
+   "b": [
+    [
+     0,
+     0.17
+    ],
+    [
+     2,
+     0.29
+    ],
+    [
+     5,
+     0.41
+    ],
+    [
+     7,
+     0.61
+    ],
+    [
+     12,
+     0.81
+    ]
+   ],
+   "from": "echo-1"
   },
   "echo:i am afraid": {
    "file": "echo/i-am-afraid.mp3",
@@ -5918,6 +9590,30 @@
     [
      12,
      1.04
+    ]
+   ],
+   "from": "echo-1"
+  },
+  "echo:i am with you": {
+   "file": "echo/i-am-with-you.mp3",
+   "text": "I am with you!",
+   "dur": 1.35,
+   "b": [
+    [
+     0,
+     0.16
+    ],
+    [
+     2,
+     0.36
+    ],
+    [
+     5,
+     0.56
+    ],
+    [
+     10,
+     0.88
     ]
    ],
    "from": "echo-1"
@@ -6082,6 +9778,26 @@
    ],
    "from": "echo-1"
   },
+  "echo:in the doors": {
+   "file": "echo/in-the-doors.mp3",
+   "text": "In the doors.",
+   "dur": 1.12,
+   "b": [
+    [
+     0,
+     0.14
+    ],
+    [
+     3,
+     0.3
+    ],
+    [
+     7,
+     0.7
+    ]
+   ],
+   "from": "echo-3"
+  },
   "echo:in the laser it is too hot": {
    "file": "echo/in-the-laser-it-is-too-hot.mp3",
    "text": "In the laser? It is too hot!",
@@ -6234,6 +9950,158 @@
    ],
    "from": "echo-2"
   },
+  "echo:is i no can i": {
+   "file": "echo/is-i-no-can-i.mp3",
+   "text": "Is I? No. Can I?",
+   "dur": 2.78,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     3,
+     0.58
+    ],
+    [
+     6,
+     1.3
+    ],
+    [
+     10,
+     2.18
+    ],
+    [
+     14,
+     2.5
+    ]
+   ],
+   "from": "echo-4"
+  },
+  "echo:is it": {
+   "file": "echo/is-it.mp3",
+   "text": "Is it...?",
+   "dur": 1.1,
+   "b": [
+    [
+     0,
+     0.07
+    ],
+    [
+     3,
+     0.24
+    ]
+   ],
+   "from": "echo-5"
+  },
+  "echo:is it a door": {
+   "file": "echo/is-it-a-door.mp3",
+   "text": "Is it a door?",
+   "dur": 1.16,
+   "b": [
+    [
+     0,
+     0.08
+    ],
+    [
+     3,
+     0.28
+    ],
+    [
+     6,
+     0.4
+    ],
+    [
+     8,
+     0.56
+    ]
+   ],
+   "from": "echo-4"
+  },
+  "echo:is it are you can i": {
+   "file": "echo/is-it-are-you-can-i.mp3",
+   "text": "Is it? Are you? Can I?",
+   "dur": 2.54,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     3,
+     0.36
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     11,
+     1.24
+    ],
+    [
+     16,
+     1.96
+    ],
+    [
+     20,
+     2.28
+    ]
+   ],
+   "from": "echo-2"
+  },
+  "echo:is it true ask him": {
+   "file": "echo/is-it-true-ask-him.mp3",
+   "text": "Is it true? Ask him!",
+   "dur": 1.89,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     3,
+     0.34
+    ],
+    [
+     6,
+     0.58
+    ],
+    [
+     12,
+     1.22
+    ],
+    [
+     16,
+     1.62
+    ]
+   ],
+   "from": "echo-2"
+  },
+  "echo:is it under on": {
+   "file": "echo/is-it-under-on.mp3",
+   "text": "Is it under...? on...?",
+   "dur": 2.31,
+   "b": [
+    [
+     0,
+     0.11
+    ],
+    [
+     3,
+     0.27
+    ],
+    [
+     6,
+     0.51
+    ],
+    [
+     16,
+     1.63
+    ]
+   ],
+   "from": "echo-5"
+  },
   "echo:it": {
    "file": "echo/it.mp3",
    "text": "it",
@@ -6318,6 +10186,38 @@
     [
      8,
      0.48
+    ]
+   ],
+   "from": "echo-1"
+  },
+  "echo:it is a door go in": {
+   "file": "echo/it-is-a-door-go-in.mp3",
+   "text": "It is a door! Go in!",
+   "dur": 2.02,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     3,
+     0.26
+    ],
+    [
+     6,
+     0.42
+    ],
+    [
+     8,
+     0.58
+    ],
+    [
+     14,
+     1.3
+    ],
+    [
+     17,
+     1.54
     ]
    ],
    "from": "echo-1"
@@ -6434,6 +10334,34 @@
    ],
    "from": "echo-1"
   },
+  "echo:it is behind the clock": {
+   "file": "echo/it-is-behind-the-clock.mp3",
+   "text": "It is behind the clock.",
+   "dur": 1.49,
+   "b": [
+    [
+     0,
+     0.11
+    ],
+    [
+     3,
+     0.27
+    ],
+    [
+     6,
+     0.47
+    ],
+    [
+     13,
+     0.83
+    ],
+    [
+     17,
+     1.15
+    ]
+   ],
+   "from": "echo-3"
+  },
   "echo:it is behind the laser the laser is on": {
    "file": "echo/it-is-behind-the-laser-the-laser-is-on.mp3",
    "text": "It is behind the laser. The laser is on!",
@@ -6522,6 +10450,34 @@
     [
      6,
      0.52
+    ]
+   ],
+   "from": "echo-1"
+  },
+  "echo:it is closed for now": {
+   "file": "echo/it-is-closed-for-now.mp3",
+   "text": "It is closed... for now.",
+   "dur": 2.15,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     3,
+     0.26
+    ],
+    [
+     6,
+     0.9
+    ],
+    [
+     16,
+     1.46
+    ],
+    [
+     20,
+     1.82
     ]
    ],
    "from": "echo-1"
@@ -6690,6 +10646,26 @@
    ],
    "from": "echo-1"
   },
+  "echo:it then is": {
+   "file": "echo/it-then-is.mp3",
+   "text": "It? Then is!",
+   "dur": 1.96,
+   "b": [
+    [
+     0,
+     0.16
+    ],
+    [
+     4,
+     0.96
+    ],
+    [
+     9,
+     1.28
+    ]
+   ],
+   "from": "echo-4"
+  },
   "echo:it was a bridge": {
    "file": "echo/it-was-a-bridge.mp3",
    "text": "It was a bridge!",
@@ -6762,6 +10738,18 @@
    ],
    "from": "echo-3"
   },
+  "echo:king": {
+   "file": "echo/king.mp3",
+   "text": "king",
+   "dur": 0.75,
+   "b": [
+    [
+     0,
+     0.54
+    ]
+   ],
+   "from": "echo-5"
+  },
   "echo:knight": {
    "file": "echo/knight.mp3",
    "text": "Knight",
@@ -6785,6 +10773,18 @@
     ]
    ],
    "from": "echo-4"
+  },
+  "echo:lamp": {
+   "file": "echo/lamp.mp3",
+   "text": "lamp",
+   "dur": 0.86,
+   "b": [
+    [
+     0,
+     0.15
+    ]
+   ],
+   "from": "echo-5"
   },
   "echo:laser": {
    "file": "echo/laser.mp3",
@@ -6866,6 +10866,30 @@
    ],
    "from": "echo-1"
   },
+  "echo:listen where is it": {
+   "file": "echo/listen-where-is-it.mp3",
+   "text": "Listen! Where is it?",
+   "dur": 1.72,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     8,
+     0.92
+    ],
+    [
+     14,
+     1.16
+    ],
+    [
+     17,
+     1.32
+    ]
+   ],
+   "from": "echo-1"
+  },
   "echo:look a box": {
    "file": "echo/look-a-box.mp3",
    "text": "Look! A box.",
@@ -6914,6 +10938,30 @@
     [
      19,
      1.52
+    ]
+   ],
+   "from": "echo-1"
+  },
+  "echo:look a question mark": {
+   "file": "echo/look-a-question-mark.mp3",
+   "text": "Look! A question mark!",
+   "dur": 1.91,
+   "b": [
+    [
+     0,
+     0.16
+    ],
+    [
+     6,
+     0.77
+    ],
+    [
+     8,
+     0.88
+    ],
+    [
+     17,
+     1.36
     ]
    ],
    "from": "echo-1"
@@ -7118,6 +11166,30 @@
    ],
    "from": "echo-2"
   },
+  "echo:mimic": {
+   "file": "echo/mimic.mp3",
+   "text": "Mimic",
+   "dur": 0.82,
+   "b": [
+    [
+     0,
+     0.16
+    ]
+   ],
+   "from": "echo-5"
+  },
+  "echo:mirror": {
+   "file": "echo/mirror.mp3",
+   "text": "mirror",
+   "dur": 0.81,
+   "b": [
+    [
+     0,
+     0.15
+    ]
+   ],
+   "from": "echo-5"
+  },
   "echo:move": {
    "file": "echo/move.mp3",
    "text": "move",
@@ -7226,6 +11298,58 @@
    ],
    "from": "echo-3"
   },
+  "echo:nexy help": {
+   "file": "echo/nexy-help.mp3",
+   "text": "Nexy! Help!",
+   "dur": 1.63,
+   "b": [
+    [
+     0,
+     0.15
+    ],
+    [
+     6,
+     1.03
+    ]
+   ],
+   "from": "echo-1"
+  },
+  "echo:nexy is a girl she is brave": {
+   "file": "echo/nexy-is-a-girl-she-is-brave.mp3",
+   "text": "Nexy is a girl. She is brave.",
+   "dur": 2.98,
+   "b": [
+    [
+     0,
+     0.16
+    ],
+    [
+     5,
+     0.64
+    ],
+    [
+     8,
+     0.88
+    ],
+    [
+     10,
+     1.36
+    ],
+    [
+     16,
+     1.76
+    ],
+    [
+     20,
+     1.92
+    ],
+    [
+     23,
+     2.24
+    ]
+   ],
+   "from": "echo-3"
+  },
   "echo:nexy is she": {
    "file": "echo/nexy-is-she.mp3",
    "text": "Nexy is she!",
@@ -7245,6 +11369,30 @@
     ]
    ],
    "from": "echo-1"
+  },
+  "echo:nexy is strong today": {
+   "file": "echo/nexy-is-strong-today.mp3",
+   "text": "Nexy is strong today.",
+   "dur": 1.83,
+   "b": [
+    [
+     0,
+     0.16
+    ],
+    [
+     5,
+     0.68
+    ],
+    [
+     8,
+     1.04
+    ],
+    [
+     15,
+     1.48
+    ]
+   ],
+   "from": "echo-3"
   },
   "echo:nexy not were": {
    "file": "echo/nexy-not-were.mp3",
@@ -7369,6 +11517,58 @@
     ]
    ],
    "from": "echo-3"
+  },
+  "echo:not here ask again": {
+   "file": "echo/not-here-ask-again.mp3",
+   "text": "Not here! Ask again.",
+   "dur": 2.24,
+   "b": [
+    [
+     0,
+     0.27
+    ],
+    [
+     4,
+     0.4
+    ],
+    [
+     10,
+     1.28
+    ],
+    [
+     14,
+     1.52
+    ]
+   ],
+   "from": "echo-1"
+  },
+  "echo:not here try another thing": {
+   "file": "echo/not-here-try-another-thing.mp3",
+   "text": "Not here. Try another thing.",
+   "dur": 2.19,
+   "b": [
+    [
+     0,
+     0.18
+    ],
+    [
+     4,
+     0.42
+    ],
+    [
+     10,
+     1.06
+    ],
+    [
+     14,
+     1.3
+    ],
+    [
+     22,
+     1.7
+    ]
+   ],
+   "from": "echo-1"
   },
   "echo:not they you and me": {
    "file": "echo/not-they-you-and-me.mp3",
@@ -7710,6 +11910,22 @@
    ],
    "from": "echo-1"
   },
+  "echo:paper moth": {
+   "file": "echo/paper-moth.mp3",
+   "text": "Paper moth",
+   "dur": 1.1,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     6,
+     0.52
+    ]
+   ],
+   "from": "echo-2"
+  },
   "echo:part": {
    "file": "echo/part.mp3",
    "text": "part",
@@ -7721,6 +11937,38 @@
     ]
    ],
    "from": "echo-5"
+  },
+  "echo:phoenix flame": {
+   "file": "echo/phoenix-flame.mp3",
+   "text": "Phoenix flame",
+   "dur": 1.72,
+   "b": [
+    [
+     0,
+     0.21
+    ],
+    [
+     8,
+     0.85
+    ]
+   ],
+   "from": "echo-4"
+  },
+  "echo:question hook": {
+   "file": "echo/question-hook.mp3",
+   "text": "Question hook",
+   "dur": 0.99,
+   "b": [
+    [
+     0,
+     0.13
+    ],
+    [
+     9,
+     0.69
+    ]
+   ],
+   "from": "echo-4"
   },
   "echo:r": {
    "file": "echo/r.mp3",
@@ -7765,6 +12013,22 @@
     ]
    ],
    "from": "echo-3"
+  },
+  "echo:rise nexy": {
+   "file": "echo/rise-nexy.mp3",
+   "text": "Rise, Nexy!",
+   "dur": 1.53,
+   "b": [
+    [
+     0,
+     0.25
+    ],
+    [
+     6,
+     0.81
+    ]
+   ],
+   "from": "echo-2"
   },
   "echo:say stop": {
    "file": "echo/say-stop.mp3",
@@ -7926,6 +12190,26 @@
    ],
    "from": "echo-3"
   },
+  "echo:shh walk slowly": {
+   "file": "echo/shh-walk-slowly.mp3",
+   "text": "Shh... walk slowly.",
+   "dur": 2.15,
+   "b": [
+    [
+     0,
+     0.15
+    ],
+    [
+     7,
+     1.03
+    ],
+    [
+     12,
+     1.35
+    ]
+   ],
+   "from": "echo-1"
+  },
   "echo:shield": {
    "file": "echo/shield.mp3",
    "text": "shield",
@@ -7949,6 +12233,34 @@
     ]
    ],
    "from": "echo-2"
+  },
+  "echo:silent king": {
+   "file": "echo/silent-king.mp3",
+   "text": "Silent King",
+   "dur": 1.26,
+   "b": [
+    [
+     0,
+     0.28
+    ],
+    [
+     7,
+     0.96
+    ]
+   ],
+   "from": "echo-2"
+  },
+  "echo:sing": {
+   "file": "echo/sing.mp3",
+   "text": "sing",
+   "dur": 0.82,
+   "b": [
+    [
+     0,
+     0.24
+    ]
+   ],
+   "from": "echo-5"
   },
   "echo:small": {
    "file": "echo/small.mp3",
@@ -7993,6 +12305,18 @@
     ]
    ],
    "from": "echo-2"
+  },
+  "echo:statues": {
+   "file": "echo/statues.mp3",
+   "text": "statues",
+   "dur": 1.11,
+   "b": [
+    [
+     0,
+     0.45
+    ]
+   ],
+   "from": "echo-5"
   },
   "echo:stones": {
    "file": "echo/stones.mp3",
@@ -8058,6 +12382,18 @@
    ],
    "from": "echo-2"
   },
+  "echo:table": {
+   "file": "echo/table.mp3",
+   "text": "table",
+   "dur": 0.78,
+   "b": [
+    [
+     0,
+     0.1
+    ]
+   ],
+   "from": "echo-5"
+  },
   "echo:than": {
    "file": "echo/than.mp3",
    "text": "than",
@@ -8069,6 +12405,58 @@
     ]
    ],
    "from": "echo-4"
+  },
+  "echo:that is not a question": {
+   "file": "echo/that-is-not-a-question.mp3",
+   "text": "That is not a question!",
+   "dur": 1.8,
+   "b": [
+    [
+     0,
+     0.15
+    ],
+    [
+     5,
+     0.39
+    ],
+    [
+     8,
+     0.63
+    ],
+    [
+     12,
+     0.87
+    ],
+    [
+     14,
+     1.03
+    ]
+   ],
+   "from": "echo-4"
+  },
+  "echo:that voice the doors": {
+   "file": "echo/that-voice-the-doors.mp3",
+   "text": "That voice! The doors!",
+   "dur": 2.31,
+   "b": [
+    [
+     0,
+     0.4
+    ],
+    [
+     5,
+     0.64
+    ],
+    [
+     12,
+     1.44
+    ],
+    [
+     16,
+     1.6
+    ]
+   ],
+   "from": "echo-2"
   },
   "echo:the": {
    "file": "echo/the.mp3",
@@ -8154,6 +12542,54 @@
    ],
    "from": "echo-2"
   },
+  "echo:the box is closed the cat is in the box": {
+   "file": "echo/the-box-is-closed-the-cat-is-in-the-box.mp3",
+   "text": "The box is closed. The cat is in the box.",
+   "dur": 3.47,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     4,
+     0.26
+    ],
+    [
+     8,
+     0.66
+    ],
+    [
+     11,
+     0.9
+    ],
+    [
+     19,
+     1.86
+    ],
+    [
+     23,
+     2.02
+    ],
+    [
+     27,
+     2.34
+    ],
+    [
+     30,
+     2.5
+    ],
+    [
+     33,
+     2.62
+    ],
+    [
+     37,
+     2.74
+    ]
+   ],
+   "from": "echo-3"
+  },
   "echo:the core is open shoot": {
    "file": "echo/the-core-is-open-shoot.mp3",
    "text": "The core is open! Shoot!",
@@ -8182,6 +12618,22 @@
    ],
    "from": "echo-1"
   },
+  "echo:the crown": {
+   "file": "echo/the-crown.mp3",
+   "text": "The crown!",
+   "dur": 1.08,
+   "b": [
+    [
+     0,
+     0.21
+    ],
+    [
+     4,
+     0.28
+    ]
+   ],
+   "from": "echo-1"
+  },
   "echo:the dark is dangerous": {
    "file": "echo/the-dark-is-dangerous.mp3",
    "text": "The dark is dangerous.",
@@ -8205,6 +12657,42 @@
     ]
    ],
    "from": "echo-2"
+  },
+  "echo:the door is locked ask the portrait": {
+   "file": "echo/the-door-is-locked-ask-the-portrait.mp3",
+   "text": "The door is locked. Ask the portrait!",
+   "dur": 2.5,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     4,
+     0.26
+    ],
+    [
+     9,
+     0.5
+    ],
+    [
+     12,
+     0.86
+    ],
+    [
+     20,
+     1.38
+    ],
+    [
+     24,
+     1.66
+    ],
+    [
+     28,
+     1.78
+    ]
+   ],
+   "from": "echo-1"
   },
   "echo:the eyes are many they": {
    "file": "echo/the-eyes-are-many-they.mp3",
@@ -8262,6 +12750,34 @@
    ],
    "from": "echo-1"
   },
+  "echo:the first word my word": {
+   "file": "echo/the-first-word-my-word.mp3",
+   "text": "The first word! My word!",
+   "dur": 2.44,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     4,
+     0.34
+    ],
+    [
+     10,
+     0.74
+    ],
+    [
+     16,
+     1.54
+    ],
+    [
+     19,
+     1.86
+    ]
+   ],
+   "from": "echo-3"
+  },
   "echo:the gate is open": {
    "file": "echo/the-gate-is-open.mp3",
    "text": "The gate is open!",
@@ -8285,6 +12801,42 @@
     ]
    ],
    "from": "echo-1"
+  },
+  "echo:the giants are big they are big": {
+   "file": "echo/the-giants-are-big-they-are-big.mp3",
+   "text": "The giants are big. They are big.",
+   "dur": 3.31,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     4,
+     0.34
+    ],
+    [
+     11,
+     0.98
+    ],
+    [
+     15,
+     1.22
+    ],
+    [
+     20,
+     2.18
+    ],
+    [
+     25,
+     2.34
+    ],
+    [
+     29,
+     2.82
+    ]
+   ],
+   "from": "echo-3"
   },
   "echo:the iron can rise up up": {
    "file": "echo/the-iron-can-rise-up-up.mp3",
@@ -8362,6 +12914,86 @@
     [
      11,
      0.84
+    ]
+   ],
+   "from": "echo-1"
+  },
+  "echo:the mirror says yes or no": {
+   "file": "echo/the-mirror-says-yes-or-no.mp3",
+   "text": "The mirror says yes or no.",
+   "dur": 2.2,
+   "b": [
+    [
+     0,
+     0.19
+    ],
+    [
+     4,
+     0.42
+    ],
+    [
+     11,
+     0.7
+    ],
+    [
+     16,
+     1.1
+    ],
+    [
+     20,
+     1.58
+    ],
+    [
+     23,
+     1.9
+    ]
+   ],
+   "from": "echo-1"
+  },
+  "echo:the road home is open": {
+   "file": "echo/the-road-home-is-open.mp3",
+   "text": "The road home is open!",
+   "dur": 1.75,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     4,
+     0.38
+    ],
+    [
+     9,
+     0.58
+    ],
+    [
+     14,
+     0.86
+    ],
+    [
+     17,
+     1.06
+    ]
+   ],
+   "from": "echo-2"
+  },
+  "echo:the silent king": {
+   "file": "echo/the-silent-king.mp3",
+   "text": "The Silent King!",
+   "dur": 1.53,
+   "b": [
+    [
+     0,
+     0.13
+    ],
+    [
+     4,
+     0.37
+    ],
+    [
+     11,
+     0.93
     ]
    ],
    "from": "echo-1"
@@ -8478,6 +13110,30 @@
    ],
    "from": "echo-1"
   },
+  "echo:the verb goes first": {
+   "file": "echo/the-verb-goes-first.mp3",
+   "text": "The verb goes first!",
+   "dur": 1.74,
+   "b": [
+    [
+     0,
+     0.16
+    ],
+    [
+     4,
+     0.48
+    ],
+    [
+     9,
+     0.72
+    ],
+    [
+     14,
+     1.04
+    ]
+   ],
+   "from": "echo-1"
+  },
   "echo:the warden has no wings now it can't fly": {
    "file": "echo/the-warden-has-no-wings-now-it-cant-fly.mp3",
    "text": "The Warden has no wings now. It can't fly.",
@@ -8522,6 +13178,30 @@
    ],
    "from": "echo-2"
   },
+  "echo:the wind hold on": {
+   "file": "echo/the-wind-hold-on.mp3",
+   "text": "The wind! Hold on!",
+   "dur": 1.96,
+   "b": [
+    [
+     0,
+     0.15
+    ],
+    [
+     4,
+     0.31
+    ],
+    [
+     10,
+     1.03
+    ],
+    [
+     15,
+     1.43
+    ]
+   ],
+   "from": "echo-1"
+  },
   "echo:then": {
    "file": "echo/then.mp3",
    "text": "Then",
@@ -8533,6 +13213,26 @@
     ]
    ],
    "from": "echo-4"
+  },
+  "echo:there he is": {
+   "file": "echo/there-he-is.mp3",
+   "text": "There he is!",
+   "dur": 1.11,
+   "b": [
+    [
+     0,
+     0.31
+    ],
+    [
+     6,
+     0.43
+    ],
+    [
+     9,
+     0.59
+    ]
+   ],
+   "from": "echo-1"
   },
   "echo:they": {
    "file": "echo/they.mp3",
@@ -8653,6 +13353,18 @@
     ]
    ],
    "from": "echo-2"
+  },
+  "echo:throne": {
+   "file": "echo/throne.mp3",
+   "text": "throne",
+   "dur": 0.89,
+   "b": [
+    [
+     0,
+     0.14
+    ]
+   ],
+   "from": "echo-5"
   },
   "echo:to be": {
    "file": "echo/to-be.mp3",
@@ -8801,6 +13513,50 @@
     ]
    ],
    "from": "echo-1"
+  },
+  "echo:up and down": {
+   "file": "echo/up-and-down.mp3",
+   "text": "Up and down!",
+   "dur": 1.45,
+   "b": [
+    [
+     0,
+     0.19
+    ],
+    [
+     3,
+     0.51
+    ],
+    [
+     7,
+     0.75
+    ]
+   ],
+   "from": "echo-1"
+  },
+  "echo:v": {
+   "file": "echo/v.mp3",
+   "text": "V",
+   "dur": 0.83,
+   "b": [
+    [
+     0,
+     0.48
+    ]
+   ],
+   "from": "echo-5"
+  },
+  "echo:voice": {
+   "file": "echo/voice.mp3",
+   "text": "voice",
+   "dur": 0.79,
+   "b": [
+    [
+     0,
+     0.58
+    ]
+   ],
+   "from": "echo-5"
   },
   "echo:voice mode": {
    "file": "echo/voice-mode.mp3",
@@ -9002,6 +13758,18 @@
    ],
    "from": "echo-2"
   },
+  "echo:what": {
+   "file": "echo/what.mp3",
+   "text": "what",
+   "dur": 0.73,
+   "b": [
+    [
+     0,
+     0.52
+    ]
+   ],
+   "from": "echo-5"
+  },
   "echo:what is inside": {
    "file": "echo/what-is-inside.mp3",
    "text": "What is inside?",
@@ -9069,6 +13837,82 @@
     ]
    ],
    "from": "echo-3"
+  },
+  "echo:where": {
+   "file": "echo/where.mp3",
+   "text": "where",
+   "dur": 0.76,
+   "b": [
+    [
+     0,
+     0.53
+    ]
+   ],
+   "from": "echo-5"
+  },
+  "echo:where is he": {
+   "file": "echo/where-is-he.mp3",
+   "text": "Where is he?",
+   "dur": 0.93,
+   "b": [
+    [
+     0,
+     0.23
+    ],
+    [
+     6,
+     0.33
+    ],
+    [
+     9,
+     0.65
+    ]
+   ],
+   "from": "echo-1"
+  },
+  "echo:where is it": {
+   "file": "echo/where-is-it.mp3",
+   "text": "Where is it?",
+   "dur": 0.86,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     6,
+     0.36
+    ],
+    [
+     9,
+     0.52
+    ]
+   ],
+   "from": "echo-4"
+  },
+  "echo:where is the book": {
+   "file": "echo/where-is-the-book.mp3",
+   "text": "Where is the book?",
+   "dur": 1.1,
+   "b": [
+    [
+     0,
+     0.21
+    ],
+    [
+     6,
+     0.31
+    ],
+    [
+     9,
+     0.47
+    ],
+    [
+     13,
+     0.75
+    ]
+   ],
+   "from": "echo-1"
   },
   "echo:where is the box look at the laser": {
    "file": "echo/where-is-the-box-look-at-the-laser.mp3",
@@ -9162,6 +14006,106 @@
    ],
    "from": "echo-1"
   },
+  "echo:where not what": {
+   "file": "echo/where-not-what.mp3",
+   "text": "Where, not what!",
+   "dur": 2.06,
+   "b": [
+    [
+     0,
+     0.13
+    ],
+    [
+     7,
+     0.8
+    ],
+    [
+     11,
+     1.36
+    ]
+   ],
+   "from": "echo-3"
+  },
+  "echo:where the book is the verb": {
+   "file": "echo/where-the-book-is-the-verb.mp3",
+   "text": "Where... the book is? The verb!",
+   "dur": 2.61,
+   "b": [
+    [
+     0,
+     0.19
+    ],
+    [
+     9,
+     0.83
+    ],
+    [
+     13,
+     0.99
+    ],
+    [
+     18,
+     1.23
+    ],
+    [
+     22,
+     1.87
+    ],
+    [
+     26,
+     2.03
+    ]
+   ],
+   "from": "echo-2"
+  },
+  "echo:who": {
+   "file": "echo/who.mp3",
+   "text": "who",
+   "dur": 0.7,
+   "b": [
+    [
+     0,
+     0.52
+    ]
+   ],
+   "from": "echo-5"
+  },
+  "echo:who a key is not a person": {
+   "file": "echo/who-a-key-is-not-a-person.mp3",
+   "text": "Who? A key is not a person!",
+   "dur": 2.54,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     7,
+     1.16
+    ],
+    [
+     11,
+     1.4
+    ],
+    [
+     14,
+     1.56
+    ],
+    [
+     18,
+     1.72
+    ],
+    [
+     20,
+     1.88
+    ]
+   ],
+   "from": "echo-4"
+  },
   "echo:who can see you and me": {
    "file": "echo/who-can-see-you-and-me.mp3",
    "text": "Who can see? You and me!",
@@ -9190,6 +14134,54 @@
     [
      21,
      1.96
+    ]
+   ],
+   "from": "echo-2"
+  },
+  "echo:who is he": {
+   "file": "echo/who-is-he.mp3",
+   "text": "Who is he?",
+   "dur": 1.04,
+   "b": [
+    [
+     0,
+     0.14
+    ],
+    [
+     4,
+     0.38
+    ],
+    [
+     7,
+     0.62
+    ]
+   ],
+   "from": "echo-4"
+  },
+  "echo:who we know who where": {
+   "file": "echo/who-we-know-who-where.mp3",
+   "text": "Who? We know who. Where!",
+   "dur": 2.82,
+   "b": [
+    [
+     0,
+     0.15
+    ],
+    [
+     5,
+     1.03
+    ],
+    [
+     8,
+     1.31
+    ],
+    [
+     13,
+     1.55
+    ],
+    [
+     18,
+     2.15
     ]
    ],
    "from": "echo-2"
@@ -9298,6 +14290,26 @@
     [
      0,
      0.09
+    ]
+   ],
+   "from": "echo-3"
+  },
+  "echo:yes he was": {
+   "file": "echo/yes-he-was.mp3",
+   "text": "Yes, he was.",
+   "dur": 1.57,
+   "b": [
+    [
+     0,
+     0.17
+    ],
+    [
+     5,
+     0.73
+    ],
+    [
+     8,
+     0.97
     ]
    ],
    "from": "echo-3"
@@ -9418,6 +14430,34 @@
    ],
    "from": "echo-2"
   },
+  "echo:yesterday the bridge was here": {
+   "file": "echo/yesterday-the-bridge-was-here.mp3",
+   "text": "Yesterday, the bridge was here.",
+   "dur": 2.2,
+   "b": [
+    [
+     0,
+     0.14
+    ],
+    [
+     11,
+     1.02
+    ],
+    [
+     15,
+     1.22
+    ],
+    [
+     22,
+     1.42
+    ],
+    [
+     26,
+     1.74
+    ]
+   ],
+   "from": "echo-3"
+  },
   "echo:yesterday the eyes could see today they can't": {
    "file": "echo/yesterday-the-eyes-could-see-today-they-cant.mp3",
    "text": "Yesterday the eyes could see. Today they can't.",
@@ -9458,6 +14498,74 @@
    ],
    "from": "echo-2"
   },
+  "echo:yesterday the king couldn't sing today he can": {
+   "file": "echo/yesterday-the-king-couldnt-sing-today-he-can.mp3",
+   "text": "Yesterday, the King couldn't sing. Today, he can.",
+   "dur": 3.98,
+   "b": [
+    [
+     0,
+     0.14
+    ],
+    [
+     11,
+     0.94
+    ],
+    [
+     15,
+     1.26
+    ],
+    [
+     20,
+     1.5
+    ],
+    [
+     29,
+     1.9
+    ],
+    [
+     35,
+     2.7
+    ],
+    [
+     42,
+     3.37
+    ],
+    [
+     45,
+     3.62
+    ]
+   ],
+   "from": "echo-4"
+  },
+  "echo:yesterday the knights were small": {
+   "file": "echo/yesterday-the-knights-were-small.mp3",
+   "text": "Yesterday, the knights were small.",
+   "dur": 2.46,
+   "b": [
+    [
+     0,
+     0.14
+    ],
+    [
+     11,
+     1.02
+    ],
+    [
+     15,
+     1.14
+    ],
+    [
+     23,
+     1.5
+    ],
+    [
+     28,
+     1.94
+    ]
+   ],
+   "from": "echo-3"
+  },
   "echo:you": {
    "file": "echo/you.mp3",
    "text": "you",
@@ -9469,6 +14577,58 @@
     ]
    ],
    "from": "echo-3"
+  },
+  "echo:you and echo are friends": {
+   "file": "echo/you-and-echo-are-friends.mp3",
+   "text": "You and Echo are friends.",
+   "dur": 1.97,
+   "b": [
+    [
+     0,
+     0.2
+    ],
+    [
+     4,
+     0.36
+    ],
+    [
+     8,
+     0.52
+    ],
+    [
+     13,
+     0.92
+    ],
+    [
+     17,
+     1.16
+    ]
+   ],
+   "from": "echo-3"
+  },
+  "echo:you are safe here": {
+   "file": "echo/you-are-safe-here.mp3",
+   "text": "You are safe here.",
+   "dur": 1.56,
+   "b": [
+    [
+     0,
+     0.16
+    ],
+    [
+     4,
+     0.32
+    ],
+    [
+     8,
+     0.64
+    ],
+    [
+     13,
+     1.04
+    ]
+   ],
+   "from": "echo-1"
   },
   "echo:you can we can": {
    "file": "echo/you-can-we-can.mp3",
@@ -9494,6 +14654,54 @@
    ],
    "from": "echo-2"
   },
+  "echo:you have a flame now": {
+   "file": "echo/you-have-a-flame-now.mp3",
+   "text": "You have a flame now!",
+   "dur": 1.61,
+   "b": [
+    [
+     0,
+     0.19
+    ],
+    [
+     4,
+     0.35
+    ],
+    [
+     9,
+     0.51
+    ],
+    [
+     11,
+     0.67
+    ],
+    [
+     17,
+     1.07
+    ]
+   ],
+   "from": "echo-2"
+  },
+  "echo:you then are": {
+   "file": "echo/you-then-are.mp3",
+   "text": "You? Then are!",
+   "dur": 1.81,
+   "b": [
+    [
+     0,
+     0.24
+    ],
+    [
+     5,
+     0.88
+    ],
+    [
+     10,
+     1.2
+    ]
+   ],
+   "from": "echo-2"
+  },
   "story:a": {
    "file": "story/a.mp3",
    "text": "a",
@@ -9505,6 +14713,46 @@
     ]
    ],
    "from": "story-2"
+  },
+  "story:a long time ago the king was happy": {
+   "file": "story/a-long-time-ago-the-king-was-happy.mp3",
+   "text": "A long time ago, the King was happy.",
+   "dur": 3.12,
+   "b": [
+    [
+     0,
+     0.21
+    ],
+    [
+     2,
+     0.31
+    ],
+    [
+     7,
+     0.71
+    ],
+    [
+     12,
+     0.9
+    ],
+    [
+     17,
+     1.57
+    ],
+    [
+     21,
+     1.79
+    ],
+    [
+     26,
+     2.16
+    ],
+    [
+     30,
+     2.38
+    ]
+   ],
+   "from": "story-1"
   },
   "story:afraid": {
    "file": "story/afraid.mp3",
@@ -9566,6 +14814,42 @@
    ],
    "from": "story-1"
   },
+  "story:ask the verb jumps to the front": {
+   "file": "story/ask-the-verb-jumps-to-the-front.mp3",
+   "text": "Ask! The verb jumps to the front.",
+   "dur": 2.85,
+   "b": [
+    [
+     0,
+     0.22
+    ],
+    [
+     5,
+     1.04
+    ],
+    [
+     9,
+     1.26
+    ],
+    [
+     14,
+     1.78
+    ],
+    [
+     20,
+     2.15
+    ],
+    [
+     23,
+     2.3
+    ],
+    [
+     27,
+     2.56
+    ]
+   ],
+   "from": "story-1"
+  },
   "story:behind": {
    "file": "story/behind.mp3",
    "text": "behind",
@@ -9622,6 +14906,38 @@
     [
      0,
      0.09
+    ]
+   ],
+   "from": "story-1"
+  },
+  "story:but a question needs an answer": {
+   "file": "story/but-a-question-needs-an-answer.mp3",
+   "text": "But a question needs an answer.",
+   "dur": 2.42,
+   "b": [
+    [
+     0,
+     0.13
+    ],
+    [
+     4,
+     0.27
+    ],
+    [
+     6,
+     0.42
+    ],
+    [
+     15,
+     1.16
+    ],
+    [
+     21,
+     1.53
+    ],
+    [
+     24,
+     1.68
     ]
    ],
    "from": "story-1"
@@ -9890,6 +15206,54 @@
    ],
    "from": "story-1"
   },
+  "story:he could sing and the city could sing with him": {
+   "file": "story/he-could-sing-and-the-city-could-sing-with-him.mp3",
+   "text": "He could sing, and the city could sing with him.",
+   "dur": 3.08,
+   "b": [
+    [
+     0,
+     0.21
+    ],
+    [
+     3,
+     0.34
+    ],
+    [
+     9,
+     0.52
+    ],
+    [
+     15,
+     1.19
+    ],
+    [
+     19,
+     1.34
+    ],
+    [
+     23,
+     1.56
+    ],
+    [
+     28,
+     1.93
+    ],
+    [
+     34,
+     2.22
+    ],
+    [
+     39,
+     2.52
+    ],
+    [
+     44,
+     2.74
+    ]
+   ],
+   "from": "story-1"
+  },
   "story:he is": {
    "file": "story/he-is.mp3",
    "text": "He is.",
@@ -9906,6 +15270,50 @@
    ],
    "from": "story-1"
   },
+  "story:he took all the words nobody could say hello": {
+   "file": "story/he-took-all-the-words-nobody-could-say-hello.mp3",
+   "text": "He took all the words. Nobody could say hello.",
+   "dur": 4.18,
+   "b": [
+    [
+     0,
+     0.24
+    ],
+    [
+     3,
+     0.32
+    ],
+    [
+     8,
+     0.69
+    ],
+    [
+     12,
+     0.99
+    ],
+    [
+     16,
+     1.14
+    ],
+    [
+     23,
+     2.18
+    ],
+    [
+     30,
+     2.62
+    ],
+    [
+     36,
+     2.84
+    ],
+    [
+     40,
+     3.06
+    ]
+   ],
+   "from": "story-1"
+  },
   "story:hello": {
    "file": "story/hello.mp3",
    "text": "Hello",
@@ -9917,6 +15325,34 @@
     ]
    ],
    "from": "story-2"
+  },
+  "story:here nobody speaks nobody answers": {
+   "file": "story/here-nobody-speaks-nobody-answers.mp3",
+   "text": "Here, nobody speaks. Nobody answers.",
+   "dur": 3.91,
+   "b": [
+    [
+     0,
+     0.4
+    ],
+    [
+     6,
+     0.98
+    ],
+    [
+     13,
+     1.43
+    ],
+    [
+     21,
+     2.76
+    ],
+    [
+     28,
+     3.28
+    ]
+   ],
+   "from": "story-1"
   },
   "story:here the stones make the laws": {
    "file": "story/here-the-stones-make-the-laws.mp3",
@@ -9946,6 +15382,62 @@
     [
      26,
      2.2
+    ]
+   ],
+   "from": "story-1"
+  },
+  "story:his voice was sad it ran away and lived in the doors": {
+   "file": "story/his-voice-was-sad-it-ran-away-and-lived-in-the-d.mp3",
+   "text": "His voice was sad. It ran away and lived in the doors.",
+   "dur": 4.32,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     4,
+     0.32
+    ],
+    [
+     10,
+     0.54
+    ],
+    [
+     14,
+     0.76
+    ],
+    [
+     19,
+     1.73
+    ],
+    [
+     22,
+     1.88
+    ],
+    [
+     26,
+     2.1
+    ],
+    [
+     31,
+     2.76
+    ],
+    [
+     35,
+     2.99
+    ],
+    [
+     41,
+     3.28
+    ],
+    [
+     44,
+     3.43
+    ],
+    [
+     48,
+     3.73
     ]
    ],
    "from": "story-1"
@@ -10678,6 +16170,54 @@
    ],
    "from": "story-1"
   },
+  "story:one day a cruel word hurt him he was afraid": {
+   "file": "story/one-day-a-cruel-word-hurt-him-he-was-afraid.mp3",
+   "text": "One day, a cruel word hurt him. He was afraid.",
+   "dur": 4.56,
+   "b": [
+    [
+     0,
+     0.15
+    ],
+    [
+     4,
+     0.37
+    ],
+    [
+     9,
+     1.11
+    ],
+    [
+     11,
+     1.34
+    ],
+    [
+     17,
+     1.78
+    ],
+    [
+     22,
+     2.15
+    ],
+    [
+     27,
+     2.45
+    ],
+    [
+     32,
+     3.36
+    ],
+    [
+     35,
+     3.48
+    ],
+    [
+     39,
+     3.67
+    ]
+   ],
+   "from": "story-1"
+  },
   "story:read the map of the city": {
    "file": "story/read-the-map-of-the-city.mp3",
    "text": "Read the map of the city.",
@@ -10733,6 +16273,38 @@
     ]
    ],
    "from": "story-1"
+  },
+  "story:read the story of the king": {
+   "file": "story/read-the-story-of-the-king.mp3",
+   "text": "Read the story of the King.",
+   "dur": 1.89,
+   "b": [
+    [
+     0,
+     0.15
+    ],
+    [
+     5,
+     0.44
+    ],
+    [
+     9,
+     0.59
+    ],
+    [
+     15,
+     1.11
+    ],
+    [
+     18,
+     1.22
+    ],
+    [
+     22,
+     1.41
+    ]
+   ],
+   "from": "story-2"
   },
   "story:rise": {
    "file": "story/rise.mp3",
@@ -11262,6 +16834,46 @@
    ],
    "from": "story-1"
   },
+  "story:the voice of the doors was your friend": {
+   "file": "story/the-voice-of-the-doors-was-your-friend.mp3",
+   "text": "The voice of the doors was your friend.",
+   "dur": 2.58,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     4,
+     0.32
+    ],
+    [
+     10,
+     0.61
+    ],
+    [
+     13,
+     0.76
+    ],
+    [
+     17,
+     1.17
+    ],
+    [
+     23,
+     1.5
+    ],
+    [
+     27,
+     1.73
+    ],
+    [
+     32,
+     2.21
+    ]
+   ],
+   "from": "story-1"
+  },
   "story:the warden can't fly": {
    "file": "story/the-warden-cant-fly.mp3",
    "text": "The Warden can't fly.",
@@ -11310,6 +16922,46 @@
     [
      5,
      0.59
+    ]
+   ],
+   "from": "story-1"
+  },
+  "story:this is the castle of the silent king": {
+   "file": "story/this-is-the-castle-of-the-silent-king.mp3",
+   "text": "This is the castle of the Silent King.",
+   "dur": 3.11,
+   "b": [
+    [
+     0,
+     0.15
+    ],
+    [
+     5,
+     0.59
+    ],
+    [
+     8,
+     0.81
+    ],
+    [
+     12,
+     0.96
+    ],
+    [
+     19,
+     1.56
+    ],
+    [
+     22,
+     1.7
+    ],
+    [
+     26,
+     1.93
+    ],
+    [
+     33,
+     2.52
     ]
    ],
    "from": "story-1"
@@ -11434,6 +17086,54 @@
    ],
    "from": "story-1"
   },
+  "story:today the king is not afraid he can say hello": {
+   "file": "story/today-the-king-is-not-afraid-he-can-say-hello.mp3",
+   "text": "Today, the King is not afraid. He can say hello.",
+   "dur": 3.85,
+   "b": [
+    [
+     0,
+     0.1
+    ],
+    [
+     7,
+     0.87
+    ],
+    [
+     11,
+     0.99
+    ],
+    [
+     16,
+     1.22
+    ],
+    [
+     19,
+     1.51
+    ],
+    [
+     23,
+     1.66
+    ],
+    [
+     31,
+     2.48
+    ],
+    [
+     34,
+     2.73
+    ],
+    [
+     38,
+     2.92
+    ],
+    [
+     42,
+     3.4
+    ]
+   ],
+   "from": "story-1"
+  },
   "story:under": {
    "file": "story/under.mp3",
    "text": "under",
@@ -11481,6 +17181,46 @@
     ]
    ],
    "from": "story-1"
+  },
+  "story:was the king happy a long time ago": {
+   "file": "story/was-the-king-happy-a-long-time-ago.mp3",
+   "text": "Was the King happy a long time ago?",
+   "dur": 2.23,
+   "b": [
+    [
+     0,
+     0.12
+    ],
+    [
+     4,
+     0.34
+    ],
+    [
+     8,
+     0.49
+    ],
+    [
+     13,
+     0.78
+    ],
+    [
+     19,
+     1.23
+    ],
+    [
+     21,
+     1.3
+    ],
+    [
+     26,
+     1.6
+    ],
+    [
+     31,
+     1.82
+    ]
+   ],
+   "from": "story-2"
   },
   "story:we": {
    "file": "story/we.mp3",
@@ -11730,6 +17470,30 @@
    ],
    "from": "story-1"
   },
+  "story:where was his voice": {
+   "file": "story/where-was-his-voice.mp3",
+   "text": "Where was his voice?",
+   "dur": 1.35,
+   "b": [
+    [
+     0,
+     0.14
+    ],
+    [
+     6,
+     0.36
+    ],
+    [
+     10,
+     0.62
+    ],
+    [
+     14,
+     0.99
+    ]
+   ],
+   "from": "story-2"
+  },
   "story:why is nexy stronger": {
    "file": "story/why-is-nexy-stronger.mp3",
    "text": "Why is Nexy stronger?",
@@ -11753,6 +17517,34 @@
     ]
    ],
    "from": "story-1"
+  },
+  "story:why was the king silent": {
+   "file": "story/why-was-the-king-silent.mp3",
+   "text": "Why was the King silent?",
+   "dur": 1.86,
+   "b": [
+    [
+     0,
+     0.13
+    ],
+    [
+     4,
+     0.42
+    ],
+    [
+     8,
+     0.65
+    ],
+    [
+     12,
+     0.79
+    ],
+    [
+     17,
+     1.17
+    ]
+   ],
+   "from": "story-2"
   },
   "story:wings": {
    "file": "story/wings.mp3",

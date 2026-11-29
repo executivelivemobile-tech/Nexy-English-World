@@ -3691,16 +3691,6 @@
  },
  {
   "who": "door",
-  "text": "dark",
-  "prompt": "dark."
- },
- {
-  "who": "door",
-  "text": "light",
-  "prompt": "light."
- },
- {
-  "who": "door",
   "text": "was",
   "prompt": "was."
  },
@@ -3761,16 +3751,6 @@
  },
  {
   "who": "door",
-  "text": "wings",
-  "prompt": "wings."
- },
- {
-  "who": "door",
-  "text": "core",
-  "prompt": "core."
- },
- {
-  "who": "door",
   "text": "can't",
   "prompt": "can't."
  },
@@ -3778,16 +3758,6 @@
   "who": "door",
   "text": "floor",
   "prompt": "floor."
- },
- {
-  "who": "door",
-  "text": "eyes",
-  "prompt": "eyes."
- },
- {
-  "who": "door",
-  "text": "nobody",
-  "prompt": "nobody."
  },
  {
   "who": "door",
@@ -3803,30 +3773,5 @@
   "who": "door",
   "text": "who",
   "prompt": "who."
- },
- {
-  "who": "door",
-  "text": "throne",
-  "prompt": "throne."
- },
- {
-  "who": "door",
-  "text": "voice",
-  "prompt": "voice."
- },
- {
-  "who": "door",
-  "text": "sing",
-  "prompt": "sing."
- },
- {
-  "who": "door",
-  "text": "happy",
-  "prompt": "happy."
- },
- {
-  "who": "door",
-  "text": "flame",
-  "prompt": "flame."
  }
 ]
