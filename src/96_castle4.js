@@ -278,6 +278,7 @@ const KingPanel = {
     body.innerHTML = h;
     body.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => this.act(b.dataset.a, b)));
     if (st.step === 'story') this.read();
+    if (st.step === 'quiz') this.later(250, () => Voice.say(F.quiz[st.q].q, 'story', { cut: true }));   // o narrador lê a pergunta
     this.later(30, () => { const f = body.querySelector('.btn.primary') || body.querySelector('.copt') || body.querySelector('.btn'); if (f) f.focus({ preventScroll: true }); });
   },
   read() {

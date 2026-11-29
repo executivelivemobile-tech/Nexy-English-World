@@ -47,7 +47,7 @@ Leia isto antes de mexer. O README é para pessoas; este arquivo é o mapa de tr
 - Futuro: depois do jogo inteiro, app Android (Google Play). Mantenha tudo pensado para toque e offline.
 - Preferências já dadas: sem voz em combos e nomes de criaturas; correr com toque duplo na seta (janela medida da
   soltura); quique alto com janela antes/depois (só no ar); blocos-fantasma dependem da barra, não do Grimório.
-- **Vozes gravadas (ElevenLabs)**: 602 falas em `src/voice/` (MP3 + `manifest.json`), embutidas pelo build.
+- **Vozes gravadas (ElevenLabs)**: 833 falas em `src/voice/` (MP3 + `manifest.json`), embutidas pelo build (o `index.html` tem ~13 MB).
   Elenco: **Echo = Lulu** (feminina e sensual, escolhida pelo dono), **narrador do Baú = Elder Rowan** (a voz antiga
   das portas, pedida pelo dono no lugar do Lawrence; `[warmly]`, 1,08×), **portas e altares = Elder Rowan** (`[slowly]`,
   acelerada 1,15× no corte). Não imitar vozes de pessoas reais (ele citou Morgan Freeman: só a referência de idoso e grave). A Echo agora é **ela** nos textos em português ("a Echo", "sua amiga").
@@ -345,9 +345,10 @@ confortáveis = 3 linhas (96 px). Gigante = 44×92 px e quebra `X` (vidro rachad
   `King.answered`).
 - Poderes no castelo: WINGS `%` c44 L26, LASER `&` c91 L20, HAMMER `$` c167 L20, CLOCK `(` c217 L20, STAR `)` (invisível,
   segredo `castle-star`) c184 L20. Os dois poderes NOVOS do castelo: MIRROR e BOOMERANG (na Sala das Lembranças).
-- Vozes: as falas novas do castelo (290, em 18 blocos) já estão em `tools/voice/lines.json`/`chunks.json`; o conector
-  ElevenLabs não estava na sessão do castelo, então elas saem na voz do aparelho (o que só usa palavras gravadas sai na voz das portas, palavra por palavra:
-  YES, YOU CAN · YES, I AM · NO, I AM NOT · IS IT A BRIDGE).
+- Vozes: **gravadas** (230 falas, 15 blocos, ~9.500 créditos, na sessão seguinte ao castelo, a pedido do dono: "revisar as
+  vozes do castelo"). Antes, sem o conector, saíam na voz do aparelho e duas falas da Echo tocavam a gravação do narrador.
+  `tools/voice/audit.js` (com `VOICE_AUDIT=arquivo` nos testes) prova que cada fala toca a voz certa: castelo 115/115,
+  jogo inteiro 342/344 (as 2 são frases longas da 1-3 que a porta repete palavra por palavra, de propósito).
 - **O fim (entrega 4, `96_castle4.js`, dados em `FINALE` no `10_data.js`)**: ajoelhado, `e.round = 3` e o atril vira
   "_ !" (`King.liveFinal`); a Echo dá o HELLO (cápsula; de novo a cada 4 s se faltar; barra cheia: a mais antiga sai).
   HELLO! → `KingScene` (estado `cinematic`: o Rei vem até a Nexy, HELLO voa, a máscara cai, as cápsulas que sobraram
@@ -462,7 +463,7 @@ confortáveis = 3 linhas (96 px). Gigante = 44×92 px e quebra `X` (vidro rachad
   aba **POWERS** (pulso, tiro, voz, Coração, Anel do TO BE, cartão; fechados até conquistar), texto do VOICE MODE.
 - Esperando aprovação da 1-2 (com o baú), do TO BE PALACE, da 1-3 (agora com a 2ª metade: poderes, lasers (mira em 8 direções), drones e o Sentinela) do FORTE e do CASTELO (o fim do Mundo 1). Depois: Casa "PUSH OR PULL?" (saída secreta da
   1-2) e o Mundo 2 (a Chama da Fênix já vale lá). A agulha da Bússola aponta para a frente na cena da 1-3.
-- Vozes: 602 falas gravadas (a do Forte gravou 131, ~4.700 créditos). Testes do Forte: `HELPF` em `tests/run.js`
+- Vozes: 833 falas gravadas (a do Forte gravou 131, ~4.700 créditos; a do castelo 230, ~9.500). Testes do Forte: `HELPF` em `tests/run.js`
   (`law`, `jumpH`, `crusher`, `waitUp`); nos testes, cuidado com `G.hitstopN` (o golpe congela 2-5 quadros).
 - Cada fase nova: algo inédito + acréscimo ao Coração + desafio crescente acima do A1 + caminho alternativo + um passo
   a mais no visual rumo à cidade Castlevania cyberpunk.
