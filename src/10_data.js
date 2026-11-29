@@ -565,7 +565,7 @@ const FINALE = {
     past: [{ q: 'Yesterday, the bridge ___ here.', options: ['was', 'were', 'is'], answer: 0, tip: 'YESTERDAY = ontem: IT WAS (um só).' },
       { q: 'Yesterday, the knights ___ small.', options: ['were', 'was', 'are'], answer: 0, tip: 'Ontem e mais de um: THEY WERE.' }],
     prep: [{ q: 'The key is behind the clock. Where is the key?', options: ['It is behind the clock.', 'It is on the clock.', 'It is in the clock.'], answer: 0, tip: 'BEHIND = atrás.' },
-      { q: 'The cat is ___ the box. (dentro)', options: ['in', 'on', 'under'], answer: 0, tip: 'IN = dentro · ON = em cima · UNDER = embaixo.' }],
+      { q: 'The box is closed. The cat is ___ the box.', options: ['in', 'on', 'under'], answer: 0, tip: 'A caixa está fechada: o gato está DENTRO. IN = dentro · ON = em cima · UNDER = embaixo.' }],
     can: [{ q: 'Birds ___ fly.', options: ['can', "can't", 'are'], answer: 0, tip: 'Pássaros podem voar: CAN.' },
       { q: "Fish ___ walk.", options: ["can't", 'can', 'is'], answer: 0, tip: "Peixe não anda: CAN'T." }],
     ask: [{ q: 'It is a door. Ask!', options: ['Is it a door?', 'It is a door?', 'Is a door?'], answer: 0, tip: 'O verbo pula para a frente, e o IT fica: IS IT A DOOR?' },
@@ -573,7 +573,7 @@ const FINALE = {
   },
   // a escalada (cada acerto fortalece a Chama): acima do A2, até a pergunta dentro da frase (B1+)
   climb: [
-    { level: 'A2+', q: 'The King is 1000 years old.', ask: 'Which one is right?', options: ['He is 1000 years old.', 'He has 1000 years.', 'He have 1000 years old.'], answer: 0,
+    { level: 'A2+', q: 'How old is the King? · 1000', options: ['He is 1000 years old.', 'He has 1000 years.', 'He have 1000 years old.'], answer: 0,
       tip: 'Idade em inglês usa BE: I AM 12 YEARS OLD. (Em português: eu TENHO 12 anos.)' },
     { level: 'B1', q: "Yesterday, the King ___ sing. Today, he can.", options: ["couldn't", "can't", "didn't could"], answer: 0,
       tip: "O CAN de ontem é COULD; o CAN'T de ontem é COULDN'T." },

@@ -23,11 +23,26 @@ function loadData() {
   return ctx.__;
 }
 
+// como dizer (etiquetas da ElevenLabs) as falas que não são neutras: sussurro na biblioteca, susto, a voz baixa do Rei
+const DELIVERY = Object.fromEntries(Object.entries({
+  echo: { 'Shh... walk slowly.': '[whispers]', 'A paper moth! It can hear you!': '[whispers]', 'Nexy! Help!': '[scared]', 'The Silent King!': '[scared]',
+    'A mimic! Look out!': '[shouting]', 'The wind! Hold on!': '[shouting]', 'He has no words...': '[softly]', 'Give him a word. The first word!': '[softly]',
+    'That voice! The doors!': '[gasps]', 'You have a flame now!': '[excited]', 'Rise, Nexy!': '[excited]', 'The road home is open!': '[excited]',
+    'Hello, world!': '[excited]', 'He could sing!': '[excited]', 'There he is!': '[excited]', 'He is small! Now!': '[excited]', 'A bridge of words!': '[excited]',
+    'Look! A question mark!': '[excited]', 'A key! The door!': '[excited]', 'Four doors... which one is true?': '[curious]', 'Happy? And today?': '[curious]',
+    'He says he is big. Is he?': '[curious]', 'Listen! Where is it?': '[curious]', 'Close!': '[excited]', 'The first word! My word!': '[warmly]' },
+  story: { 'One day, a cruel word hurt him. He was afraid.': '[softly]', 'His voice was sad. It ran away and lived in the doors.': '[softly]',
+    'Today, the King is not afraid. He can say hello.': '[warmly]' },
+  door: { 'Hello... world.': '[softly] [slowly]', 'Nexy. I was the door.': '[softly]', 'Yesterday, I was afraid. Today, I am not afraid.': '[warmly]',
+    'Hello, friend.': '[warmly]', 'I... I am...': '[softly]', 'No... I am not.': '[softly]' },
+}).flatMap(([who, m]) => Object.entries(m).map(([t, tag]) => [who + ':' + norm(t), tag])));
+
 function build() {
   const { WORDS, CREATURES, ECHO, MASTER_WORDS, LEVELS, PROLOGUE, ENGINE, PALACE, CITY, POWERS, SENTINEL, FORT, CASTLE, KING, FINALE } = loadData();
   const out = [], seen = new Set();
   const add = (who, text, prompt) => {
     if (!text || !/[A-Za-z]/.test(text)) return;
+    if (!prompt && DELIVERY[who + ':' + norm(text)]) prompt = DELIVERY[who + ':' + norm(text)] + ' ' + text;
     const k = who + ':' + norm(text);
     if (seen.has(k)) return;
     seen.add(k); out.push({ who, text: String(text), prompt: prompt || String(text) });
@@ -47,6 +62,12 @@ function build() {
   const inscription = s => { const l = s.toLowerCase().replace(/\bi\b/g, 'I'); return l.charAt(0).toUpperCase() + l.slice(1); };
   const fill = (mold, words) => { let i = 0; return mold.map(t => t === '_' ? (words[i++] || '___') : t); };
   const word = w => (WORDS[w] ? WORDS[w].say : w);
+  // as palavras que a barra pode ter nesta fase: blocos, poços de palavras, palavras extras (o HELLO do fim do castelo)
+  const levelWords = L => {
+    const s = new Set(L.extraWords || []);
+    for (const k in L.blocks || {}) { const c = L.blocks[k].content || {}; if (c.word) s.add(c.word); for (const w of c.reserve || []) s.add(w); }
+    return s;
+  };
   // uma palavra sozinha vira frase curta para a voz não engolir ("big." em vez de "big")
   const alone = s => s.replace(/[.!?]*$/, '') + '.';
 
@@ -123,7 +144,7 @@ function build() {
   for (const k in KING.hides) add('door', KING.hides[k].en);
   // o fim do Mundo 1: o Rei fala com a voz das portas (as falas usam palavras que ela já gravou, menos "world")
   add('door', inscription(FINALE.give.lie)); for (const k in FINALE.give.tips) add('echo', FINALE.give.tips[k].en);
-  add('door', FINALE.scene[0].en, '[slowly] Hello... world.'); for (const l of FINALE.scene.slice(1)) add('door', l.en); add('door', FINALE.free.en);
+  for (const l of FINALE.scene) add('door', l.en); add('door', FINALE.free.en);
   for (const l of FINALE.story.lines) add('story', l.en);
   add('story', FINALE.story.intro.en);
   for (const r of FINALE.quiz) { add('story', r.q); add('echo', r.options[r.answer]); }
@@ -132,7 +153,7 @@ function build() {
   add('echo', 'Hello, world!');
   add('door', 'Who are you?'); add('door', 'Are you big?'); add('door', 'Where are you?');
   // Grimório → PODERES: o botão de ouvir
-  for (const p of ['Echo pulse', 'Echo shot', 'Voice mode', 'Heart of words', 'To be ring', 'Warp card', 'Gold card', 'Compass of words', 'Seal of the law', 'Question hook', 'Key']) add('echo', p, alone(p));
+  for (const p of ['Echo pulse', 'Echo shot', 'Voice mode', 'Heart of words', 'To be ring', 'Warp card', 'Gold card', 'Compass of words', 'Seal of the law', 'Question hook', 'Key', 'Phoenix flame']) add('echo', p, alone(p));
 
   /* ---------------- portas, altares, baú ---------------- */
   for (const id in LEVELS) {
@@ -170,7 +191,10 @@ function build() {
       cand.forEach(s => { const all = [...s]; if (all.some(w => w === 'WAS' || w === 'WERE')) past.forEach(v => s.add(v)); else if (all.some(w => verbs.includes(w))) verbs.forEach(v => s.add(v)); });
       // posições só com '*' (YES, *): as palavras que as regras certas usam ali
       cand.forEach((s, i) => { if (!s.size) for (const r of def.accept || []) if (r.words[i]) s.add(r.words[i]); });
-      const combos = cand.reduce((acc, s) => acc.flatMap(a => [...s].map(w => a.concat(w))), [[]]);
+      // só o que o jogador consegue montar: palavras que a fase dá (blocos, poços, as do fim) e sem a mesma palavra duas vezes
+      const got = levelWords(L);
+      cand.forEach(s => { for (const w of [...s]) if (got.size && !got.has(w)) s.delete(w); });
+      const combos = cand.reduce((acc, s) => acc.flatMap(a => [...s].map(w => a.concat(w))), [[]]).filter(c => new Set(c).size === c.length);
       // frases longas (o interruptor do palácio, 2 frases numa só): só as regras escritas; o resto a porta repete palavra por palavra
       if (combos.length <= 60 && def.mold.length <= 6) for (const c of combos) add('door', speakable(fill(def.mold, c)));
       else for (const r of def.enact || []) if (!r.words.includes('*')) add('door', speakable(fill(def.mold, r.words)));
@@ -184,11 +208,12 @@ function build() {
       const T = L.targets[tid]; if (T.past) add('echo', T.past.en);
       for (const k in T.spots || {}) { const sp = T.spots[k]; if (sp.say) add('echo', sp.say.en); if (sp.find) add('echo', sp.find.en); }
     }
-    // narrador antes do Echo nascer (1-1): as palavras coletadas
-    for (const w of Object.keys(WORDS)) add('story', WORDS[w].say, alone(WORDS[w].say));
+    // narrador antes do Echo nascer (só na 1-1): as palavras que dá para pegar lá
+    if (id === '1-1') for (const w of levelWords(L)) if (WORDS[w]) add('story', WORDS[w].say, alone(WORDS[w].say));
   }
-  // portas: todas as palavras soltas
-  for (const k in WORDS) add('door', WORDS[k].say, alone(WORDS[k].say));
+  // portas: as palavras soltas que podem entrar numa frase montada (a porta repete palavra por palavra)
+  const inBars = new Set(); for (const id in LEVELS) for (const w of levelWords(LEVELS[id])) inBars.add(w);
+  for (const k in WORDS) if (inBars.has(k)) add('door', WORDS[k].say, alone(WORDS[k].say));
   return out;
 }
 

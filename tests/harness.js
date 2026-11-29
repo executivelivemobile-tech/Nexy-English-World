@@ -7,6 +7,10 @@ const { chromium } = require('playwright');
 
 const GAME = 'file://' + path.resolve(__dirname, '..', 'index.html');
 
+// VOICE_AUDIT=arquivo.json: grava cada fala que o jogo pede (quem, texto) para tools/voice/audit.js conferir a voz
+const VOICE_LOG = process.env.VOICE_AUDIT ? [] : null;
+if (VOICE_LOG) process.on('exit', () => require('fs').writeFileSync(process.env.VOICE_AUDIT, JSON.stringify(VOICE_LOG)));
+
 // echo: true (padrão) = o Echo já nasceu (os testes antigos da 1-1 continuam valendo); false = a 1-1 começa sem ele.
 async function openGame(browser, { hash = '', realtime = false, context = {}, level = '1-1', echo = true } = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, ...context });
@@ -15,8 +19,13 @@ async function openGame(browser, { hash = '', realtime = false, context = {}, le
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)/.test(m.text())) errors.push(m.text()); });
+  if (VOICE_LOG) await page.exposeFunction('__voiceLog', (who, text, lvl) => { VOICE_LOG.push([who, text, lvl]); });
   await page.goto(GAME + hash);
   await page.waitForTimeout(400);
+  if (VOICE_LOG) await page.evaluate(() => {
+    const say = Voice.say;
+    Voice.say = function (text, who = 'echo', opts) { if (text) window.__voiceLog(who, String(text), World.level ? World.level.id : ''); return say.apply(this, arguments); };
+  });
   if (!realtime) {
     await page.keyboard.press('Enter');
     await page.waitForTimeout(200);

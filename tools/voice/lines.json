@@ -297,12 +297,12 @@
  {
   "who": "echo",
   "text": "The wind! Hold on!",
-  "prompt": "The wind! Hold on!"
+  "prompt": "[shouting] The wind! Hold on!"
  },
  {
   "who": "echo",
   "text": "A bridge of words!",
-  "prompt": "A bridge of words!"
+  "prompt": "[excited] A bridge of words!"
  },
  {
   "who": "echo",
@@ -312,17 +312,17 @@
  {
   "who": "echo",
   "text": "Look! A question mark!",
-  "prompt": "Look! A question mark!"
+  "prompt": "[excited] Look! A question mark!"
  },
  {
   "who": "echo",
   "text": "Four doors... which one is true?",
-  "prompt": "Four doors... which one is true?"
+  "prompt": "[curious] Four doors... which one is true?"
  },
  {
   "who": "echo",
   "text": "A mimic! Look out!",
-  "prompt": "A mimic! Look out!"
+  "prompt": "[shouting] A mimic! Look out!"
  },
  {
   "who": "echo",
@@ -342,12 +342,12 @@
  {
   "who": "echo",
   "text": "Listen! Where is it?",
-  "prompt": "Listen! Where is it?"
+  "prompt": "[curious] Listen! Where is it?"
  },
  {
   "who": "echo",
   "text": "A key! The door!",
-  "prompt": "A key! The door!"
+  "prompt": "[excited] A key! The door!"
  },
  {
   "who": "echo",
@@ -357,17 +357,17 @@
  {
   "who": "echo",
   "text": "Happy? And today?",
-  "prompt": "Happy? And today?"
+  "prompt": "[curious] Happy? And today?"
  },
  {
   "who": "echo",
   "text": "Shh... walk slowly.",
-  "prompt": "Shh... walk slowly."
+  "prompt": "[whispers] Shh... walk slowly."
  },
  {
   "who": "echo",
   "text": "A paper moth! It can hear you!",
-  "prompt": "A paper moth! It can hear you!"
+  "prompt": "[whispers] A paper moth! It can hear you!"
  },
  {
   "who": "echo",
@@ -382,7 +382,7 @@
  {
   "who": "echo",
   "text": "Close!",
-  "prompt": "Close!"
+  "prompt": "[excited] Close!"
  },
  {
   "who": "echo",
@@ -392,7 +392,7 @@
  {
   "who": "echo",
   "text": "He could sing!",
-  "prompt": "He could sing!"
+  "prompt": "[excited] He could sing!"
  },
  {
   "who": "echo",
@@ -407,17 +407,17 @@
  {
   "who": "echo",
   "text": "The Silent King!",
-  "prompt": "The Silent King!"
+  "prompt": "[scared] The Silent King!"
  },
  {
   "who": "echo",
   "text": "He says he is big. Is he?",
-  "prompt": "He says he is big. Is he?"
+  "prompt": "[curious] He says he is big. Is he?"
  },
  {
   "who": "echo",
   "text": "He is small! Now!",
-  "prompt": "He is small! Now!"
+  "prompt": "[excited] He is small! Now!"
  },
  {
   "who": "echo",
@@ -427,12 +427,12 @@
  {
   "who": "echo",
   "text": "There he is!",
-  "prompt": "There he is!"
+  "prompt": "[excited] There he is!"
  },
  {
   "who": "echo",
   "text": "Nexy! Help!",
-  "prompt": "Nexy! Help!"
+  "prompt": "[scared] Nexy! Help!"
  },
  {
   "who": "echo",
@@ -442,32 +442,32 @@
  {
   "who": "echo",
   "text": "He has no words...",
-  "prompt": "He has no words..."
+  "prompt": "[softly] He has no words..."
  },
  {
   "who": "echo",
   "text": "Give him a word. The first word!",
-  "prompt": "Give him a word. The first word!"
+  "prompt": "[softly] Give him a word. The first word!"
  },
  {
   "who": "echo",
   "text": "That voice! The doors!",
-  "prompt": "That voice! The doors!"
+  "prompt": "[gasps] That voice! The doors!"
  },
  {
   "who": "echo",
   "text": "The road home is open!",
-  "prompt": "The road home is open!"
+  "prompt": "[excited] The road home is open!"
  },
  {
   "who": "echo",
   "text": "You have a flame now!",
-  "prompt": "You have a flame now!"
+  "prompt": "[excited] You have a flame now!"
  },
  {
   "who": "echo",
   "text": "Rise, Nexy!",
-  "prompt": "Rise, Nexy!"
+  "prompt": "[excited] Rise, Nexy!"
  },
  {
   "who": "echo",
@@ -1517,7 +1517,7 @@
  {
   "who": "door",
   "text": "No, I am not!",
-  "prompt": "No, I am not!"
+  "prompt": "[softly] No, I am not!"
  },
  {
   "who": "door",
@@ -1597,7 +1597,7 @@
  {
   "who": "door",
   "text": "I... I am...",
-  "prompt": "I... I am..."
+  "prompt": "[softly] I... I am..."
  },
  {
   "who": "door",
@@ -1627,27 +1627,27 @@
  {
   "who": "echo",
   "text": "The first word! My word!",
-  "prompt": "The first word! My word!"
+  "prompt": "[warmly] The first word! My word!"
  },
  {
   "who": "door",
   "text": "Hello... world.",
-  "prompt": "[slowly] Hello... world."
+  "prompt": "[softly] [slowly] Hello... world."
  },
  {
   "who": "door",
   "text": "Nexy. I was the door.",
-  "prompt": "Nexy. I was the door."
+  "prompt": "[softly] Nexy. I was the door."
  },
  {
   "who": "door",
   "text": "Yesterday, I was afraid. Today, I am not afraid.",
-  "prompt": "Yesterday, I was afraid. Today, I am not afraid."
+  "prompt": "[warmly] Yesterday, I was afraid. Today, I am not afraid."
  },
  {
   "who": "door",
   "text": "Hello, friend.",
-  "prompt": "Hello, friend."
+  "prompt": "[warmly] Hello, friend."
  },
  {
   "who": "story",
@@ -1662,7 +1662,7 @@
  {
   "who": "story",
   "text": "One day, a cruel word hurt him. He was afraid.",
-  "prompt": "One day, a cruel word hurt him. He was afraid."
+  "prompt": "[softly] One day, a cruel word hurt him. He was afraid."
  },
  {
   "who": "story",
@@ -1672,7 +1672,7 @@
  {
   "who": "story",
   "text": "His voice was sad. It ran away and lived in the doors.",
-  "prompt": "His voice was sad. It ran away and lived in the doors."
+  "prompt": "[softly] His voice was sad. It ran away and lived in the doors."
  },
  {
   "who": "story",
@@ -1682,7 +1682,7 @@
  {
   "who": "story",
   "text": "Today, the King is not afraid. He can say hello.",
-  "prompt": "Today, the King is not afraid. He can say hello."
+  "prompt": "[warmly] Today, the King is not afraid. He can say hello."
  },
  {
   "who": "story",
@@ -1756,8 +1756,8 @@
  },
  {
   "who": "echo",
-  "text": "The cat is in the box. (dentro)",
-  "prompt": "The cat is in the box. (dentro)"
+  "text": "The box is closed. The cat is in the box.",
+  "prompt": "The box is closed. The cat is in the box."
  },
  {
   "who": "echo",
@@ -1797,7 +1797,7 @@
  {
   "who": "echo",
   "text": "Hello, world!",
-  "prompt": "Hello, world!"
+  "prompt": "[excited] Hello, world!"
  },
  {
   "who": "door",
@@ -1863,6 +1863,11 @@
   "who": "echo",
   "text": "Question hook",
   "prompt": "Question hook."
+ },
+ {
+  "who": "echo",
+  "text": "Phoenix flame",
+  "prompt": "Phoenix flame."
  },
  {
   "who": "door",
@@ -1976,11 +1981,6 @@
  },
  {
   "who": "story",
-  "text": "I",
-  "prompt": "I."
- },
- {
-  "who": "story",
   "text": "am",
   "prompt": "am."
  },
@@ -1991,28 +1991,18 @@
  },
  {
   "who": "story",
-  "text": "are",
-  "prompt": "are."
- },
- {
-  "who": "story",
   "text": "fine",
   "prompt": "fine."
  },
  {
   "who": "story",
-  "text": "it",
-  "prompt": "it."
- },
- {
-  "who": "story",
-  "text": "a",
-  "prompt": "a."
- },
- {
-  "who": "story",
   "text": "key",
   "prompt": "key."
+ },
+ {
+  "who": "story",
+  "text": "are",
+  "prompt": "are."
  },
  {
   "who": "story",
@@ -2028,361 +2018,6 @@
   "who": "story",
   "text": "small",
   "prompt": "small."
- },
- {
-  "who": "story",
-  "text": "Nexy",
-  "prompt": "Nexy."
- },
- {
-  "who": "story",
-  "text": "you",
-  "prompt": "you."
- },
- {
-  "who": "story",
-  "text": "they",
-  "prompt": "they."
- },
- {
-  "who": "story",
-  "text": "we",
-  "prompt": "we."
- },
- {
-  "who": "story",
-  "text": "yes",
-  "prompt": "yes."
- },
- {
-  "who": "story",
-  "text": "no",
-  "prompt": "no."
- },
- {
-  "who": "story",
-  "text": "not",
-  "prompt": "not."
- },
- {
-  "who": "story",
-  "text": "friend",
-  "prompt": "friend."
- },
- {
-  "who": "story",
-  "text": "dark",
-  "prompt": "dark."
- },
- {
-  "who": "story",
-  "text": "light",
-  "prompt": "light."
- },
- {
-  "who": "story",
-  "text": "afraid",
-  "prompt": "afraid."
- },
- {
-  "who": "story",
-  "text": "strong",
-  "prompt": "strong."
- },
- {
-  "who": "story",
-  "text": "he",
-  "prompt": "he."
- },
- {
-  "who": "story",
-  "text": "she",
-  "prompt": "she."
- },
- {
-  "who": "story",
-  "text": "card",
-  "prompt": "card."
- },
- {
-  "who": "story",
-  "text": "was",
-  "prompt": "was."
- },
- {
-  "who": "story",
-  "text": "were",
-  "prompt": "were."
- },
- {
-  "who": "story",
-  "text": "bridge",
-  "prompt": "bridge."
- },
- {
-  "who": "story",
-  "text": "yesterday",
-  "prompt": "yesterday."
- },
- {
-  "who": "story",
-  "text": "today",
-  "prompt": "today."
- },
- {
-  "who": "story",
-  "text": "box",
-  "prompt": "box."
- },
- {
-  "who": "story",
-  "text": "on",
-  "prompt": "on."
- },
- {
-  "who": "story",
-  "text": "under",
-  "prompt": "under."
- },
- {
-  "who": "story",
-  "text": "in",
-  "prompt": "in."
- },
- {
-  "who": "story",
-  "text": "behind",
-  "prompt": "behind."
- },
- {
-  "who": "story",
-  "text": "wall",
-  "prompt": "wall."
- },
- {
-  "who": "story",
-  "text": "sign",
-  "prompt": "sign."
- },
- {
-  "who": "story",
-  "text": "hole",
-  "prompt": "hole."
- },
- {
-  "who": "story",
-  "text": "between",
-  "prompt": "between."
- },
- {
-  "who": "story",
-  "text": "in front of",
-  "prompt": "in front of."
- },
- {
-  "who": "story",
-  "text": "next to",
-  "prompt": "next to."
- },
- {
-  "who": "story",
-  "text": "laser",
-  "prompt": "laser."
- },
- {
-  "who": "story",
-  "text": "wings",
-  "prompt": "wings."
- },
- {
-  "who": "story",
-  "text": "star",
-  "prompt": "star."
- },
- {
-  "who": "story",
-  "text": "shield",
-  "prompt": "shield."
- },
- {
-  "who": "story",
-  "text": "core",
-  "prompt": "core."
- },
- {
-  "who": "story",
-  "text": "can",
-  "prompt": "can."
- },
- {
-  "who": "story",
-  "text": "can't",
-  "prompt": "can't."
- },
- {
-  "who": "story",
-  "text": "jump",
-  "prompt": "jump."
- },
- {
-  "who": "story",
-  "text": "fall",
-  "prompt": "fall."
- },
- {
-  "who": "story",
-  "text": "move",
-  "prompt": "move."
- },
- {
-  "who": "story",
-  "text": "stones",
-  "prompt": "stones."
- },
- {
-  "who": "story",
-  "text": "floor",
-  "prompt": "floor."
- },
- {
-  "who": "story",
-  "text": "eyes",
-  "prompt": "eyes."
- },
- {
-  "who": "story",
-  "text": "see",
-  "prompt": "see."
- },
- {
-  "who": "story",
-  "text": "iron",
-  "prompt": "iron."
- },
- {
-  "who": "story",
-  "text": "rise",
-  "prompt": "rise."
- },
- {
-  "who": "story",
-  "text": "warden",
-  "prompt": "warden."
- },
- {
-  "who": "story",
-  "text": "fly",
-  "prompt": "fly."
- },
- {
-  "who": "story",
-  "text": "nobody",
-  "prompt": "nobody."
- },
- {
-  "who": "story",
-  "text": "could",
-  "prompt": "could."
- },
- {
-  "who": "story",
-  "text": "fire",
-  "prompt": "fire."
- },
- {
-  "who": "story",
-  "text": "hammer",
-  "prompt": "hammer."
- },
- {
-  "who": "story",
-  "text": "clock",
-  "prompt": "clock."
- },
- {
-  "who": "story",
-  "text": "come in",
-  "prompt": "come in."
- },
- {
-  "who": "story",
-  "text": "where",
-  "prompt": "where."
- },
- {
-  "who": "story",
-  "text": "what",
-  "prompt": "what."
- },
- {
-  "who": "story",
-  "text": "who",
-  "prompt": "who."
- },
- {
-  "who": "story",
-  "text": "king",
-  "prompt": "king."
- },
- {
-  "who": "story",
-  "text": "book",
-  "prompt": "book."
- },
- {
-  "who": "story",
-  "text": "table",
-  "prompt": "table."
- },
- {
-  "who": "story",
-  "text": "lamp",
-  "prompt": "lamp."
- },
- {
-  "who": "story",
-  "text": "statues",
-  "prompt": "statues."
- },
- {
-  "who": "story",
-  "text": "bed",
-  "prompt": "bed."
- },
- {
-  "who": "story",
-  "text": "throne",
-  "prompt": "throne."
- },
- {
-  "who": "story",
-  "text": "mirror",
-  "prompt": "mirror."
- },
- {
-  "who": "story",
-  "text": "boomerang",
-  "prompt": "boomerang."
- },
- {
-  "who": "story",
-  "text": "voice",
-  "prompt": "voice."
- },
- {
-  "who": "story",
-  "text": "sing",
-  "prompt": "sing."
- },
- {
-  "who": "story",
-  "text": "happy",
-  "prompt": "happy."
- },
- {
-  "who": "story",
-  "text": "flame",
-  "prompt": "flame."
  },
  {
   "who": "door",
@@ -2538,6 +2173,26 @@
   "who": "echo",
   "text": "No, she is not.",
   "prompt": "No, she is not."
+ },
+ {
+  "who": "story",
+  "text": "DARK",
+  "prompt": "dark."
+ },
+ {
+  "who": "story",
+  "text": "LIGHT",
+  "prompt": "light."
+ },
+ {
+  "who": "story",
+  "text": "AFRAID",
+  "prompt": "afraid."
+ },
+ {
+  "who": "story",
+  "text": "STRONG",
+  "prompt": "strong."
  },
  {
   "who": "echo",
@@ -2776,16 +2431,6 @@
  },
  {
   "who": "door",
-  "text": "They am small.",
-  "prompt": "They am small."
- },
- {
-  "who": "door",
-  "text": "They am big.",
-  "prompt": "They am big."
- },
- {
-  "who": "door",
   "text": "It are small.",
   "prompt": "It are small."
  },
@@ -2796,16 +2441,6 @@
  },
  {
   "who": "door",
-  "text": "It am small.",
-  "prompt": "It am small."
- },
- {
-  "who": "door",
-  "text": "It am big.",
-  "prompt": "It am big."
- },
- {
-  "who": "door",
   "text": "You are small.",
   "prompt": "You are small."
  },
@@ -2813,16 +2448,6 @@
   "who": "door",
   "text": "You are big.",
   "prompt": "You are big."
- },
- {
-  "who": "door",
-  "text": "You am small.",
-  "prompt": "You am small."
- },
- {
-  "who": "door",
-  "text": "You am big.",
-  "prompt": "You am big."
  },
  {
   "who": "door",
@@ -2843,16 +2468,6 @@
   "who": "door",
   "text": "We is big.",
   "prompt": "We is big."
- },
- {
-  "who": "door",
-  "text": "We am small.",
-  "prompt": "We am small."
- },
- {
-  "who": "door",
-  "text": "We am big.",
-  "prompt": "We am big."
  },
  {
   "who": "door",
@@ -2936,18 +2551,13 @@
  },
  {
   "who": "door",
-  "text": "They were small.",
-  "prompt": "They were small."
- },
- {
-  "who": "door",
   "text": "They was big.",
   "prompt": "They was big."
  },
  {
   "who": "door",
-  "text": "They was small.",
-  "prompt": "They was small."
+  "text": "They am big.",
+  "prompt": "They am big."
  },
  {
   "who": "door",
@@ -3501,16 +3111,6 @@
  },
  {
   "who": "door",
-  "text": "No, it can't.",
-  "prompt": "No, it can't."
- },
- {
-  "who": "door",
-  "text": "No, it can.",
-  "prompt": "No, it can."
- },
- {
-  "who": "door",
   "text": "Yes, they can't.",
   "prompt": "Yes, they can't."
  },
@@ -3518,16 +3118,6 @@
   "who": "door",
   "text": "Yes, they can.",
   "prompt": "Yes, they can."
- },
- {
-  "who": "door",
-  "text": "Yes, it can't.",
-  "prompt": "Yes, it can't."
- },
- {
-  "who": "door",
-  "text": "Yes, it can.",
-  "prompt": "Yes, it can."
  },
  {
   "who": "door",
@@ -3581,16 +3171,6 @@
  },
  {
   "who": "door",
-  "text": "Can can come in?",
-  "prompt": "Can can come in?"
- },
- {
-  "who": "door",
-  "text": "I I come in?",
-  "prompt": "I I come in?"
- },
- {
-  "who": "door",
   "text": "I can come in?",
   "prompt": "I can come in?"
  },
@@ -3603,16 +3183,6 @@
   "who": "door",
   "text": "Is can come in?",
   "prompt": "Is can come in?"
- },
- {
-  "who": "door",
-  "text": "Am I come in?",
-  "prompt": "Am I come in?"
- },
- {
-  "who": "door",
-  "text": "Am can come in?",
-  "prompt": "Am can come in?"
  },
  {
   "who": "door",
@@ -3651,28 +3221,13 @@
  },
  {
   "who": "door",
-  "text": "Are are a door?",
-  "prompt": "Are are a door?"
- },
- {
-  "who": "door",
   "text": "Are I a door?",
   "prompt": "Are I a door?"
  },
  {
   "who": "door",
-  "text": "Are am a door?",
-  "prompt": "Are am a door?"
- },
- {
-  "who": "door",
   "text": "Are is a door?",
   "prompt": "Are is a door?"
- },
- {
-  "who": "door",
-  "text": "You you a door?",
-  "prompt": "You you a door?"
  },
  {
   "who": "door",
@@ -3683,11 +3238,6 @@
   "who": "door",
   "text": "You I a door?",
   "prompt": "You I a door?"
- },
- {
-  "who": "door",
-  "text": "You am a door?",
-  "prompt": "You am a door?"
  },
  {
   "who": "door",
@@ -3711,16 +3261,6 @@
  },
  {
   "who": "door",
-  "text": "Is am a door?",
-  "prompt": "Is am a door?"
- },
- {
-  "who": "door",
-  "text": "Is is a door?",
-  "prompt": "Is is a door?"
- },
- {
-  "who": "door",
   "text": "Can you a door?",
   "prompt": "Can you a door?"
  },
@@ -3736,38 +3276,8 @@
  },
  {
   "who": "door",
-  "text": "Can am a door?",
-  "prompt": "Can am a door?"
- },
- {
-  "who": "door",
   "text": "Can is a door?",
   "prompt": "Can is a door?"
- },
- {
-  "who": "door",
-  "text": "Am you a door?",
-  "prompt": "Am you a door?"
- },
- {
-  "who": "door",
-  "text": "Am are a door?",
-  "prompt": "Am are a door?"
- },
- {
-  "who": "door",
-  "text": "Am I a door?",
-  "prompt": "Am I a door?"
- },
- {
-  "who": "door",
-  "text": "Am am a door?",
-  "prompt": "Am am a door?"
- },
- {
-  "who": "door",
-  "text": "Am is a door?",
-  "prompt": "Am is a door?"
  },
  {
   "who": "door",
@@ -3853,11 +3363,6 @@
   "who": "door",
   "text": "he",
   "prompt": "he."
- },
- {
-  "who": "door",
-  "text": "Am you big?",
-  "prompt": "Am you big?"
  },
  {
   "who": "door",
@@ -3951,26 +3456,6 @@
  },
  {
   "who": "door",
-  "text": "Am it under the bed?",
-  "prompt": "Am it under the bed?"
- },
- {
-  "who": "door",
-  "text": "Am it on the bed?",
-  "prompt": "Am it on the bed?"
- },
- {
-  "who": "door",
-  "text": "Am it behind the bed?",
-  "prompt": "Am it behind the bed?"
- },
- {
-  "who": "door",
-  "text": "Am it in the bed?",
-  "prompt": "Am it in the bed?"
- },
- {
-  "who": "door",
   "text": "bed",
   "prompt": "bed."
  },
@@ -4033,26 +3518,6 @@
   "who": "door",
   "text": "Can it in the table?",
   "prompt": "Can it in the table?"
- },
- {
-  "who": "door",
-  "text": "Am it under the table?",
-  "prompt": "Am it under the table?"
- },
- {
-  "who": "door",
-  "text": "Am it on the table?",
-  "prompt": "Am it on the table?"
- },
- {
-  "who": "door",
-  "text": "Am it behind the table?",
-  "prompt": "Am it behind the table?"
- },
- {
-  "who": "door",
-  "text": "Am it in the table?",
-  "prompt": "Am it in the table?"
  },
  {
   "who": "door",
@@ -4121,26 +3586,6 @@
  },
  {
   "who": "door",
-  "text": "Am it under the clock?",
-  "prompt": "Am it under the clock?"
- },
- {
-  "who": "door",
-  "text": "Am it on the clock?",
-  "prompt": "Am it on the clock?"
- },
- {
-  "who": "door",
-  "text": "Am it behind the clock?",
-  "prompt": "Am it behind the clock?"
- },
- {
-  "who": "door",
-  "text": "Am it in the clock?",
-  "prompt": "Am it in the clock?"
- },
- {
-  "who": "door",
   "text": "clock",
   "prompt": "clock."
  },
@@ -4206,26 +3651,6 @@
  },
  {
   "who": "door",
-  "text": "Am it under the box?",
-  "prompt": "Am it under the box?"
- },
- {
-  "who": "door",
-  "text": "Am it on the box?",
-  "prompt": "Am it on the box?"
- },
- {
-  "who": "door",
-  "text": "Am it behind the box?",
-  "prompt": "Am it behind the box?"
- },
- {
-  "who": "door",
-  "text": "Am it in the box?",
-  "prompt": "Am it in the box?"
- },
- {
-  "who": "door",
   "text": "are",
   "prompt": "are."
  },
@@ -4273,16 +3698,6 @@
   "who": "door",
   "text": "light",
   "prompt": "light."
- },
- {
-  "who": "door",
-  "text": "she",
-  "prompt": "she."
- },
- {
-  "who": "door",
-  "text": "card",
-  "prompt": "card."
  },
  {
   "who": "door",
@@ -4351,11 +3766,6 @@
  },
  {
   "who": "door",
-  "text": "star",
-  "prompt": "star."
- },
- {
-  "who": "door",
   "text": "core",
   "prompt": "core."
  },
@@ -4381,21 +3791,6 @@
  },
  {
   "who": "door",
-  "text": "could",
-  "prompt": "could."
- },
- {
-  "who": "door",
-  "text": "fire",
-  "prompt": "fire."
- },
- {
-  "who": "door",
-  "text": "hammer",
-  "prompt": "hammer."
- },
- {
-  "who": "door",
   "text": "where",
   "prompt": "where."
  },
@@ -4411,38 +3806,8 @@
  },
  {
   "who": "door",
-  "text": "king",
-  "prompt": "king."
- },
- {
-  "who": "door",
-  "text": "book",
-  "prompt": "book."
- },
- {
-  "who": "door",
-  "text": "lamp",
-  "prompt": "lamp."
- },
- {
-  "who": "door",
-  "text": "statues",
-  "prompt": "statues."
- },
- {
-  "who": "door",
   "text": "throne",
   "prompt": "throne."
- },
- {
-  "who": "door",
-  "text": "mirror",
-  "prompt": "mirror."
- },
- {
-  "who": "door",
-  "text": "boomerang",
-  "prompt": "boomerang."
  },
  {
   "who": "door",
